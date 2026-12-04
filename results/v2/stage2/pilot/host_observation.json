@@ -1,0 +1,13 @@
+{
+    "platform":  "Windows 11",
+    "hardware":  "Intel Core i7-13700, 24 logical processors, 16 GiB installed",
+    "timed_workload":  "Single-threaded Stage 2 CPython process; frozen H2 worker used one Torch intra-op and one inter-op thread",
+    "stage_process_peak_working_set_bytes_snapshot":  112459776,
+    "stage_process_cpu_seconds_snapshot":  753.59375,
+    "concurrent_python_observed":  true,
+    "concurrent_python_threads_snapshot":  26,
+    "concurrent_python_peak_working_set_bytes_snapshot":  2874265600,
+    "concurrent_python_cpu_seconds_snapshot":  528.0625,
+    "concurrent_python_identity":  "Unknown; process command line access unavailable",
+    "interpretation":  "A background Python process became visible during the pilot. Report wall-clock selection as a local pilot; hardware isolation was not established."
+}

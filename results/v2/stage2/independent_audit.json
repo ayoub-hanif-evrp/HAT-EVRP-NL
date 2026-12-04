@@ -1,0 +1,312 @@
+{
+  "official_files_unchanged": 120,
+  "historical_seeds_read": 2525,
+  "historical_seed_fields_scanned": {
+    "json_or_jsonl": 309,
+    "csv_with_relevant_fields": 175
+  },
+  "seed_collisions": [],
+  "synthetic_cases": 851,
+  "geo_cases": 40,
+  "pilot_rows": 594,
+  "status_counts": {
+    "FEASIBLE": 594
+  },
+  "classical_solutions_rechecked": 576,
+  "max_recheck_difference_h": 0.0,
+  "strong_control_initialization_cells": 72,
+  "strong_control_initial_cost_disagreements": {},
+  "one_step_reference": [
+    {
+      "case": "v2-dev_bounds-n20-no_charge-722404800",
+      "status": "PASS",
+      "initial_h": 15.452814279995874,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 15.452814279995874,
+        "calls": 1630,
+        "wall_s": 0.19666329999745358,
+        "generated_moves": 1091,
+        "attempted_moves": 1091,
+        "feasible_moves": 127,
+        "exact_moves": 1091,
+        "infeasible_moves": 964,
+        "exhausted_local_optima": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 15.452814279995874,
+        "calls": 0,
+        "wall_s": 0.013006099994527176,
+        "generated_moves": 1091,
+        "safe_rejections": 1085,
+        "attempted_moves": 6,
+        "feasible_moves": 6,
+        "exact_moves": 6,
+        "exhausted_local_optima": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-no_charge-722404801",
+      "status": "PASS",
+      "initial_h": 11.43982022840331,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 11.318538327971826,
+        "calls": 1710,
+        "wall_s": 0.2878074999898672,
+        "generated_moves": 1068,
+        "attempted_moves": 1068,
+        "feasible_moves": 272,
+        "exact_moves": 1068,
+        "infeasible_moves": 796,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 11.318538327971826,
+        "calls": 0,
+        "wall_s": 0.016392600009567104,
+        "generated_moves": 1068,
+        "safe_rejections": 1062,
+        "attempted_moves": 6,
+        "feasible_moves": 6,
+        "exact_moves": 6,
+        "accepted_ls_moves": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-no_charge-722404802",
+      "status": "PASS",
+      "initial_h": 12.933662885260901,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 12.933440873623452,
+        "calls": 1662,
+        "wall_s": 0.23742269999638665,
+        "generated_moves": 1083,
+        "attempted_moves": 1083,
+        "feasible_moves": 253,
+        "exact_moves": 1083,
+        "infeasible_moves": 830,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 12.933440873623452,
+        "calls": 0,
+        "wall_s": 0.021224800002528355,
+        "generated_moves": 1083,
+        "safe_rejections": 1075,
+        "attempted_moves": 8,
+        "feasible_moves": 8,
+        "exact_moves": 8,
+        "accepted_ls_moves": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-moderate-722404900",
+      "status": "PASS",
+      "initial_h": 21.980286221329905,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 21.900775362295928,
+        "calls": 1919,
+        "wall_s": 0.8539922000054503,
+        "generated_moves": 1062,
+        "attempted_moves": 1062,
+        "feasible_moves": 786,
+        "exact_moves": 1062,
+        "infeasible_moves": 276,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 21.900775362295928,
+        "calls": 11,
+        "wall_s": 0.017508500008261763,
+        "generated_moves": 1062,
+        "safe_rejections": 1047,
+        "attempted_moves": 15,
+        "feasible_moves": 11,
+        "exact_moves": 15,
+        "infeasible_moves": 4,
+        "accepted_ls_moves": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-moderate-722404901",
+      "status": "PASS",
+      "initial_h": 20.517833161673416,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 19.48358922846237,
+        "calls": 1890,
+        "wall_s": 0.5139658999978565,
+        "generated_moves": 1068,
+        "attempted_moves": 1068,
+        "feasible_moves": 738,
+        "exact_moves": 1068,
+        "infeasible_moves": 330,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 19.48358922846237,
+        "calls": 19,
+        "wall_s": 0.03285639999376144,
+        "generated_moves": 1068,
+        "safe_rejections": 1041,
+        "attempted_moves": 27,
+        "feasible_moves": 25,
+        "exact_moves": 27,
+        "infeasible_moves": 2,
+        "accepted_ls_moves": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-moderate-722404902",
+      "status": "PASS",
+      "initial_h": 24.92088520443574,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 23.09453458230014,
+        "calls": 1422,
+        "wall_s": 0.4379938000056427,
+        "generated_moves": 1001,
+        "attempted_moves": 1001,
+        "infeasible_moves": 661,
+        "exact_moves": 1001,
+        "feasible_moves": 340,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 23.09453458230014,
+        "calls": 699,
+        "wall_s": 0.21260009999969043,
+        "generated_moves": 1001,
+        "attempted_moves": 614,
+        "infeasible_moves": 298,
+        "exact_moves": 614,
+        "safe_rejections": 387,
+        "feasible_moves": 316,
+        "accepted_ls_moves": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-high-722404950",
+      "status": "PASS",
+      "initial_h": 29.29671706457615,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 27.748472049688488,
+        "calls": 1757,
+        "wall_s": 0.6186729000037303,
+        "generated_moves": 1086,
+        "attempted_moves": 1086,
+        "feasible_moves": 542,
+        "exact_moves": 1086,
+        "infeasible_moves": 544,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 27.748472049688488,
+        "calls": 53,
+        "wall_s": 0.067267799997353,
+        "generated_moves": 1086,
+        "safe_rejections": 1029,
+        "attempted_moves": 57,
+        "feasible_moves": 50,
+        "exact_moves": 57,
+        "infeasible_moves": 7,
+        "accepted_ls_moves": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-high-722404951",
+      "status": "PASS",
+      "initial_h": 27.135550141020385,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 26.273036720519936,
+        "calls": 1538,
+        "wall_s": 0.3705943999957526,
+        "generated_moves": 1072,
+        "attempted_moves": 1072,
+        "feasible_moves": 231,
+        "exact_moves": 1072,
+        "infeasible_moves": 841,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 26.273036720519936,
+        "calls": 35,
+        "wall_s": 0.024641999989398755,
+        "generated_moves": 1072,
+        "attempted_moves": 44,
+        "feasible_moves": 36,
+        "exact_moves": 44,
+        "safe_rejections": 1028,
+        "infeasible_moves": 8,
+        "accepted_ls_moves": 1
+      }
+    },
+    {
+      "case": "v2-dev_bounds-n20-high-722404952",
+      "status": "PASS",
+      "initial_h": 19.959607484223,
+      "same_best_neighbor": true,
+      "B1": {
+        "status": "EXHAUSTED",
+        "full_h": 19.701317618470284,
+        "calls": 1391,
+        "wall_s": 0.3894819999986794,
+        "generated_moves": 993,
+        "attempted_moves": 993,
+        "infeasible_moves": 806,
+        "exact_moves": 993,
+        "feasible_moves": 187,
+        "accepted_ls_moves": 1
+      },
+      "B2": {
+        "status": "EXHAUSTED",
+        "full_h": 19.701317618470284,
+        "calls": 31,
+        "wall_s": 0.030843600005027838,
+        "generated_moves": 993,
+        "attempted_moves": 38,
+        "infeasible_moves": 31,
+        "exact_moves": 38,
+        "safe_rejections": 955,
+        "feasible_moves": 7,
+        "accepted_ls_moves": 1
+      }
+    }
+  ],
+  "recomputed_ranking": {
+    "selected_b5": "B5_geometry",
+    "primary_regret": 0.25,
+    "solver_share": 0.4414234573498793,
+    "primary_positive_instances": 6
+  },
+  "elapsed_s": 7.578208500010078,
+  "unfiltered_stress": {
+    "method": "B5_geometry",
+    "statuses": {
+      "NO_SOLUTION": 14,
+      "FEASIBLE": 10
+    },
+    "scope": "unfiltered stress; outside the gate metric"
+  }
+}

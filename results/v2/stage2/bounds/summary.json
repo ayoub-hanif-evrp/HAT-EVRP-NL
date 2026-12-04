@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "elapsed_s": 5.394813700011582,
+  "route_cases": 2808,
+  "false_safe": 0,
+  "unknown": 0,
+  "move_cases": 2808,
+  "safe_rejections": 2701
+}

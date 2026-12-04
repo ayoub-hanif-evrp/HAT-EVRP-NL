@@ -1,0 +1,10 @@
+{
+  "selected": "B5_geometry",
+  "paired": 12,
+  "coverage": {
+    "B5_geometry": 12,
+    "B5_charging": 12
+  },
+  "common_feasible": 12,
+  "mean_charging_relative_to_geometry": 0.0017229527391534882
+}

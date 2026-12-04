@@ -2,8 +2,8 @@
 
 | Stage | Status | Revision | Next action |
 |---|---|---|---|
-| 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 outside the scope of this run |
-| 2 | RUNNING | `ccabd4d7c8c241cec654ada8e01e41fd7d3d0a26` | Build safe bounds and classical controls, then run the predeclared headroom gate |
+| 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 gate completed |
+| 2 | PASS | Local gate tag `hat-evrp-nl-v2-stage-02` and [stage report](STAGE_02_REPORT.md) | Stage 3 awaits start |
 | 3 | NOT_STARTED | — | Stage 2 gate |
 | 4 | NOT_STARTED | — | Stage 3 gate |
 | 5 | NOT_STARTED | — | Stage 4 gate |
@@ -33,3 +33,20 @@
 | Compare current source and pre-existing file hashes against the timing manifest and durable working backup | 5 timing-source files, 206 backed-up working files | All timed workload files match. Existing working files match except the deliberately integrated workflow and constructor changes | Stage 1 gate confirmed. Historical datasets, export and figures remain byte-identical in Git |
 
 See [Stage 1 report](STAGE_01_REPORT.md) for gate evidence and reproduction commands.
+
+## Stage 2 entries
+
+| Command or action | Inputs | Outputs and evidence | Runtime or deviation |
+|---|---|---|---|
+| Freeze the protocol, hypothesis, code and split manifests locally | Stage 1 gate and stable user checkout | `67cd47561e6e0b61e35b25cb034912414f8b12e7` and `configs/v2/protocol_dev.yaml` | No official benchmark solves and no model fitting |
+| `python -m scripts.experiments.build_stage2_splits --output results/v2/stage2/splits` | Versioned synthetic descriptors and seed bands | 851 instances, all conditioning attempts, 14 unresolved stress draws | Reported generation times by split in manifest |
+| `python -m unittest tests.test_stage2_classical -v` | Tiny continuous references, directed metric, move coverage, deadline and deterministic-start contracts | Seven focused regression tests passed | 0.176 s |
+| `python -m scripts.experiments.run_stage2 bounds --output results/v2/stage2/bounds` | Separate fresh 27-case audit subset | 2,808 route labels, 2,808 move labels, 2,701 safe rejections | 5.395 s, zero false safe rejections or unknown oracle statuses |
+| `python -m scripts.experiments.build_stage2_geography` twice with raw sources and the archived points | 2026 Census Places, DOE AFDC public CCS points, Renault and Ford manufacturer data | 40 locked, witnessed geographic cases and both curve calibrations | Byte-identical scenario manifests. Pipe-delimited Gazetteer schema recognized after initial parser error |
+| `python -m scripts.experiments.build_stage2_references --sources results/v2/stage2/references/source_rows.csv --output results/v2/stage2/references` | Froger supplement Tables 3–4 and Wang author copy Tables C1–C2 | All 120 reference values, legacy audit, explicit Wang mismatch | Published 60 values all matched; 32 verified later improvements |
+| `python -m scripts.experiments.run_stage2 pilot` | 24 matched development instances and the archived H2 checkpoint | 594/594 validated runs including all 18 H2 rows. Geometry priority selected for B5 | 1,547.907 summed wall seconds. A background process was observed during part of the matrix |
+| `python -m scripts.experiments.run_stage2 headroom` | 24 fresh instances at two search states and the frozen B5 selection | 3,846 exact labels. At n=80 high, 25% median regret at top 20 and 44.14% oracle share. Six of six cases had positive exact gain | Gate passes. 4.612 exclusive label-solver seconds. Pooled absolute gain missed was 1.03% |
+| `python -m scripts.experiments.audit_stage2 --stress` | Frozen pilot rows, raw labels, official inventory and historical seed records | 576 exact incumbent replays and nine exhaustive one-step controls. The stress split has 10 feasible and 14 unresolved cases | 7.578 s for the replay audit and 42.284 summed wall seconds for stress |
+| Stage 1 lock smoke and Stage 2 compilation on the workspace and isolated gate snapshot | Locked Python 3.12 CPU environment | 144 workspace tests and 133 gate snapshot tests. Compilation, oracle sanity and frozen checkpoint loading passed in both | 29.895 s workspace smoke and 39.413 s snapshot verification. The first snapshot path exceeded the Windows bytecode path limit. A shorter temporary path resolved it |
+
+See the [Stage 2 report](STAGE_02_REPORT.md) for measurements, limitations and reproduction commands.
