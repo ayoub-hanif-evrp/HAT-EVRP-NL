@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import csv
 import re
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,12 +191,21 @@ class PublicationFigureTests(unittest.TestCase):
         import sys
 
         sys.path.insert(0, str(ROOT / "scripts" / "reporting"))
-        from publication_figures import build_all_main_figures
-        from reporting_paths import FIGURES, MAIN_FIGURES
+        import bc_rl_full_figures
+        import publication_figures
+        from reporting_paths import MAIN_FIGURES
 
-        build_all_main_figures()
-        present = sorted(p.name for p in FIGURES.glob("*.png"))
-        self.assertEqual(present, sorted(MAIN_FIGURES))
+        with TemporaryDirectory() as temp:
+            figures = Path(temp) / "main"
+            supplementary = Path(temp) / "supplementary"
+            with (
+                patch.multiple(publication_figures, FIGURES=figures, SUPP_FIGURES=supplementary,
+                               ARCHIVE_FIGURES=Path(temp) / "archive"),
+                patch.multiple(bc_rl_full_figures, FIGURES=figures, SUPP_FIGURES=supplementary),
+            ):
+                publication_figures.build_all_main_figures()
+            present = sorted(p.name for p in figures.glob("*.png"))
+            self.assertEqual(present, sorted(MAIN_FIGURES))
 
 
 if __name__ == "__main__":

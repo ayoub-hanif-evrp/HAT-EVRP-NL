@@ -1,0 +1,300 @@
+{
+  "planned_and_unique": 416,
+  "status_counts": {
+    "FEASIBLE": 312,
+    "NO_SOLUTION": 24,
+    "TIMEOUT": 80
+  },
+  "total_wall_s": 718.7198612998327,
+  "generation_s": 1.486179899860872,
+  "process_peak_working_set_bytes_observed": 95797248,
+  "counter_and_timing_violations": {},
+  "charging_intensive_optimized": {
+    "10": {
+      "statuses": {
+        "FEASIBLE": 18,
+        "NO_SOLUTION": 2
+      },
+      "wall_s": 0.37849380003171973,
+      "exclusive_solver_share": 0.8339980739667617,
+      "max_phase_overshoot_s": 0.0,
+      "feasible_share_only": 0.834574479367794
+    },
+    "20": {
+      "statuses": {
+        "NO_SOLUTION": 4,
+        "FEASIBLE": 16
+      },
+      "wall_s": 1.516159700040589,
+      "exclusive_solver_share": 0.8843705581146923,
+      "max_phase_overshoot_s": 0.0,
+      "feasible_share_only": 0.884640382876259
+    },
+    "40": {
+      "statuses": {
+        "FEASIBLE": 14,
+        "NO_SOLUTION": 6
+      },
+      "wall_s": 6.23488989994803,
+      "exclusive_solver_share": 0.92133567586874,
+      "max_phase_overshoot_s": 0.0,
+      "feasible_share_only": 0.9173799461478075
+    },
+    "80": {
+      "statuses": {
+        "FEASIBLE": 20
+      },
+      "wall_s": 40.47130979996291,
+      "exclusive_solver_share": 0.955094801494592,
+      "max_phase_overshoot_s": 0.0,
+      "feasible_share_only": 0.955094801494592
+    },
+    "160": {
+      "statuses": {
+        "TIMEOUT": 20
+      },
+      "wall_s": 100.2975137999747,
+      "exclusive_solver_share": 0.9732278478538521,
+      "max_phase_overshoot_s": 0.004927999994833954,
+      "feasible_share_only": null
+    }
+  },
+  "size_regime_mode_details": {
+    "10": {
+      "ordinary/optimized": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 0.6846880000521196,
+        "exclusive_solver_share": 0.8448560511751414,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.8448560511751414
+      },
+      "ordinary/no_shortcuts": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 0.8255643000011332,
+        "exclusive_solver_share": 0.8987652443047959,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.8987652443047959
+      },
+      "charging_intensive/optimized": {
+        "statuses": {
+          "FEASIBLE": 18,
+          "NO_SOLUTION": 2
+        },
+        "wall_s": 0.37849380003171973,
+        "exclusive_solver_share": 0.8339980739667617,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.834574479367794
+      },
+      "charging_intensive/no_shortcuts": {
+        "statuses": {
+          "FEASIBLE": 18,
+          "NO_SOLUTION": 2
+        },
+        "wall_s": 0.4762423999782186,
+        "exclusive_solver_share": 0.8752316014600541,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.8755174809960677
+      }
+    },
+    "20": {
+      "ordinary/optimized": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 1.6529361000139033,
+        "exclusive_solver_share": 0.8683117874437121,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.8683117874437121
+      },
+      "ordinary/no_shortcuts": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 2.9391147999995155,
+        "exclusive_solver_share": 0.9286128256936672,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.9286128256936672
+      },
+      "charging_intensive/optimized": {
+        "statuses": {
+          "NO_SOLUTION": 4,
+          "FEASIBLE": 16
+        },
+        "wall_s": 1.516159700040589,
+        "exclusive_solver_share": 0.8843705581146923,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.884640382876259
+      },
+      "charging_intensive/no_shortcuts": {
+        "statuses": {
+          "NO_SOLUTION": 4,
+          "FEASIBLE": 16
+        },
+        "wall_s": 2.228100299995276,
+        "exclusive_solver_share": 0.9216963437283537,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.9224383326088483
+      }
+    },
+    "40": {
+      "ordinary/optimized": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 3.856330899972818,
+        "exclusive_solver_share": 0.8696350980542928,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.8696350980542928
+      },
+      "ordinary/no_shortcuts": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 12.407244699978037,
+        "exclusive_solver_share": 0.9530167323004337,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.9530167323004337
+      },
+      "charging_intensive/optimized": {
+        "statuses": {
+          "FEASIBLE": 14,
+          "NO_SOLUTION": 6
+        },
+        "wall_s": 6.23488989994803,
+        "exclusive_solver_share": 0.92133567586874,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.9173799461478075
+      },
+      "charging_intensive/no_shortcuts": {
+        "statuses": {
+          "FEASIBLE": 14,
+          "NO_SOLUTION": 6
+        },
+        "wall_s": 9.355196500007878,
+        "exclusive_solver_share": 0.9496966739167805,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.9487720177214122
+      }
+    },
+    "80": {
+      "ordinary/optimized": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 9.934959199919831,
+        "exclusive_solver_share": 0.8505021239087104,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.8505021239087104
+      },
+      "ordinary/no_shortcuts": {
+        "statuses": {
+          "FEASIBLE": 18,
+          "TIMEOUT": 2
+        },
+        "wall_s": 79.24561670002004,
+        "exclusive_solver_share": 0.9764702418198791,
+        "max_phase_overshoot_s": 0.0013946000108262524,
+        "feasible_share_only": 0.9766251079308751
+      },
+      "charging_intensive/optimized": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 40.47130979996291,
+        "exclusive_solver_share": 0.955094801494592,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.955094801494592
+      },
+      "charging_intensive/no_shortcuts": {
+        "statuses": {
+          "FEASIBLE": 18,
+          "TIMEOUT": 2
+        },
+        "wall_s": 68.89462079998339,
+        "exclusive_solver_share": 0.9741208126307414,
+        "max_phase_overshoot_s": 0.0018804999999701977,
+        "feasible_share_only": 0.9741617575903543
+      }
+    },
+    "160": {
+      "ordinary/optimized": {
+        "statuses": {
+          "FEASIBLE": 20
+        },
+        "wall_s": 47.80909009996685,
+        "exclusive_solver_share": 0.8915823896892912,
+        "max_phase_overshoot_s": 0.0,
+        "feasible_share_only": 0.8915823896892912
+      },
+      "ordinary/no_shortcuts": {
+        "statuses": {
+          "TIMEOUT": 20
+        },
+        "wall_s": 100.30373389998567,
+        "exclusive_solver_share": 0.9853251993548213,
+        "max_phase_overshoot_s": 0.006419500001356937,
+        "feasible_share_only": null
+      },
+      "charging_intensive/optimized": {
+        "statuses": {
+          "TIMEOUT": 20
+        },
+        "wall_s": 100.2975137999747,
+        "exclusive_solver_share": 0.9732278478538521,
+        "max_phase_overshoot_s": 0.004927999994833954,
+        "feasible_share_only": null
+      },
+      "charging_intensive/no_shortcuts": {
+        "statuses": {
+          "TIMEOUT": 20
+        },
+        "wall_s": 100.27553729999636,
+        "exclusive_solver_share": 0.9850865271828753,
+        "max_phase_overshoot_s": 0.0039071999926818535,
+        "feasible_share_only": null
+      }
+    },
+    "320": {
+      "ordinary/optimized": {
+        "statuses": {
+          "TIMEOUT": 4
+        },
+        "wall_s": 32.22220469999593,
+        "exclusive_solver_share": 0.8881036436297153,
+        "max_phase_overshoot_s": 0.012829999992391095,
+        "feasible_share_only": null
+      },
+      "ordinary/no_shortcuts": {
+        "statuses": {
+          "TIMEOUT": 4
+        },
+        "wall_s": 32.223329699991154,
+        "exclusive_solver_share": 0.9867220487622372,
+        "max_phase_overshoot_s": 0.007157500003813766,
+        "feasible_share_only": null
+      },
+      "charging_intensive/optimized": {
+        "statuses": {
+          "TIMEOUT": 4
+        },
+        "wall_s": 32.26644540000416,
+        "exclusive_solver_share": 0.9774568133879602,
+        "max_phase_overshoot_s": 0.005563599988818169,
+        "feasible_share_only": null
+      },
+      "charging_intensive/no_shortcuts": {
+        "statuses": {
+          "TIMEOUT": 4
+        },
+        "wall_s": 32.22053850001248,
+        "exclusive_solver_share": 0.9863912547530717,
+        "max_phase_overshoot_s": 0.004696999996667728,
+        "feasible_share_only": null
+      }
+    }
+  }
+}

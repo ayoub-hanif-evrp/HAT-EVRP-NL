@@ -25,6 +25,25 @@ class ChargingCurve:
     energies: tuple[float, ...]
 
 
+def validate_charging_curve(curve: ChargingCurve, battery_wh: float) -> None:
+    """Validate cumulative hours as a convex function of energy in Wh."""
+    times, energies = curve.times, curve.energies
+    if len(times) != len(energies) or len(times) < 2:
+        raise ValueError(f"{curve.station_type}: invalid charging breakpoints")
+    if not all(math.isfinite(x) for x in (*times, *energies)):
+        raise ValueError(f"{curve.station_type}: nonfinite charging breakpoints")
+    if times[0] != 0 or energies[0] != 0 or energies[-1] != battery_wh:
+        raise ValueError(f"{curve.station_type}: charging curve must span zero to capacity")
+    segments = list(zip(times, times[1:], energies, energies[1:]))
+    if any(t1 <= t0 or e1 <= e0 for t0, t1, e0, e1 in segments):
+        raise ValueError(f"{curve.station_type}: charging breakpoints must strictly increase")
+    slopes = [(t1 - t0) / (e1 - e0) for t0, t1, e0, e1 in segments]
+    if any(not math.isfinite(m) or m <= 0 or not math.isfinite(1 / m) for m in slopes):
+        raise ValueError(f"{curve.station_type}: invalid charging slope")
+    if any(b < a and not math.isclose(a, b, rel_tol=1e-12) for a, b in zip(slopes, slopes[1:])):
+        raise ValueError(f"{curve.station_type}: cumulative charging time must be convex")
+
+
 @dataclass
 class Instance:
     name: str
@@ -77,6 +96,8 @@ def parse_instance(path: str | Path) -> Instance:
     if [node.id for node in parsed_nodes] != list(range(len(parsed_nodes))):
         raise ValueError(f"{name}: node IDs must be contiguous from zero")
     nodes = tuple(parsed_nodes)
+    if any(n.kind not in (0, 1, 2) or not all(map(math.isfinite, (n.x, n.y))) for n in nodes):
+        raise ValueError(f"{name}: invalid node kind or coordinates")
 
     depots = tuple(node.id for node in nodes if node.kind == 0)
     if len(depots) != 1:
@@ -91,6 +112,8 @@ def parse_instance(path: str | Path) -> Instance:
     consumption = float(_required_text(vehicle, "./custom/consumption_rate"))
     battery = float(_required_text(vehicle, "./custom/battery_capacity"))
     max_route = float(_required_text(vehicle, "max_travel_time"))
+    if any(not math.isfinite(v) or v <= 0 for v in (speed, consumption, battery, max_route)):
+        raise ValueError(f"{name}: speed, consumption, capacity and duration must be finite and positive")
 
     curves: dict[str, ChargingCurve] = {}
     for function in vehicle.findall("./custom/charging_functions/function"):
@@ -102,16 +125,12 @@ def parse_instance(path: str | Path) -> Instance:
             )
             for point in function.findall("breakpoint")
         ]
-        if len(points) < 2:
-            raise ValueError(f"{name}: charging curve {station_type} has <2 points")
+        if len(points) < 2 or station_type in curves:
+            raise ValueError(f"{name}: missing breakpoints or duplicate curve {station_type}")
         times, energies = zip(*points)
-        if any(b <= a for a, b in zip(times, times[1:])):
-            raise ValueError(f"{name}: non-increasing times in {station_type} curve")
-        if any(b <= a for a, b in zip(energies, energies[1:])):
-            raise ValueError(f"{name}: non-increasing energies in {station_type} curve")
-        if abs(energies[0]) > 1e-12 or abs(energies[-1] - battery) > 1e-9:
-            raise ValueError(f"{name}: {station_type} curve does not span [0, Q]")
-        curves[station_type] = ChargingCurve(station_type, times, energies)
+        curve = ChargingCurve(station_type, times, energies)
+        validate_charging_curve(curve, battery)
+        curves[station_type] = curve
 
     for station in stations:
         station_type = nodes[station].station_type
@@ -119,11 +138,14 @@ def parse_instance(path: str | Path) -> Instance:
             raise ValueError(f"{name}: station {station} has no matching curve")
 
     service_times = [0.0] * len(nodes)
+    requested = set()
     for request in root.findall("./requests/request"):
         node_id = int(request.attrib["node"])
-        service_times[node_id] = float(_required_text(request, "service_time"))
-    if any(service_times[node] < 0 for node in customers):
-        raise ValueError(f"{name}: negative service time")
+        value = float(_required_text(request, "service_time"))
+        if node_id not in customers or node_id in requested or not math.isfinite(value) or value < 0:
+            raise ValueError(f"{name}: invalid request or service time at node {node_id}")
+        requested.add(node_id)
+        service_times[node_id] = value
 
     distances: list[tuple[float, ...]] = []
     travel: list[tuple[float, ...]] = []

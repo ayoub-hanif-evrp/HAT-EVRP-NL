@@ -1,0 +1,35 @@
+# HAT-EVRP-NL v2 progress ledger
+
+| Stage | Status | Revision | Next action |
+|---|---|---|---|
+| 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 outside the scope of this run |
+| 2 | NOT_STARTED | — | Stage 1 gate |
+| 3 | NOT_STARTED | — | Stage 2 gate |
+| 4 | NOT_STARTED | — | Stage 3 gate |
+| 5 | NOT_STARTED | — | Stage 4 gate |
+
+## Stage 1 entries
+
+| Command or action | Inputs | Outputs and evidence | Runtime or deviation |
+|---|---|---|---|
+| Read all 460 lines of the master plan | `prompts/HAT_EVRP_NL_RESEARCH_AGENT_MASTER_PLAN.md` | Stage 1 requirements and 30% research gate | Completed before changing files |
+| `git status --short`, `git branch -av`, `git remote -v`, `git log -6 --oneline`, `git count-objects -vH` | Local checkout | `main` and `bc-rl-v1` at `e3e130f`. Five modified files plus untracked decoder code, tests, documentation, and pilot results | The checkout was already dirty |
+| `git tag hat-evrp-nl-v1-frozen-e3e130f e3e130f`; `git switch -c research/oracle-efficient-v2` | Local baseline and user working changes | Local tag and branch | The sandbox required approval to write Git refs. No push |
+| Preserve pre-existing working copies and both binary Git diffs | Modified and untracked files plus the ignored DIMACS checker tree | `preexisting-work-verified.zip` under the local external archive directory `hat-evrp-nl-v2-e3e130f`. 206 files. ZIP CRCs, per-file SHA-256, and the captured working diff verified | 8,682,665 bytes, SHA-256 `46f842e43575a9b657048269b8e3db3bd064643985808fa3b875be5b2c860386` |
+| Attempt isolated Windows install from PyPI and the PyTorch CPU index | Python 3.12.10, repository pins | Package indexes yielded no usable candidates under the network-restricted shell | Retry with locally cached wheels |
+| `git bundle verify` and clone the v1 tag from the bundle | Verified baseline branches and local tag | `hat-evrp-nl-v1.bundle` and detached recovery checkout at `e3e130f` | Verified complete Git history and recovered all 1,654 tracked paths |
+| Fresh Windows venv install, CPU wheel first and pinned requirements second | CPython 3.12.10, PyPI and official PyTorch CPU index | PyTorch 2.14.0+cpu, measured lock in `configs/v2/requirements-stage1-cpu.txt`; pip check clean | Escalated package retrieval succeeded. Cache-only fallback lacked required wheels |
+| Inspect GitHub Actions run `40226221861`, job `121268053467` | Authenticated job list and log | `results/v2/stage1/historical_ci.json` | Install failed on Python 3.11 and NumPy 2.5.3. Syntax, tests and sanity skipped remotely |
+| `python -m unittest tests.test_stage1_oracle -v` | Analytical fixtures and independent continuous station-interleaving reference | 35 tested instances, including 24 deterministic stress fixtures | Initial manual full-charge fixture expected 2.65 h; corrected arithmetic to 2.75 h after inspecting the charge at each visit |
+| `python -m scripts.experiments.verify_stage1 --archive-checkout <v1-checkout> --output results/v2/stage1/correctness` | 120 official XMLs, the saved legacy XML, 288 fresh synthetic orderings | Published raw replay, per-file hashes and route-by-route comparison | Initial BC/RL comparator referred to a different route plan. Preserved first attempt and compared the export with the charging study that matches its decomposition |
+| `python -m pytest -q -p no:cacheprovider` with the host's existing environment | Existing suites before smoke scratch fix | 128 passed and 3 temporary-file permission failures | All three failures involved Windows sandbox access to the default temp directory. Final checks use a workspace scratch directory |
+| `python -m scripts.experiments.profile_stage1 --output results/v2/stage1/profile` | Stage 1 CPU environment and frozen 416-row matrix | Raw rows, strata, memory samples and counter audit | 718.720 s timed work, 312 feasible, 80 timeouts, 24 no solution. Research feasibility gate passes |
+| `python -m scripts.experiments.profile_stage1_large_phases results/v2/stage1/large_phase_pilot` | Same 160/320 instances with checked singleton starts | 48 completed and independently checked search runs | Supplement excluded from original gate ratio |
+| `python -m cProfile` on separate runs | n=80 synthetic, first profile seed and one original feasible seed | Two unsuccessful profiler traces and one completed three-phase attribution trace | Measured ratios use the unprofiled matrix |
+| `python -m scripts.experiments.inventory_stage1 --archive <verified-archive> --apply` | Verified frozen tag, cloned recovery checkout, archived working-state files | `CLEANUP_MANIFEST.csv`, path-import graph, storage audit | Archived 82 closed-study files and removed 35 bytecode caches |
+| `python scripts/stage1_smoke.py --install --environment .venv-stage1/lock-verified` | Fresh CPU lock and archived trusted checkpoint | Installation log and historical smoke | 177.955 s. Final smoke after export and test-scratch fixes 26.588 s. Pytest 137 passes and 39 subtests in 29.37 s |
+| Validate saved XMLs with official schema and run `scripts/experiments/check_stage1_dimacs.ps1` | Unmodified DIMACS XSD and Java checker, legacy and fresh export | Legacy errors kept alongside fresh feasibility and objective reports | Fresh XML valid. Independent Java objective differs by 8.87e-10 h |
+| `git checkout-index --all --prefix=<scratch-checkout>`; `python scripts/stage1_smoke.py` | Staged Stage 1 snapshot without unrelated pre-existing decoder changes | `results/v2/stage1/smoke_gate_snapshot.log` | 126 tests pass in 20.371 s. Compilation, sanity and checkpoint load pass. Total smoke 28.121 s |
+| Compare current source and pre-existing file hashes against the timing manifest and durable working backup | 5 timing-source files, 206 backed-up working files | All timed workload files match. Existing working files match except the deliberately integrated workflow and constructor changes | Stage 1 gate confirmed. Historical datasets, export and figures remain byte-identical in Git |
+
+See [Stage 1 report](STAGE_01_REPORT.md) for gate evidence and reproduction commands.

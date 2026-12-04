@@ -13,16 +13,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install frvcpy pillow matplotlib numpy pandas
-      - name: Syntax check
-        run: python -m compileall -q .
-      - name: Full unit test discovery
-        run: python -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Dataset sanity
-        run: python evaluate.py --mode sanity --data dataset
+          python-version: "3.12.10"
+      - name: Install pinned CPU dependencies and run smoke checks
+        run: python scripts/stage1_smoke.py --install

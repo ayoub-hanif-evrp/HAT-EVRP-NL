@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 import math
 import random
+from time import perf_counter
 
 from charging import FixedRouteOracle, RoutePlan
 
@@ -71,6 +73,7 @@ def local_search(
     operators: str = "basic",
     deadline: float | None = None,
     clock=None,
+    timings: Counter | None = None,
 ) -> tuple[list[tuple[int, ...]], list[RoutePlan], int, SearchDiagnostics]:
     """Best-improvement neighborhoods with exact FRVCP evaluations.
 
@@ -93,7 +96,7 @@ def local_search(
     now = clock or _time.perf_counter
 
     def remaining() -> int:
-        return evaluation_budget - diag.evaluations
+        return 0 if diag.deadline_hit else evaluation_budget - diag.evaluations
 
     def past_deadline() -> bool:
         return deadline is not None and now() >= deadline
@@ -421,11 +424,15 @@ def local_search(
                 for name in order:
                     if name not in alive or remaining() <= 0:
                         continue
+                    started = perf_counter() if timings is not None else 0.0
                     try:
                         move = next(streams[name])
                     except StopIteration:
                         alive.discard(name)
                         continue
+                    if timings is not None:
+                        timings["candidate_generation"] += perf_counter() - started
+                        timings["candidate_count"] += 1
                     progressed = True
                     if name == "two_opt":
                         best_objective, best_routes, best_plans = apply_two_opt(
@@ -482,6 +489,9 @@ def ruin_and_repair(
     seed: int = 0,
     destroy_min: int = 2,
     destroy_max: int = 4,
+    *,
+    deadline: float | None = None,
+    timings: Counter | None = None,
 ) -> tuple[list[tuple[int, ...]], list[RoutePlan], int, SearchDiagnostics]:
     """Bounded ruin-and-repair with charging-aware cheapest/regret repair.
 
@@ -498,6 +508,10 @@ def ruin_and_repair(
     improvements = 0
 
     def remaining() -> int:
+        if deadline is not None and perf_counter() >= deadline:
+            diag.deadline_hit = True
+            diag.stopped_reason = "deadline"
+            return 0
         return evaluation_budget - diag.evaluations
 
     def solve(name: str, customer_route: tuple[int, ...]) -> RoutePlan | None:
@@ -505,6 +519,11 @@ def ruin_and_repair(
             return None
         stats = diag.ensure(name)
         plan = oracle.solve(customer_route)
+        if deadline is not None:
+            overshoot = perf_counter() - deadline
+            if overshoot > 0:
+                diag.deadline_hit = True
+                diag.overtime_s += overshoot
         diag.evaluations += 1
         stats.oracle_evals += 1
         return plan
@@ -551,6 +570,14 @@ def ruin_and_repair(
                 ruined.append(kept)
         return ruined, sorted(remove)
 
+    def insert(target, position, customer):
+        started = perf_counter() if timings is not None else 0.0
+        candidate = target[:position] + (customer,) + target[position:]
+        if timings is not None:
+            timings["candidate_generation"] += perf_counter() - started
+            timings["candidate_count"] += 1
+        return candidate
+
     def cheapest_insert(
         name: str,
         base_routes: list[tuple[int, ...]],
@@ -563,7 +590,7 @@ def ruin_and_repair(
             for pos in range(len(target) + 1):
                 if remaining() < 1:
                     return best
-                inserted = target[:pos] + (customer,) + target[pos:]
+                inserted = insert(target, pos, customer)
                 plan = solve(name, inserted)
                 if plan is None or not plan.feasible:
                     continue
@@ -603,7 +630,7 @@ def ruin_and_repair(
                 for pos in (0, len(target) // 2, len(target)):
                     if remaining() < 1:
                         break
-                    inserted = target[:pos] + (customer,) + target[pos:]
+                    inserted = insert(target, pos, customer)
                     plan = solve("repair_regret", inserted)
                     if plan is not None and plan.feasible:
                         delta = plan.duration_hours - base_plans[t].duration_hours
@@ -628,7 +655,10 @@ def ruin_and_repair(
     for _it in range(max_iterations):
         if remaining() <= 0:
             break
+        started = perf_counter() if timings is not None else 0.0
         ruined, removed = destroy(current_routes)
+        if timings is not None:
+            timings["candidate_generation"] += perf_counter() - started
         if not removed:
             continue
         # Re-optimize remaining routes after destroy.

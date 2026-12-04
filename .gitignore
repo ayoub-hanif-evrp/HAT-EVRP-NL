@@ -2,4 +2,7 @@ __pycache__/
 *.py[cod]
 
 tools/
+.venv-stage1/
+.pytest_cache/
+.stage1-scratch/
 

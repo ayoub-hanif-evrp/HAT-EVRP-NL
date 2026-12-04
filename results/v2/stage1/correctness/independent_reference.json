@@ -1,0 +1,1322 @@
+[
+  {
+    "fixture": "no_charge",
+    "reference_h": 0.65,
+    "analytical_h": 0.65,
+    "reference_feasible": true,
+    "enumerated_sequences": 4,
+    "max_arcs": 18,
+    "no_shortcuts": {
+      "objective_h": 0.65,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 0.65,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "one_charge",
+    "reference_h": 1.4000000000000001,
+    "analytical_h": 1.4,
+    "reference_feasible": true,
+    "enumerated_sequences": 3,
+    "max_arcs": 25,
+    "no_shortcuts": {
+      "objective_h": 1.4,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          1.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 1.4,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          1.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "repeat_breakpoint",
+    "reference_h": 2.15,
+    "analytical_h": 2.15,
+    "reference_feasible": true,
+    "enumerated_sequences": 1,
+    "max_arcs": 9,
+    "no_shortcuts": {
+      "objective_h": 2.15,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          2.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 2.15,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          2.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "two_technologies",
+    "reference_h": 4.75,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 3,
+    "max_arcs": 15,
+    "no_shortcuts": {
+      "objective_h": 4.749999999999999,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          4.0
+        ],
+        [
+          2,
+          6.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 4.749999999999999,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          4.0
+        ],
+        [
+          2,
+          6.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "crossing_technologies",
+    "reference_h": 4.5,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 3,
+    "max_arcs": 15,
+    "no_shortcuts": {
+      "objective_h": 4.499999999999999,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          4.0
+        ],
+        [
+          2,
+          6.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 4.499999999999999,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          4.0
+        ],
+        [
+          2,
+          6.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "unreachable",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 37,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "exact_capacity",
+    "reference_h": 1.25,
+    "analytical_h": 1.25,
+    "reference_feasible": true,
+    "enumerated_sequences": 4,
+    "max_arcs": 37,
+    "no_shortcuts": {
+      "objective_h": 1.25,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          0.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 1.25,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "full_charge",
+    "reference_h": 2.75,
+    "analytical_h": 2.75,
+    "reference_feasible": true,
+    "enumerated_sequences": 1,
+    "max_arcs": 9,
+    "no_shortcuts": {
+      "objective_h": 2.75,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 2.75,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "near_zero_charge",
+    "reference_h": 1.2500003000000002,
+    "analytical_h": 1.2500003,
+    "reference_feasible": true,
+    "enumerated_sequences": 3,
+    "max_arcs": 37,
+    "no_shortcuts": {
+      "objective_h": 1.2500003,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          2.000000000279556e-06
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 1.2500003,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          2.000000000279556e-06
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "horizon_equality",
+    "reference_h": 2.15,
+    "analytical_h": 2.15,
+    "reference_feasible": true,
+    "enumerated_sequences": 1,
+    "max_arcs": 4,
+    "no_shortcuts": {
+      "objective_h": 2.15,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          2.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 2.15,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          2,
+          2.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          2,
+          4.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "over_horizon",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 1,
+    "max_arcs": 4,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_00",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 2,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_01",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_02",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_03",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_04",
+    "reference_h": 2.4000000000000004,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 28,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": 2.4000000000000004,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 2.4000000000000004,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "stress_05",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 5,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_06",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 3,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_07",
+    "reference_h": 2.4000000000000004,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 28,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": 2.4000000000000004,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 2.4000000000000004,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "stress_08",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_09",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 5,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_10",
+    "reference_h": 2.4000000000000004,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 2,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": 2.4,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 2.4,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          3,
+          3.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "stress_11",
+    "reference_h": 3.3000000000000003,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 52,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": 3.3,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          4,
+          0.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 3.3,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          4,
+          0.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "stress_12",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_13",
+    "reference_h": 3.3000000000000003,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 278,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": 3.3,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          4,
+          0.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 3.3,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          3,
+          6.0
+        ],
+        [
+          4,
+          0.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "stress_14",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_15",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_16",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_17",
+    "reference_h": 3.55,
+    "analytical_h": null,
+    "reference_feasible": true,
+    "enumerated_sequences": 52,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": 3.55,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          4,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          4,
+          4.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          3,
+          2.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    },
+    "optimized": {
+      "objective_h": 3.55,
+      "status": "FEASIBLE",
+      "stops": [
+        [
+          0,
+          null
+        ],
+        [
+          4,
+          6.0
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          4,
+          4.0
+        ],
+        [
+          2,
+          null
+        ],
+        [
+          3,
+          2.0
+        ],
+        [
+          0,
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "fixture": "stress_18",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_19",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_20",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 2,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_21",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_22",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 20,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  },
+  {
+    "fixture": "stress_23",
+    "reference_h": null,
+    "analytical_h": null,
+    "reference_feasible": false,
+    "enumerated_sequences": 0,
+    "max_arcs": 13,
+    "no_shortcuts": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    },
+    "optimized": {
+      "objective_h": null,
+      "status": "INFEASIBLE",
+      "stops": null
+    }
+  }
+]

@@ -1,0 +1,7 @@
+﻿<checker>\src\utilities\Utilities.java:418: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+			result[i] = new Integer(array[i]);
+			            ^
+<checker>\src\utilities\Utilities.java:439: warning: [removal] Double(double) in Double has been deprecated and marked for removal
+			result[i] = new Double(array[i]);
+			            ^
+2 warnings

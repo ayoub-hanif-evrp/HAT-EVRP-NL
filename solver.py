@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from collections import Counter
 import math
 import random
 import time
@@ -43,6 +44,11 @@ def randomized_greedy(
     local_search_budget: int = 2000,
     deterministic_first: bool = True,
     local_operators: str = "basic",
+    max_oracle_calls: int | None = None,
+    *,
+    oracle: FixedRouteOracle | None = None,
+    deadline: float | None = None,
+    timings: Counter | None = None,
 ) -> BaselineResult:
     """Append customers by least feasible duration increase, with an RCL.
 
@@ -53,12 +59,31 @@ def randomized_greedy(
     changing the seed actually changes constructions.
     """
     start = time.perf_counter()
-    oracle = FixedRouteOracle(instance)
+    oracle = FixedRouteOracle(instance) if oracle is None else oracle
+    if timings is not None:
+        def counted(category, function, *args):
+            started = time.perf_counter()
+            try:
+                return function(*args)
+            finally:
+                timings[category] += time.perf_counter() - started
+    else:
+        def counted(_category, function, *args):
+            return function(*args)
+
+    def stop() -> bool:
+        return (max_oracle_calls is not None and oracle.calls >= max_oracle_calls
+                or deadline is not None and time.perf_counter() >= deadline)
+
     best: tuple[float, list[tuple[int, ...]], list[RoutePlan]] | None = None
     failure_reason = ""
     unique_constructions: set[tuple[tuple[int, ...], ...]] = set()
+    budget_hit = False
 
     for restart in range(restarts):
+        if stop():
+            budget_hit = True
+            break
         rng = random.Random(seed + restart)
         unassigned = set(instance.customers)
         routes: list[tuple[int, ...]] = []
@@ -70,14 +95,29 @@ def randomized_greedy(
             final_plan: RoutePlan | None = None
 
             while unassigned:
+                if stop():
+                    budget_hit = True
+                    break
                 options: list[tuple[float, int, RoutePlan]] = []
-                for customer in sorted(unassigned):
-                    plan = oracle.solve((*sequence, customer))
+                rank_started = time.perf_counter() if timings is not None else 0.0
+                ordered = sorted(unassigned)
+                if timings is not None:
+                    timings["candidate_generation"] += time.perf_counter() - rank_started
+                for customer in ordered:
+                    if stop():
+                        budget_hit = True
+                        break
+                    candidate_started = time.perf_counter() if timings is not None else 0.0
+                    candidate = (*sequence, customer)
+                    if timings is not None:
+                        timings["candidate_generation"] += time.perf_counter() - candidate_started
+                        timings["candidate_count"] += 1
+                    plan = oracle.solve(candidate)
                     if plan.feasible:
                         options.append(
                             (plan.duration_hours - current_duration, customer, plan)
                         )
-                if not options:
+                if budget_hit or not options:
                     break
                 options.sort(key=lambda option: (option[0], option[1]))
                 use_deterministic = deterministic_first and restart == 0
@@ -90,6 +130,11 @@ def randomized_greedy(
                 current_duration = final_plan.duration_hours
                 unassigned.remove(customer)
 
+            if budget_hit:
+                failure_reason = ("construction deadline"
+                                  if deadline is not None and time.perf_counter() >= deadline
+                                  else "oracle budget exhausted")
+                break
             if not sequence or final_plan is None:
                 failure_reason = (
                     f"no feasible singleton route for customers {sorted(unassigned)}"
@@ -98,9 +143,11 @@ def randomized_greedy(
             routes.append(sequence)
             plans.append(final_plan)
 
+        if budget_hit:
+            break
         if unassigned:
             continue
-        valid, reason = check_solution(instance, plans)
+        valid, reason = counted("validation", check_solution, instance, plans)
         if not valid:
             failure_reason = reason
             continue
@@ -129,16 +176,19 @@ def randomized_greedy(
 
     objective, routes, plans = best
     local_start = time.perf_counter()
+    remaining_calls = None if max_oracle_calls is None else max(0, max_oracle_calls - oracle.calls)
+    search_budget = local_search_budget if remaining_calls is None else min(local_search_budget, remaining_calls)
     routes, plans, improvements, _diag = local_search(
         routes,
         plans,
         oracle,
-        max_passes=local_search_passes,
-        evaluation_budget=local_search_budget,
+        max_passes=local_search_passes if search_budget > 0 else 0,
+        evaluation_budget=search_budget,
         operators=local_operators,
+        deadline=deadline,
     )
     local_seconds = time.perf_counter() - local_start
-    valid, reason = check_solution(instance, plans)
+    valid, reason = counted("validation", check_solution, instance, plans)
     if not valid:
         return BaselineResult(
             False,
@@ -159,7 +209,7 @@ def randomized_greedy(
     charging_stops = 0
     charging_hours = 0.0
     for plan in plans:
-        check = check_route(instance, plan.stops)
+        check = counted("validation", check_route, instance, plan.stops)
         charging_stops += check.charging_stops
         charging_hours += check.charging_hours
     return BaselineResult(

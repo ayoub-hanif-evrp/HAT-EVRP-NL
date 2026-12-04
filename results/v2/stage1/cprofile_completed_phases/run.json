@@ -1,0 +1,203 @@
+{
+  "data_seed": 721012020,
+  "profile_only": true,
+  "config": {
+    "suite": "stage1-synthetic-runtime-v1",
+    "seed_namespace": 721004000,
+    "search_seed_offset": 410000,
+    "sizes": {
+      "10": 10,
+      "20": 10,
+      "40": 10,
+      "80": 10,
+      "160": 10,
+      "320": 2
+    },
+    "regimes": {
+      "ordinary": 55.0,
+      "charging_intensive": 105.0
+    },
+    "replicates": 2,
+    "construction_deadline_s": {
+      "10": 2,
+      "20": 2,
+      "40": 2,
+      "80": 15,
+      "160": 5,
+      "320": 8
+    },
+    "local_search_deadline_s": 0.75,
+    "ruin_repair_deadline_s": 0.75,
+    "cache_capacity": 32768,
+    "oracle_share_threshold": 0.3,
+    "oracle_share_required_charging_strata": 2
+  },
+  "run": {
+    "init_s": 0.03348529999493621,
+    "instance_sha": "e0b4a26cae59409bc5f96d515734e1dc25d580f7c86ca49bbb8fa238024600b0",
+    "oracle_config_sha": "75f4fd3a6fb744e446f527d40947e9bc55febfc31a564940c1badd6086728c47",
+    "status": "FEASIBLE",
+    "construction_calls": 1780,
+    "construction_feasible": true,
+    "construction_value_h": 82.34432808886895,
+    "local_diagnostics": {
+      "evaluations": 960,
+      "feasible_candidates": 5,
+      "provisional_updates": 1,
+      "improvements": 1,
+      "budget": 960,
+      "schedule": "balanced",
+      "deadline_hit": false,
+      "overtime_s": 0.0,
+      "stopped_reason": "",
+      "operators": {
+        "two_opt": {
+          "attempted": 2,
+          "feasible": 2,
+          "provisional_updates": 1,
+          "accepted": 1,
+          "oracle_evals": 2,
+          "improvement_h": 0.0701381862044741
+        },
+        "swap": {
+          "attempted": 0,
+          "feasible": 0,
+          "provisional_updates": 0,
+          "accepted": 0,
+          "oracle_evals": 2,
+          "improvement_h": 0.0
+        },
+        "two_opt_star": {
+          "attempted": 2,
+          "feasible": 2,
+          "provisional_updates": 0,
+          "accepted": 0,
+          "oracle_evals": 4,
+          "improvement_h": 0.0
+        },
+        "eliminate": {
+          "attempted": 0,
+          "feasible": 0,
+          "provisional_updates": 0,
+          "accepted": 0,
+          "oracle_evals": 951,
+          "improvement_h": 0.0
+        },
+        "relocate": {
+          "attempted": 1,
+          "feasible": 1,
+          "provisional_updates": 0,
+          "accepted": 0,
+          "oracle_evals": 1,
+          "improvement_h": 0.0
+        }
+      }
+    },
+    "local_value_h": 82.27418990266447,
+    "repair_diagnostics": {
+      "evaluations": 800,
+      "feasible_candidates": 48,
+      "provisional_updates": 1,
+      "improvements": 1,
+      "budget": 800,
+      "schedule": "ruin_repair",
+      "deadline_hit": false,
+      "overtime_s": 0.0,
+      "stopped_reason": "",
+      "operators": {
+        "ruin": {
+          "attempted": 0,
+          "feasible": 0,
+          "provisional_updates": 0,
+          "accepted": 0,
+          "oracle_evals": 17,
+          "improvement_h": 0.0
+        },
+        "repair_regret": {
+          "attempted": 0,
+          "feasible": 0,
+          "provisional_updates": 0,
+          "accepted": 0,
+          "oracle_evals": 181,
+          "improvement_h": 0.0
+        },
+        "repair": {
+          "attempted": 7,
+          "feasible": 50,
+          "provisional_updates": 1,
+          "accepted": 1,
+          "oracle_evals": 602,
+          "improvement_h": 1.09243700655432
+        }
+      }
+    },
+    "validated": true,
+    "reason": "",
+    "full_h": 81.18175289611015,
+    "literature_h": 41.181752896110154,
+    "route_count": 9,
+    "local_improvements": 1,
+    "repair_improvements": 1,
+    "wall_s": 3.340457199999946,
+    "candidate_generation_s": 0.002825999865308404,
+    "validation_s": 0.0665843997412594,
+    "cache_s": 0.009237999940523878,
+    "cheap_check_s": 0.035282900382298976,
+    "solver_s": 3.1229602998209884,
+    "oracle_request_s": 3.283538300107466,
+    "oracle_other_s": 0.05119710021244828,
+    "search_other_s": 0.01888320004218258,
+    "feature_s": 0.0,
+    "neural_inference_s": 0.0,
+    "oracle_share": 0.9348900802623781,
+    "solver_p50_s": 0.0014767000029678456,
+    "solver_p95_s": 0.002703810006642015,
+    "route_lengths": {
+      "1": 370,
+      "2": 350,
+      "3": 342,
+      "4": 334,
+      "5": 327,
+      "6": 362,
+      "7": 410,
+      "8": 356,
+      "9": 318,
+      "10": 820,
+      "11": 899,
+      "12": 137,
+      "13": 252
+    },
+    "route_status_counts": {
+      "FEASIBLE": 2851,
+      "INFEASIBLE": 2426
+    },
+    "feasible_route_request_ratio": 0.5402690922872845,
+    "generated_candidates": 4297,
+    "phases": {
+      "construction": {
+        "wall_s": 2.952408099998138,
+        "solver_s": 2.8104991998698097,
+        "over_budget_s": 0.0,
+        "soft_budget_s": 15
+      },
+      "local_search": {
+        "wall_s": 0.2155390000116313,
+        "solver_s": 0.19090820000565145,
+        "over_budget_s": 0.0,
+        "soft_budget_s": 0.75
+      },
+      "ruin_repair": {
+        "wall_s": 0.13840440000058152,
+        "solver_s": 0.12155289994552732,
+        "over_budget_s": 0.0,
+        "soft_budget_s": 0.75
+      }
+    },
+    "oracle_requests": 5277,
+    "oracle_cache_hits": 567,
+    "oracle_solver_executions": 1972,
+    "oracle_cheap_exact_checks": 4710,
+    "oracle_cheap_exact_bypasses": 2738,
+    "oracle_cheap_duration_rejections": 1881
+  }
+}

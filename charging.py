@@ -2,14 +2,31 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from bisect import bisect_right
+from collections import Counter, OrderedDict
+from dataclasses import dataclass, replace
+from enum import StrEnum
+from hashlib import sha256
+from importlib.metadata import version
+import json
 import math
+from struct import Struct
+from time import perf_counter
+from types import MappingProxyType
 
-from data import ChargingCurve, Instance
+from data import ChargingCurve, Instance, validate_charging_curve
 
 
 ConcreteRoute = tuple[tuple[int, float | None], ...]
+FRVCPY_VERSION = "0.1.1"
+ROUTE_TOLERANCE = 1e-7
+
+
+class OracleStatus(StrEnum):
+    FEASIBLE = "FEASIBLE"
+    INFEASIBLE = "INFEASIBLE"
+    TIMEOUT = "TIMEOUT"
+    ERROR = "ERROR"
 
 
 def total_customer_service_hours(instance: Instance) -> float:
@@ -190,6 +207,11 @@ class RoutePlan:
     duration_hours: float
     stops: ConcreteRoute | None
     reason: str = ""
+    failure_status: OracleStatus = OracleStatus.INFEASIBLE
+
+    @property
+    def status(self) -> OracleStatus:
+        return OracleStatus.FEASIBLE if self.feasible else self.failure_status
 
 
 @dataclass(frozen=True)
@@ -206,7 +228,7 @@ class RouteCheck:
 def cumulative_charging_time(curve: ChargingCurve, energy_wh: float) -> float:
     """C_s(q): empty-to-energy charging time by piecewise-linear interpolation."""
     tolerance = 1e-8
-    if energy_wh < -tolerance or energy_wh > curve.energies[-1] + tolerance:
+    if not math.isfinite(energy_wh) or energy_wh < -tolerance or energy_wh > curve.energies[-1] + tolerance:
         raise ValueError(f"Energy {energy_wh} outside charging curve")
     energy_wh = min(max(energy_wh, curve.energies[0]), curve.energies[-1])
     if energy_wh == curve.energies[-1]:
@@ -281,28 +303,140 @@ def to_frvcpy(instance: Instance) -> dict:
     }
 
 
-class FixedRouteOracle:
-    """Cached wrapper around frvcpy's Froger-labeling charging optimizer."""
+def _validate_oracle_physics(instance: Instance) -> None:
+    """Prove the Euclidean case by construction and check other metrics once."""
+    nodes = instance.nodes
+    n = len(nodes)
+    if (
+        tuple(node.id for node in nodes) != tuple(range(n))
+        or tuple(node.id for node in nodes if node.kind == 0) != (instance.depot,)
+        or {node.id for node in nodes if node.kind == 1} != set(instance.customers)
+        or {node.id for node in nodes if node.kind == 2} != set(instance.stations)
+        or len(instance.customers) != len(set(instance.customers))
+        or len(instance.stations) != len(set(instance.stations))
+        or any(node.kind not in (0, 1, 2) or not all(map(math.isfinite, (node.x, node.y)))
+               for node in nodes)
+    ):
+        raise ValueError("Invalid instance nodes or depot/customer/station partition")
+    scales = (instance.battery_wh, instance.max_route_hours, instance.speed_kmph,
+              instance.consumption_wh_per_km)
+    if any(not math.isfinite(v) or v <= 0 for v in scales):
+        raise ValueError("Capacity, duration, speed and consumption must be finite and positive")
+    if len(instance.service_times) != n or any(
+        not math.isfinite(v) or v < 0 or (nodes[i].kind != 1 and v != 0)
+        for i, v in enumerate(instance.service_times)
+    ):
+        raise ValueError("Invalid service times")
+    for key, curve in instance.curves.items():
+        if curve.station_type != key:
+            raise ValueError("Charging curve and its lookup key disagree")
+        validate_charging_curve(curve, instance.battery_wh)
+    if any(nodes[s].station_type not in instance.curves for s in instance.stations):
+        raise ValueError("Charging station without a curve")
+
+    travel, energy = instance.travel_hours, instance.energy_wh
+    for matrix in (instance.distances_km, travel, energy):
+        if len(matrix) != n or any(len(row) != n for row in matrix):
+            raise ValueError("Invalid distance, travel or energy matrix dimensions")
+        if any(row[i] != 0 or any(not math.isfinite(v) or v < 0 for v in row)
+               for i, row in enumerate(matrix)):
+            raise ValueError("Distance, travel and energy must be finite and nonnegative with zero diagonal")
+
+    euclidean = True
+    for i, source in enumerate(nodes):
+        for j, target in enumerate(nodes):
+            distance = math.hypot(source.x - target.x, source.y - target.y)
+            if (travel[i][j] != distance / instance.speed_kmph
+                    or energy[i][j] != distance * instance.consumption_wh_per_km):
+                euclidean = False
+                break
+        if not euclidean:
+            break
+    if euclidean:
+        return
+    for matrix in (travel, energy):
+        for i in range(n):
+            for k in instance.stations:
+                if any(matrix[i][j] > matrix[i][k] + matrix[k][j] for j in range(n)):
+                    raise ValueError("Travel and energy must satisfy triangle inequalities via every station")
+
+
+class _FrvcpyAdapter:
+    """The private terminal mutation is confined to the audited package version."""
 
     def __init__(self, instance: Instance):
-        try:
-            from frvcpy.core import NodeType
-            from frvcpy.solver import Solver
-        except ImportError as exc:
-            raise RuntimeError("Phase 1 requires the installed frvcpy package") from exc
-        self._solver_class = Solver
-        self._customer_node_type = NodeType.CUSTOMER
-        self.instance = instance
-        self._oracle_instance = to_frvcpy(instance)
-        self._terminal_helper = len(instance.nodes)
-        self._cache: dict[tuple[int, ...], RoutePlan] = {}
-        self.calls = 0  # actual frvcpy solver executions (cache misses)
-        self.requests = 0  # logical solve requests including cache hits
-        self.cache_hits = 0
+        if version("frvcpy") != FRVCPY_VERSION:
+            raise RuntimeError(f"The terminal adapter requires frvcpy=={FRVCPY_VERSION}")
+        from frvcpy.core import NodeType
+        from frvcpy.solver import Solver
+
+        self.solver_class = Solver
+        self.customer_node_type = NodeType.CUSTOMER
+        self.input = to_frvcpy(instance)
+        self.terminal_helper = len(instance.nodes)
+        self.capacity = instance.battery_wh
+
+    def solve(self, route):
+        frvcp_solver = self.solver_class(self.input, route, self.capacity, multi_insert=True)
+        # Retain the helper in cs_id_to_type for get_min_energy_to_cs(), but
+        # prevent it from becoming an actual charging stop in graph G'.
+        frvcp_solver.instance.cs_details = [
+            cs
+            for cs in frvcp_solver.instance.cs_details
+            if cs["node_id"] != self.terminal_helper
+        ]
+        frvcp_solver.instance.n_cs = len(frvcp_solver.instance.cs_details)
+        frvcp_solver.instance.nodes_g[
+            self.terminal_helper
+        ].type = self.customer_node_type
+        return frvcp_solver.solve()
+
+
+class FixedRouteOracle:
+    """Instance-local exact route evaluations and optional timing measurements."""
+
+    def __init__(
+        self, instance: Instance, *, fast_path: bool = True, cache_size: int = 32768,
+        measure: bool = False,
+    ):
+        if cache_size < 0:
+            raise ValueError("Cache capacity must be nonnegative")
+        _validate_oracle_physics(instance)
+        self.instance = replace(instance, curves=MappingProxyType(dict(instance.curves)))
+        self._adapter = _FrvcpyAdapter(self.instance) if instance.stations else None
+        self._customers = frozenset(instance.customers)
+        physics = (
+            [(n.id, n.kind, n.x, n.y, n.station_type) for n in instance.nodes],
+            instance.depot, instance.customers, instance.stations, instance.service_times,
+            instance.speed_kmph, instance.consumption_wh_per_km, instance.battery_wh,
+            instance.max_route_hours, instance.decimals,
+            [(key, c.times, c.energies) for key, c in sorted(instance.curves.items())],
+        )
+        digest = sha256(json.dumps(physics, allow_nan=False).encode())
+        pack = Struct(f"!{len(instance.nodes)}d").pack
+        for matrix in (instance.distances_km, instance.travel_hours, instance.energy_wh):
+            for row in matrix:
+                digest.update(pack(*row))
+        self.instance_fingerprint = digest.hexdigest()
+        self.fingerprint = sha256(json.dumps(
+            (self.instance_fingerprint, FRVCPY_VERSION, "terminal-v1", True,
+             ROUTE_TOLERANCE, fast_path, cache_size)
+        ).encode()).hexdigest()
+        # A route tuple is scoped by this oracle's instance and configuration.
+        self._cache: OrderedDict[tuple[int, ...], RoutePlan] = OrderedDict()
+        self._cache_size = cache_size
+        self._fast_path = fast_path
+        self._clock = perf_counter if measure else _zero
+        self.latencies_s: list[float] | None = [] if measure else None
+        self.times_s: Counter[str] = Counter()
+        self.status_counts: Counter[OracleStatus] = Counter()
+        self.route_lengths: Counter[int] = Counter()
+        self.calls = self.requests = self.cache_hits = 0
+        self.cheap_exact_checks = self.cheap_exact_bypasses = 0
+        self.cheap_duration_rejections = 0
 
     @property
     def solver_executions(self) -> int:
-        """Alias: true charging-optimizer runs (not cache hits)."""
         return self.calls
 
     def stats(self) -> dict:
@@ -310,75 +444,115 @@ class FixedRouteOracle:
             "oracle_requests": self.requests,
             "oracle_cache_hits": self.cache_hits,
             "oracle_solver_executions": self.calls,
+            "oracle_cheap_exact_checks": self.cheap_exact_checks,
+            "oracle_cheap_exact_bypasses": self.cheap_exact_bypasses,
+            "oracle_cheap_duration_rejections": self.cheap_duration_rejections,
         }
 
-    def solve(self, customers: tuple[int, ...] | list[int]) -> RoutePlan:
-        customer_sequence = tuple(customers)
+    def solve(self, customers: tuple[int, ...] | list[int], *, deadline: float | None = None) -> RoutePlan:
+        clock = self._clock
+        started = clock()
+        sequence = tuple(customers)
         self.requests += 1
-        if customer_sequence in self._cache:
-            self.cache_hits += 1
-            return self._cache[customer_sequence]
-        if (
-            len(set(customer_sequence)) != len(customer_sequence)
-            or any(node not in self.instance.customers for node in customer_sequence)
-        ):
-            plan = RoutePlan(False, math.inf, None, "invalid customer sequence")
-            self._cache[customer_sequence] = plan
-            return plan
-
-        route = [self.instance.depot, *customer_sequence, self.instance.depot]
-        self.calls += 1
-        frvcp_solver = self._solver_class(
-            self._oracle_instance,
-            route,
-            self.instance.battery_wh,
-            multi_insert=True,
-        )
-        # Retain the helper in cs_id_to_type for get_min_energy_to_cs(), but
-        # prevent it from becoming an actual charging stop in graph G'.
-        frvcp_solver.instance.cs_details = [
-            cs
-            for cs in frvcp_solver.instance.cs_details
-            if cs["node_id"] != self._terminal_helper
-        ]
-        frvcp_solver.instance.n_cs = len(frvcp_solver.instance.cs_details)
-        frvcp_solver.instance.nodes_g[
-            self._terminal_helper
-        ].type = self._customer_node_type
-        duration, stops = frvcp_solver.solve()
-        if stops is None or not math.isfinite(duration):
-            plan = RoutePlan(False, math.inf, None, "frvcpy found no feasible plan")
+        self.route_lengths[len(sequence)] += 1
+        if deadline is not None and perf_counter() >= deadline:
+            plan = RoutePlan(False, math.inf, None, "deadline expired", OracleStatus.TIMEOUT)
+        elif not sequence or len(set(sequence)) != len(sequence) or not self._customers.issuperset(sequence):
+            plan = RoutePlan(False, math.inf, None, "invalid customer sequence", OracleStatus.ERROR)
         else:
-            concrete = tuple(
-                (int(node), None if amount is None else float(amount))
-                for node, amount in stops
-            )
-            if any(node == self._terminal_helper for node, _ in concrete):
-                plan = RoutePlan(False, math.inf, concrete, "terminal helper was inserted")
-                self._cache[customer_sequence] = plan
-                return plan
-            check = check_route(self.instance, concrete, customer_sequence)
-            objective_error = abs(check.duration_hours - float(duration))
-            if not check.feasible:
-                plan = RoutePlan(False, math.inf, concrete, check.reason)
-            elif objective_error > 1e-7:
-                plan = RoutePlan(
-                    False,
-                    math.inf,
-                    concrete,
-                    f"oracle/checker duration mismatch {objective_error:.3g} h",
-                )
-            else:
-                plan = RoutePlan(True, check.duration_hours, concrete)
-        self._cache[customer_sequence] = plan
+            cache_started = clock()
+            plan = self._cache.get(sequence)
+            if plan is not None:
+                self.cache_hits += 1
+                self._cache.move_to_end(sequence)
+            self.times_s["cache"] += clock() - cache_started
+            if plan is None:
+                plan = self._evaluate(sequence, deadline)
+                if self._cache_size and plan.status in (OracleStatus.FEASIBLE, OracleStatus.INFEASIBLE):
+                    cache_started = clock()
+                    self._cache[sequence] = plan
+                    if len(self._cache) > self._cache_size:
+                        self._cache.popitem(last=False)
+                    self.times_s["cache"] += clock() - cache_started
+        self.status_counts[plan.status] += 1
+        self.times_s["request"] += clock() - started
         return plan
+
+    def _evaluate(self, sequence, deadline):
+        instance, clock = self.instance, self._clock
+        route = [instance.depot, *sequence, instance.depot]
+        if self._fast_path or self._adapter is None:
+            started = clock()
+            self.cheap_exact_checks += 1
+            direct_time = sum(instance.travel_hours[i][j] for i, j in zip(route, route[1:]))
+            direct_time += sum(instance.service_times[i] for i in sequence)
+            if direct_time > instance.max_route_hours + ROUTE_TOLERANCE:
+                self.times_s["fast_path"] += clock() - started
+                self.cheap_exact_bypasses += 1
+                self.cheap_duration_rejections += 1
+                return RoutePlan(False, math.inf, None, "direct travel and service exceed route duration")
+            energy = sum(instance.energy_wh[i][j] for i, j in zip(route, route[1:]))
+            direct_feasible = energy <= instance.battery_wh
+            self.times_s["fast_path"] += clock() - started
+            if direct_feasible:
+                concrete = tuple((node, None) for node in route)
+                check = self._validate(concrete, sequence)
+                self.cheap_exact_bypasses += 1
+                if check.feasible:
+                    return RoutePlan(True, check.duration_hours, concrete)
+                return RoutePlan(False, math.inf, concrete, check.reason, OracleStatus.ERROR)
+            if self._adapter is None:
+                self.cheap_exact_bypasses += 1
+                return RoutePlan(False, math.inf, None, "insufficient energy and no charging stations")
+
+        started = clock()
+        self.calls += 1
+        try:
+            duration, stops = self._adapter.solve(route)
+        except TimeoutError as exc:
+            return RoutePlan(False, math.inf, None, str(exc), OracleStatus.TIMEOUT)
+        except Exception as exc:
+            return RoutePlan(False, math.inf, None, f"{type(exc).__name__}: {exc}", OracleStatus.ERROR)
+        finally:
+            elapsed = clock() - started
+            self.times_s["solver"] += elapsed
+            if self.latencies_s is not None:
+                self.latencies_s.append(elapsed)
+
+        if deadline is not None and perf_counter() >= deadline:
+            return RoutePlan(False, math.inf, None, "solver finished after deadline", OracleStatus.TIMEOUT)
+        if stops is None and duration == math.inf:
+            return RoutePlan(False, math.inf, None, "frvcpy found no feasible plan")
+        if stops is None or not math.isfinite(duration):
+            return RoutePlan(False, math.inf, None, "inconsistent frvcpy result", OracleStatus.ERROR)
+        concrete = tuple((node, None if amount is None else float(amount)) for node, amount in stops)
+        check = self._validate(concrete, sequence)
+        if not check.feasible:
+            return RoutePlan(False, math.inf, concrete, check.reason, OracleStatus.ERROR)
+        objective_error = abs(check.duration_hours - duration)
+        if objective_error > ROUTE_TOLERANCE:
+            return RoutePlan(False, math.inf, concrete,
+                             f"oracle/checker duration mismatch {objective_error:.3g} h",
+                             OracleStatus.ERROR)
+        return RoutePlan(True, check.duration_hours, concrete)
+
+    def _validate(self, concrete, sequence):
+        started = self._clock()
+        try:
+            return check_route(self.instance, concrete, sequence)
+        finally:
+            self.times_s["validation"] += self._clock() - started
+
+
+def _zero() -> float:
+    return 0.0
 
 
 def check_route(
     instance: Instance,
     stops: ConcreteRoute,
     expected_customers: tuple[int, ...] | None = None,
-    tolerance: float = 1e-7,
+    tolerance: float = ROUTE_TOLERANCE,
 ) -> RouteCheck:
     """Independently forward-simulate one concrete route."""
 
@@ -390,6 +564,8 @@ def check_route(
     soc = instance.battery_wh
     seen: list[int] = []
     n_charges = 0
+    if not math.isfinite(soc) or soc <= 0 or not math.isfinite(instance.max_route_hours) or instance.max_route_hours <= 0:
+        return fail("invalid battery capacity or route horizon")
     if len(stops) < 2:
         return fail("route has fewer than two stops")
     if stops[0][0] != instance.depot or stops[-1][0] != instance.depot:
@@ -405,7 +581,10 @@ def check_route(
             return fail(f"interior depot visit at stop {index}")
         if kind == 1:
             seen.append(node)
-            duration += instance.service_times[node]
+            service = instance.service_times[node]
+            if not math.isfinite(service) or service < 0:
+                return fail(f"invalid service time at customer {node}")
+            duration += service
 
         if amount is not None:
             if not math.isfinite(float(amount)):
@@ -418,9 +597,12 @@ def check_route(
             if q_out > instance.battery_wh + tolerance:
                 return fail(f"battery exceeds capacity at station {node}")
             curve = instance.curves[instance.nodes[node].station_type]
-            added_time = charging_time(curve, soc, min(q_out, instance.battery_wh))
-            if not math.isfinite(added_time):
-                return fail(f"nonfinite charging time at station {node}")
+            try:
+                added_time = charging_time(curve, soc, min(q_out, instance.battery_wh))
+            except (ValueError, ZeroDivisionError):
+                return fail(f"invalid charging curve or energy at station {node}")
+            if not math.isfinite(added_time) or added_time < 0:
+                return fail(f"invalid charging time at station {node}")
             duration += added_time
             charge_duration += added_time
             soc = min(q_out, instance.battery_wh)
@@ -432,12 +614,14 @@ def check_route(
             if next_node < 0 or next_node >= n_nodes:
                 return fail(f"unknown successor node {next_node}")
             required = instance.energy_wh[node][next_node]
+            if not math.isfinite(required) or required < 0:
+                return fail(f"invalid energy on arc {node}->{next_node}")
             if required > soc + tolerance:
                 return fail(f"negative SOC on arc {node}->{next_node}")
             soc = max(0.0, soc - required)
             hop = instance.travel_hours[node][next_node]
-            if not math.isfinite(hop):
-                return fail(f"nonfinite travel time on arc {node}->{next_node}")
+            if not math.isfinite(hop) or hop < 0:
+                return fail(f"invalid travel time on arc {node}->{next_node}")
             duration += hop
 
     if not math.isfinite(duration):

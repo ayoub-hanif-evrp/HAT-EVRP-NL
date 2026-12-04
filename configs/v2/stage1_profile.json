@@ -1,0 +1,14 @@
+{
+  "suite": "stage1-synthetic-runtime-v1",
+  "seed_namespace": 721004000,
+  "search_seed_offset": 410000,
+  "sizes": {"10": 10, "20": 10, "40": 10, "80": 10, "160": 10, "320": 2},
+  "regimes": {"ordinary": 55.0, "charging_intensive": 105.0},
+  "replicates": 2,
+  "construction_deadline_s": {"10": 2, "20": 2, "40": 2, "80": 3, "160": 5, "320": 8},
+  "local_search_deadline_s": 0.75,
+  "ruin_repair_deadline_s": 0.75,
+  "cache_capacity": 32768,
+  "oracle_share_threshold": 0.30,
+  "oracle_share_required_charging_strata": 2
+}

@@ -1,0 +1,2 @@
+size,regime,mode,runs,feasible,timeouts,no_solution,errors,total_wall_s,total_solver_s,pooled_oracle_share,median_run_oracle_share,median_run_wall_s,requests,executions,cache_hits,cheap_bypasses,duration_rejections,local_completed,ruin_repair_completed
+80,charging_intensive,optimized,1,0,1,0,0,3.04928390000714,2.900328000090667,0.9511505308127839,0.9511505308127839,3.04928390000714,3292,1769,260,1263,598,0,0

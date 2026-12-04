@@ -1,0 +1,8 @@
+WARNING: Using default Python precision. Precision type 'decimals' ignored.
+INFO: Only nodes' service_time is preserved from requests. All other info ignored.
+Sanity instance: tc0c10s2cf1
+Verified route customers=(1,), duration=5.845844662 h, charging=0.219541863 h, charging stops=1, end SOC=0.000 Wh
+Concrete route: ((0, None), (1, None), (12, 9631.51399232322), (0, None))
+Independent route-limit rejection: route duration 5.845844662 exceeds 5.845834662
+frvcpy calls: 1; all sanity checks passed
+EXIT 0; elapsed_s=0.2484816

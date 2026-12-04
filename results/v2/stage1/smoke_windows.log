@@ -1,0 +1,138 @@
+python -m venv --without-pip .\.venv-stage1\lock-verified
+python -m pip --python .\.venv-stage1\lock-verified\Scripts\python.exe install -r configs/v2/requirements-stage1-cpu.txt
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting colorama==0.4.6 (from -r configs/v2/requirements-stage1-cpu.txt (line 3))
+  Downloading https://download.pytorch.org/whl/colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting contourpy==1.4.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 4))
+  Using cached contourpy-1.4.0-cp312-cp312-win_amd64.whl.metadata (3.8 kB)
+Collecting cycler==0.12.1 (from -r configs/v2/requirements-stage1-cpu.txt (line 5))
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting filelock==4.2.4 (from -r configs/v2/requirements-stage1-cpu.txt (line 6))
+  Using cached filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting fonttools==4.69.1 (from -r configs/v2/requirements-stage1-cpu.txt (line 7))
+  Using cached fonttools-4.69.1-cp312-cp312-win_amd64.whl.metadata (150 kB)
+Collecting frvcpy==0.1.1 (from -r configs/v2/requirements-stage1-cpu.txt (line 8))
+  Using cached frvcpy-0.1.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting fsspec==2026.9.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 9))
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting iniconfig==2.3.1 (from -r configs/v2/requirements-stage1-cpu.txt (line 10))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting Jinja2==3.1.6 (from -r configs/v2/requirements-stage1-cpu.txt (line 11))
+  Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting kiwisolver==1.5.1 (from -r configs/v2/requirements-stage1-cpu.txt (line 12))
+  Using cached kiwisolver-1.5.1-cp312-cp312-win_amd64.whl.metadata (5.2 kB)
+Collecting MarkupSafe==3.0.3 (from -r configs/v2/requirements-stage1-cpu.txt (line 13))
+  Using cached https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-win_amd64.whl.metadata (2.8 kB)
+Collecting matplotlib==3.11.2 (from -r configs/v2/requirements-stage1-cpu.txt (line 14))
+  Using cached matplotlib-3.11.2-cp312-cp312-win_amd64.whl.metadata (80 kB)
+Collecting mpmath==1.3.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 15))
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting networkx==3.7 (from -r configs/v2/requirements-stage1-cpu.txt (line 16))
+  Using cached networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting numpy==2.5.3 (from -r configs/v2/requirements-stage1-cpu.txt (line 17))
+  Using cached numpy-2.5.3-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Collecting packaging==26.4 (from -r configs/v2/requirements-stage1-cpu.txt (line 18))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pandas==3.0.6 (from -r configs/v2/requirements-stage1-cpu.txt (line 19))
+  Using cached pandas-3.0.6-cp312-cp312-win_amd64.whl.metadata (19 kB)
+Collecting pillow==13.0.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 20))
+  Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting pluggy==1.7.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 21))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting Pygments==2.21.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 22))
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pyparsing==3.3.3 (from -r configs/v2/requirements-stage1-cpu.txt (line 23))
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting pytest==9.1.1 (from -r configs/v2/requirements-stage1-cpu.txt (line 24))
+  Using cached pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+Collecting python-dateutil==4.0.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 25))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting scipy==1.18.1 (from -r configs/v2/requirements-stage1-cpu.txt (line 26))
+  Using cached scipy-1.18.1-cp312-cp312-win_amd64.whl.metadata (61 kB)
+Collecting setuptools==78.1.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 27))
+  Using cached https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy==1.14.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 28))
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting torch==2.14.0+cpu (from -r configs/v2/requirements-stage1-cpu.txt (line 29))
+  Using cached https://download-r2.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp312-cp312-win_amd64.whl.metadata (38 kB)
+Collecting typing_extensions==4.16.0 (from -r configs/v2/requirements-stage1-cpu.txt (line 30))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting tzdata==2026.6 (from -r configs/v2/requirements-stage1-cpu.txt (line 31))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting xmltodict==1.0.6 (from -r configs/v2/requirements-stage1-cpu.txt (line 32))
+  Using cached xmltodict-1.0.6-py3-none-any.whl.metadata (16 kB)
+Using cached contourpy-1.4.0-cp312-cp312-win_amd64.whl (234 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached filelock-4.2.4-py3-none-any.whl (162 kB)
+Using cached fonttools-4.69.1-cp312-cp312-win_amd64.whl (3.0 MB)
+Using cached frvcpy-0.1.1-py3-none-any.whl (75 kB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached kiwisolver-1.5.1-cp312-cp312-win_amd64.whl (70 kB)
+Using cached https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-win_amd64.whl (15 kB)
+Using cached matplotlib-3.11.2-cp312-cp312-win_amd64.whl (9.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Using cached numpy-2.5.3-cp312-cp312-win_amd64.whl (12.6 MB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pandas-3.0.6-cp312-cp312-win_amd64.whl (9.7 MB)
+Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached pytest-9.1.1-py3-none-any.whl (386 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached scipy-1.18.1-cp312-cp312-win_amd64.whl (36.7 MB)
+Using cached https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached https://download-r2.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp312-cp312-win_amd64.whl (124.0 MB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached xmltodict-1.0.6-py3-none-any.whl (14 kB)
+Installing collected packages: mpmath, xmltodict, tzdata, typing_extensions, sympy, setuptools, pyparsing, Pygments, pluggy, pillow, packaging, numpy, networkx, MarkupSafe, kiwisolver, iniconfig, fsspec, fonttools, filelock, cycler, colorama, scipy, python-dateutil, pytest, Jinja2, frvcpy, contourpy, torch, pandas, matplotlib
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.3 Pygments-2.21.0 colorama-0.4.6 contourpy-1.4.0 cycler-0.12.1 filelock-4.2.4 fonttools-4.69.1 frvcpy-0.1.1 fsspec-2026.9.0 iniconfig-2.3.1 kiwisolver-1.5.1 matplotlib-3.11.2 mpmath-1.3.0 networkx-3.7 numpy-2.5.3 packaging-26.4 pandas-3.0.6 pillow-13.0.0 pluggy-1.7.0 pyparsing-3.3.3 pytest-9.1.1 python-dateutil-4.0.0 scipy-1.18.1 setuptools-78.1.0 sympy-1.14.0 torch-2.14.0+cpu typing_extensions-4.16.0 tzdata-2026.6 xmltodict-1.0.6
+python -m pip --python .\.venv-stage1\lock-verified\Scripts\python.exe check
+No broken requirements found.
+.\.venv-stage1\lock-verified\Scripts\python.exe -m compileall -q artifact_io.py bc_rl.py charging.py charging_surrogates.py data.py evaluate.py export_dimacs_xml.py model.py solver.py solver_ls.py train.py scripts tests search
+.\.venv-stage1\lock-verified\Scripts\python.exe -c "import tempfile, unittest; tempfile.tempdir = '.stage1-scratch'; unittest.main(module=None)" discover -s tests -p test_*.py -q
+{'role': 'bc_best', 'protocol': 'neural-construction', 'instance': 'toy', 'feasible': 1}
+{'role': 'rl_best', 'protocol': 'neural-construction', 'instance': 'toy', 'feasible': 1}
+----------------------------------------------------------------------
+Ran 136 tests in 25.143s
+System.Management.Automation.RemoteException
+OK
+wrote <checkout>\results\figures\fig01_hat_evrp_nl_architecture.png
+wrote <checkout>\results\figures\fig02_montoya_instance_layouts.png
+wrote <checkout>\results\figures\fig03_feasible_ev_routes.png
+wrote <checkout>\results\figures\fig04_nonlinear_charging_curves.png
+wrote <checkout>\results\figures\fig05_charging_time_vs_soc.png
+wrote <checkout>\results\figures\fig06_fixed_route_charging_feasibility.png
+wrote <checkout>\results\figures\fig07_end_to_end_charging_feasibility.png
+wrote <checkout>\results\figures\fig08_soc_charging_schedule.png
+wrote <checkout>\results\figures\fig09_linear_charging_estimation_error.png
+wrote <checkout>\results\figures\fig10_station_usage_and_energy.png
+wrote <checkout>\results\figures\fig11_objective_decomposition.png
+wrote <checkout>\results\figures\fig12_neural_architecture_ablation.png
+wrote <checkout>\results\figures\fig13_history_deepsets_paired_effect.png
+wrote <checkout>\results\figures\fig14_literature_bks_gap.png
+wrote <checkout>\results\figures\fig15_generalization_scalability.png
+wrote <checkout>\results\figures\fig16_search_improvement_stages.png
+wrote <checkout>\results\figures\fig17_quality_vs_compute.png
+wrote <checkout>\results\figures\fig18_behavior_cloning_learning_curves.png
+wrote <checkout>\results\figures\fig19_bc_vs_rl_checkpoint_quality.png
+wrote <checkout>\results\figures\fig20_reinforce_reward_dynamics.png
+wrote <checkout>\results\supplementary\figures\fig21_rl_training_stability.png
+main figures OK (20); supplementary OK (1)
+wrote <checkout>\results\supplementary\figures\figure_contact_sheet.png
+.\.venv-stage1\lock-verified\Scripts\python.exe evaluate.py --mode sanity --data dataset
+WARNING: Using default Python precision. Precision type 'decimals' ignored.
+INFO: Only nodes' service_time is preserved from requests. All other info ignored.
+Sanity instance: tc0c10s2cf1
+Verified route customers=(1,), duration=5.845844662 h, charging=0.219541863 h, charging stops=1, end SOC=0.000 Wh
+Concrete route: ((0, None), (1, None), (12, 9631.51399232322), (0, None))
+Independent route-limit rejection: route duration 5.845844662 exceeds 5.845834662
+frvcpy calls: 1; all sanity checks passed
+.\.venv-stage1\lock-verified\Scripts\python.exe -c "from pathlib import Path; from train import load_policy; p = Path('results/raw/bc_rl_full_v1/runs/H2_seed42/bc_best.pt'); load_policy(p); print(p)"
+results\raw\bc_rl_full_v1\runs\H2_seed42\bc_best.pt
+EXIT 0; elapsed_s=177.9547387

@@ -1,0 +1,20 @@
+{
+  "checker_repository": "https://github.com/ncabrera10/SolutionChecker_E-VRP",
+  "checker_revision": "e5a2c2e5eae62310c74d88398d706ea3620c25c1",
+  "jdk": "Amazon Corretto OpenJDK 17.0.21.1+2 LTS",
+  "jdk_sha256": "2c8f079d861a42574718085186dccd0a15376dd6922f6abd395b4be436d780c2",
+  "jdk_retrieval_attempts": [
+    "Microsoft archive download TLS closed",
+    "Eclipse Adoptium API HTTP 403",
+    "Checksum-verified Corretto installed locally"
+  ],
+  "legacy_status": "ERROR",
+  "legacy_reason": "Archived runtime/machine metadata is incomplete. The unmodified Java checker failed reading cpu.",
+  "fresh_status": "PASS",
+  "fresh_report": "results/v2/stage1/correctness/dimacs_checker_fresh/ShortReport_tc0c10s2cf1-HAT-EVRP-NL hybrid.txt",
+  "checker_literature_h": 19.753250463750796,
+  "independent_simulator_literature_h": 19.753250464638164,
+  "absolute_literature_difference_h": 8.873684009813587e-10,
+  "comparison_tolerance_h": 1e-07,
+  "full_h_with_service": 24.753250463750796
+}
