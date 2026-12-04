@@ -3,7 +3,7 @@
 | Stage | Status | Revision | Next action |
 |---|---|---|---|
 | 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 outside the scope of this run |
-| 2 | NOT_STARTED | — | Stage 1 gate |
+| 2 | RUNNING | `ccabd4d7c8c241cec654ada8e01e41fd7d3d0a26` | Build safe bounds and classical controls, then run the predeclared headroom gate |
 | 3 | NOT_STARTED | — | Stage 2 gate |
 | 4 | NOT_STARTED | — | Stage 3 gate |
 | 5 | NOT_STARTED | — | Stage 4 gate |
