@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 gate completed |
 | 2 | PASS | Local gate tag `hat-evrp-nl-v2-stage-02` and [stage report](STAGE_02_REPORT.md) | Stage 3 awaits start |
-| 3 | NOT_STARTED | — | Stage 2 gate |
+| 3 | RUNNING | Stage 2 gate and `configs/v2/stage3_development.json` | Record independent B5 targets, then run the matched development study |
 | 4 | NOT_STARTED | — | Stage 3 gate |
 | 5 | NOT_STARTED | — | Stage 4 gate |
 
@@ -50,3 +50,9 @@ See [Stage 1 report](STAGE_01_REPORT.md) for gate evidence and reproduction comm
 | Stage 1 lock smoke and Stage 2 compilation on the workspace and isolated gate snapshot | Locked Python 3.12 CPU environment | 144 workspace tests and 133 gate snapshot tests. Compilation, oracle sanity and frozen checkpoint loading passed in both | 29.895 s workspace smoke and 39.413 s snapshot verification. The first snapshot path exceeded the Windows bytecode path limit. A shorter temporary path resolved it |
 
 See the [Stage 2 report](STAGE_02_REPORT.md) for measurements, limitations and reproduction commands.
+
+## Stage 3 entries
+
+| Command or action | Inputs | Outputs and evidence | Runtime or deviation |
+|---|---|---|---|
+| Freeze the Stage 3 operational protocol | Stage 2 gate, frozen development criteria and selected B5 geometry control | `configs/v2/stage3_development.json` | No locked cases or learned outputs used |
