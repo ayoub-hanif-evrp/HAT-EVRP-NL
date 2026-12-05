@@ -56,3 +56,5 @@ See the [Stage 2 report](STAGE_02_REPORT.md) for measurements, limitations and r
 | Command or action | Inputs | Outputs and evidence | Runtime or deviation |
 |---|---|---|---|
 | Freeze the Stage 3 operational protocol | Stage 2 gate, frozen development criteria and selected B5 geometry control | `configs/v2/stage3_development.json` | No locked cases or learned outputs used |
+| `python -m scripts.experiments.stage3_data --output results/v2/stage3/targets` | 72 Stage 2 validation descriptors and the selected B5 priority | 72 frozen B5 target values, underlying runs and SHA-256 verifier | Separate target seed and 12 s soft limit per instance |
+| `python -m unittest tests.test_stage3_ranking -v` | Locked CPU environment | Six focused tests passed, including feature leakage, fallback, independent validation and expansion | 0.105 s |
