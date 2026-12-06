@@ -58,6 +58,8 @@ The illustrative count divides the observed 487.126 s spent on this label and mo
 
 An independent replay reconstructed all 72 target solutions and 2,220 comparison solutions from their returned customer orders. Every solution passed the physical checks and reproduced its recorded objective exactly. A stratified audit independently rechecked 600 sampled moves, including both retained and safely rejected candidates. It found no feature, eligibility or label differences. The isolated CPU snapshot passed 140 tests and the working checkout passed 151. Compilation, historical oracle sanity and H2 checkpoint loading passed in both environments. [Independent replay](../../results/v2/stage3/independent_audit.json) · [Snapshot smoke](../../results/v2/stage3/smoke_gate_snapshot.log) · [Workspace smoke](../../results/v2/stage3/smoke_windows.log)
 
+The gate decision is tagged `hat-evrp-nl-v2-stage-03-fail`. The portable artifact tag `hat-evrp-nl-v2-stage-03-archive` preserves the exact JSON and JSONL journal bytes referenced by the recorded hashes, including their original line endings.
+
 ## Reproduction
 
 Use the locked Stage 1 CPU environment. Choose fresh output directories when replaying a completed run.

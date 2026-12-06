@@ -1,0 +1,3 @@
+# Preserve the experiment bytes referenced by the recorded SHA-256 digests.
+*.json -text
+*.jsonl -text

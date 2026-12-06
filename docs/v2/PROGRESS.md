@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 gate completed |
 | 2 | PASS | Local gate tag `hat-evrp-nl-v2-stage-02` and [stage report](STAGE_02_REPORT.md) | Stage 3 awaits start |
-| 3 | FAIL | Local decision tag `hat-evrp-nl-v2-stage-03-fail` and [stage report](STAGE_03_REPORT.md) | Preserve negative results, classical controls and locked splits |
+| 3 | FAIL | Local decision tag `hat-evrp-nl-v2-stage-03-fail` and byte-preserving archive tag `hat-evrp-nl-v2-stage-03-archive` | Preserve negative results, classical controls and locked splits |
 | 4 | NOT_STARTED | — | Stage 3 gate failed. Confirmation stays locked |
 | 5 | NOT_STARTED | — | Stage 4 gate |
 
@@ -64,5 +64,6 @@ See the [Stage 2 report](STAGE_02_REPORT.md) for measurements, limitations and r
 | `python -m scripts.experiments.stage3_matrix --correction` and `stage3_evaluate` | Predeclared B6 adaptive variant, same checkpoint and matched budgets | All 156 correction runs returned validated incumbents. The final decision remained FAIL | 333.445 summed run seconds. The first evaluator stopped on JSON serialization. A type conversion resolved it without changing the calculations |
 | `python -m scripts.experiments.stage3_verify` | All 72 targets and 2,220 comparison runs, plus a deterministic stratified sample of 600 labels | 2,292 incumbent replays reproduced the objectives exactly. All sampled features and labels agreed | 6.304 s |
 | Stage 1 lock smoke and Stage 3 compilation | Isolated gate snapshot and full working checkout | 140 snapshot tests and 151 workspace tests passed. Compilation, historical oracle sanity and H2 loading passed | 41.764 s snapshot and 30.141 s workspace |
+| Verify journal and artifact digests in Git | Completed Stage 3 artifacts | Byte-preserving archive keeps manifest hashes independent of checkout newline conventions | The gate commit retained its original tag |
 
 See the [Stage 3 report](STAGE_03_REPORT.md) for paired estimates, uncertainty, raw evidence and reproduction commands.
