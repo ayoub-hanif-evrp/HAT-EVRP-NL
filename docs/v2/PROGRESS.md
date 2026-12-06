@@ -6,7 +6,7 @@
 | 2 | PASS | Local gate tag `hat-evrp-nl-v2-stage-02` and [stage report](STAGE_02_REPORT.md) | Stage 3 development study completed |
 | 3 | FAIL | Local decision tag `hat-evrp-nl-v2-stage-03-fail` and byte-preserving archive tag `hat-evrp-nl-v2-stage-03-archive` | Preserve negative results, classical controls and locked splits |
 | 4 | NOT_STARTED | — | Stage 3 gate failed. Confirmation stays locked |
-| 5 | PASS | Development-only release at `hat-evrp-nl-v2-development-report` and [closeout](STAGE_05_REPORT.md) | Archive the negative result. Stage 4 remains closed |
+| 5 | PASS | Audited development report at `hat-evrp-nl-v2-development-report-audit1` and [closeout](STAGE_05_REPORT.md) | Archive the negative result. Stage 4 remains closed |
 
 ## Stage 1 entries
 
@@ -77,3 +77,5 @@ See the [Stage 3 report](STAGE_03_REPORT.md) for paired estimates, uncertainty, 
 | Verify artifacts in a clean Windows snapshot | Locked CPU environment, verified report generator and checked synthetic example | 140 tests passed. All seven regenerated artifacts matched byte-for-byte | 26.413 s. The first attempt exposed a Git newline-dependent protocol digest in the reporting index |
 | Recover and check archived evidence | Git bundle and raw Stage 3 tag | Historic v1 objective independently replayed. 13 Stage 3 artifact digests, 120 official XML files and 25 pre-existing working files checked | No official scoring campaign |
 | Remove verified ignored bytecode | Three directories containing only regenerable Python bytecode | 8,980 cache files removed, 205,443,570 bytes | Historical data, local environment and user work retained |
+| Review screening claims and reconstruct the decision from raw evidence | Nine Stage 2 scans, 72 fixed targets and all 2,220 Stage 3 comparison rows | Objectives match on nine scans, eight improving. Both gate decisions and paired intervals independently reproduced. Added budget and anytime artifacts | Reporting-only audit of existing development runs |
+| Clean Windows smoke and archive replays | Audited reporting code, original CPU lock and unchanged Stage 3 journals and labels | 144 tests, ten matched report and example files, both gate outputs matched, 2,292 replayed solutions and 600 labels | 55.496 s |

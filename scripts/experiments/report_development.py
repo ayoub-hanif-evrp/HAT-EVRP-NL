@@ -4,42 +4,82 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
+import json
 from math import fsum, isclose
 from pathlib import Path
 from statistics import median
 
-from scripts.experiments.run_stage2 import write_record
+from scripts.experiments.development_audit import read_frozen_targets, read_matrix, reconstruct_gate, solution_at_target
 from scripts.experiments.stage3_data import ROOT, SETTINGS, development_cases, read, rows, sha
 
 
 METHODS = ("B2", "B3", "B4", "B5", "B4_ILS", "B3_adapt", "B4_adapt",
            "B6", "L1", "L2", "L1_geometry", "L1_no_bounds", "B6_adapt")
+ARTIFACTS = ("primary_methods.csv", "paired_effects.csv", "screening_replay.csv",
+             "pilot_high80.csv", "primary_target.png", "budget_strata.csv",
+             "primary_attainment_curve.csv", "primary_attainment_curve.png")
 
 
 def write_csv(path, table):
-    with path.open("w", encoding="utf-8", newline="") as stream:
+    with path.open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=table[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(table)
 
 
-def solution_at_target(record, limit):
-    if record["validated"]:
-        for event in record["trace"]:
-            if event["wall_s"] <= limit and event["full_h"] <= record["target_h"] + 1e-8:
-                return event["wall_s"], event["calls"]
-    return limit, None
+def budget_strata(records):
+    groups = defaultdict(list)
+    for row in records:
+        groups[row["key"][3], row["size"], row["regime"], row["key"][1]].append(row)
+    table = []
+    for (method, size, regime, budget), group in sorted(groups.items()):
+        measured = [row for row in group if row["status"] != "NOT_RUN"]
+        feasible = [row["full_h"] for row in measured if row["validated"]]
+        limits = {(row["deadline_s"], row["execution_cap"]) for row in measured}
+        if len(limits) > 1:
+            raise ValueError(f"Variable budgets in stratum: {method}, {size}, {regime}, {budget}")
+        deadline, cap = next(iter(limits), (None, None))
+        table.append(dict(
+            method=method, size=size, regime=regime, budget=budget, planned_runs=len(group),
+            measured_runs=len(measured), feasible=len(feasible), deadline_s=deadline, execution_cap=cap,
+            target_hits=sum(solution_at_target(row, deadline)[1] is not None for row in measured),
+            cap_reached=sum(cap is not None and row["oracle_solver_executions"] == cap for row in measured),
+            median_calls=median(row["oracle_solver_executions"] for row in measured) if measured else None,
+            median_wall_s=median(row["wall_s"] for row in measured) if measured else None,
+            median_full_h=median(feasible) if feasible else None,
+        ))
+    return table
 
 
-def compare(measurements, baseline):
-    paired = [(measurement, baseline[key[:3]]) for key, measurement in measurements.items()]
-    hits = [(a[1], b[1]) for a, b in paired if a[1] is not None and b[1] is not None]
-    calls = sum(b for _, b in hits)
-    time = fsum(b[0] for _, b in paired)
-    return dict(pairs=len(paired), target_hits=sum(a[1] is not None for a, _ in paired),
-                control_hits=sum(b[1] is not None for _, b in paired), common_successes=len(hits),
-                restricted_time_saving=1 - fsum(a[0] for a, _ in paired) / time if time else None,
-                call_saving=1 - sum(a for a, _ in hits) / calls if calls else None)
+def attainment_curve(primary, limit):
+    table = []
+    for method in ("B2", "B4", "B5", "B4_adapt", "L2", "B6_adapt"):
+        data = primary[method].values()
+        hits = Counter(t for t, calls in data if calls is not None)
+        attained = 0
+        for cutoff in sorted({0, limit, *hits}):
+            attained += hits[cutoff]
+            table.append(dict(method=method, elapsed_s=cutoff, attained=attained, runs=len(data)))
+    return table
+
+
+def plot_attainment(path, curve, limit):
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(8, 4.4), layout="constrained")
+    styles = {"B2": "--", "B5": ":", "L2": "--"}
+    for method in dict.fromkeys(row["method"] for row in curve):
+        results = [row for row in curve if row["method"] == method]
+        ax.step([r["elapsed_s"] for r in results], [100 * r["attained"] / r["runs"] for r in results],
+                where="post", linewidth=1.8, linestyle=styles.get(method, "-"), label=method.replace("_", " "))
+    ax.set(xlim=(0, limit), ylim=(0, 100), xlabel="Wall-clock cutoff (s)", ylabel="Target attainment (%)")
+    ax.set_title("Target attainment over time, high charging with 80 customers")
+    ax.grid(alpha=0.2)
+    ax.legend(loc="lower right", ncols=2)
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
 
 
 def plot_primary(path, table):
@@ -76,66 +116,58 @@ def plot_primary(path, table):
 
 
 def report(output):
+    for name in (*ARTIFACTS, "summary.json"):
+        if (output / name).exists() or (output / name).is_symlink():
+            raise FileExistsError(f"Choose a fresh report directory. Already exists: {output / name}")
     stage2 = ROOT / "results/v2/stage2"
     stage3 = ROOT / "results/v2/stage3"
     frozen = read(ROOT / "configs/v2/protocol_dev.yaml")
+    settings = read(SETTINGS)
     limit = frozen["stage3_decision"]["primary_window_s"]
-    gate = read(stage3 / "final_gate.json")
+    targets, target_hash = read_frozen_targets(stage3 / "targets", settings)
     sources = [stage2 / "bounds/summary.json", stage2 / "independent_audit.json",
-               stage2 / "pilot/runs.jsonl", stage3 / "final_gate.json", stage3 / "targets/targets.json",
-               stage3 / "independent_audit.json", ROOT / "configs/v2/protocol_dev.yaml"]
+               stage2 / "pilot/runs.jsonl", stage3 / "initial_gate.json", stage3 / "final_gate.json",
+               stage3 / "targets/targets.json", stage3 / "targets/target_runs.jsonl",
+               stage3 / "targets/target_manifest.json", ROOT / "configs/v2/protocol_dev.yaml", SETTINGS]
     primary = defaultdict(dict)
-    statuses = Counter()
+    measured = {}
     matrix_summary = []
+    gate_summary = {}
     for phase in ("matrix", "correction"):
         directory = stage3 / phase
-        journal = directory / "runs.jsonl"
-        sources.extend([journal, directory / "manifest.json", directory / "matrix_summary.json"])
-        manifest = read(directory / "manifest.json")
-        summary = read(directory / "matrix_summary.json")
-        plan = {tuple(cell) for cell in manifest["planned"]}
-        encountered = set()
-        counts = Counter()
-        for row in rows(journal):
-            key = tuple(row["key"])
-            if key not in plan or key in encountered:
-                raise ValueError(f"Unexpected run key: {key}")
-            encountered.add(key)
-            counts[row["status"]] += 1
+        sources.extend(directory / name for name in ("runs.jsonl", "manifest.json", "matrix_summary.json"))
+        correction = phase == "correction"
+        collected, counts = read_matrix(directory, targets, target_hash, correction)
+        if measured.keys() & collected.keys():
+            raise ValueError("Run keys overlap across phases")
+        measured.update(collected)
+        for key, row in collected.items():
             if row["size"] == 80 and row["regime"] == "high" and key[1] == "wall":
                 primary[key[3]][key] = solution_at_target(row, limit)
-        if encountered != plan or dict(counts) != summary["counts"] or sha(journal) != summary["sha256"]:
-            raise ValueError(f"Matrix reconciliation failed: {phase}")
-        matrix_summary.append(dict(phase=phase, completed=len(encountered), **dict(counts)))
-        statuses.update(counts)
+        matrix_summary.append(dict(phase=phase, completed=len(collected), **dict(counts)))
+        archived = read(stage3 / ("final_gate.json" if correction else "initial_gate.json"))
+        paired, outcome = reconstruct_gate(primary, measured, settings, archived, correction)
+        gate_summary[phase] = dict(passed=outcome, comparisons_rechecked=len(paired))
     primary_table = [
         dict(method=method, runs=len(primary[method]), target_hits=sum(c is not None for _, c in primary[method].values()),
              mean_restricted_time_s=fsum(t for t, _ in primary[method].values()) / len(primary[method]))
         for method in METHODS
     ]
-    paired = []
-    for treatment, comparisons in gate["comparisons"].items():
-        for control, record in comparisons.items():
-            baseline = {key[:3]: value for key, value in primary[control].items()}
-            effect = compare(primary[treatment], baseline)
-            for metric, observed in effect.items():
-                expected = record[metric]
-                if observed != expected and (observed is None or expected is None
-                                             or not isclose(observed, expected, abs_tol=1e-12)):
-                    raise ValueError(f"Paired reconciliation failed: {treatment}/{control} {metric}")
-            for name in ("time", "calls"):
-                interval = record[f"{name}_ci95"] or (None, None)
-                effect[f"{name}_ci95_lower"], effect[f"{name}_ci95_upper"] = interval
-            paired.append(dict(treatment=treatment, comparator=control, **effect,
-                               ordinary_median_loss=record["ordinary_median_loss"],
-                               ordinary_feasibility_delta=record["ordinary_feasibility_delta"],
-                               passed=record["passed"]))
-    if dict(statuses) != gate["statuses"]:
-        raise ValueError("Gate matrix status totals disagree")
+    for effect in paired:
+        for name in ("time", "calls"):
+            interval = effect.pop(f"{name}_ci95") or (None, None)
+            effect[f"{name}_ci95_lower"], effect[f"{name}_ci95_upper"] = interval
     one_step = read(stage2 / "independent_audit.json")["one_step_reference"]
-    screens = [dict(instance=r["case"], same_best_neighbor=r["same_best_neighbor"],
-                    b1_calls=r["B1"]["calls"], b2_calls=r["B2"]["calls"],
-                    generated_moves=r["B1"]["generated_moves"]) for r in one_step]
+    screens = []
+    for row in one_step:
+        b1, b2 = row["B1"], row["B2"]
+        same = isclose(b1["full_h"], b2["full_h"], rel_tol=0, abs_tol=1e-7)
+        if {b1["status"], b2["status"]} != {"EXHAUSTED"} or same != row["same_best_neighbor"]:
+            raise ValueError(f"One-step replay disagrees: {row['case']}")
+        screens.append(dict(instance=row["case"], initial_h=row["initial_h"], b1_full_h=b1["full_h"],
+                            b2_full_h=b2["full_h"], same_final_objective=same,
+                            improved=b1["full_h"] < row["initial_h"] - 1e-8, b1_calls=b1["calls"],
+                            b2_calls=b2["calls"], generated_moves=b1["generated_moves"]))
     pilot = defaultdict(list)
     for row in rows(stage2 / "pilot/runs.jsonl"):
         if row["regime"] == "high" and row["size"] == 80 and row["budget"] == "wall":
@@ -150,25 +182,37 @@ def report(output):
     write_csv(output / "paired_effects.csv", paired)
     write_csv(output / "screening_replay.csv", screens)
     write_csv(output / "pilot_high80.csv", pilot_table)
+    write_csv(output / "budget_strata.csv", budget_strata(measured.values()))
+    curve = attainment_curve(primary, limit)
+    write_csv(output / "primary_attainment_curve.csv", curve)
     plot_primary(output / "primary_target.png", primary_table)
-    write_record(output / "summary.json", dict(
-        evidence_anchor="hat-evrp-nl-v2-stage-03-archive", gate_passed=gate["passed"], matrices=matrix_summary,
-        screening_scans=len(screens), identical_best=sum(r["same_best_neighbor"] for r in screens),
+    plot_attainment(output / "primary_attainment_curve.png", curve, limit)
+    summary = dict(
+        evidence_anchor="hat-evrp-nl-v2-stage-03-archive", gate_passed=outcome, matrices=matrix_summary,
+        gate_reconstruction=gate_summary, verified_target_instances=len(targets),
+        screening_scans=len(screens), matching_one_step_objectives=sum(r["same_final_objective"] for r in screens),
+        improving_scans=sum(r["improved"] for r in screens),
+        execution_cap_runs=sum(r["execution_cap"] is not None for r in measured.values() if "execution_cap" in r),
+        execution_caps_reached=sum(r.get("execution_cap") is not None and
+                                   r["oracle_solver_executions"] == r["execution_cap"] for r in measured.values()),
         b1_expensive_solves=sum(r["b1_calls"] for r in screens), b2_expensive_solves=sum(r["b2_calls"] for r in screens),
         source_sha256={p.relative_to(ROOT).as_posix(): sha(p) for p in sources if stage3 in p.parents},
         lf_text_source_sha256={p.relative_to(ROOT).as_posix():
                                sha256(p.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
                                for p in sources if stage3 not in p.parents},
-        artifact_sha256={name: sha(output / name) for name in
-                         ("primary_methods.csv", "paired_effects.csv", "screening_replay.csv",
-                          "pilot_high80.csv", "primary_target.png")},
-    ))
+        artifact_sha256={name: sha(output / name) for name in ARTIFACTS},
+    )
+    with (output / "summary.json").open("x", encoding="utf-8", newline="\n") as stream:
+        json.dump(summary, stream, indent=2, allow_nan=False)
+        stream.write("\n")
 
 
 def example(output):
     from charging import FixedRouteOracle, check_solution, decompose_solution
     from evrp_v2.classical import METHODS, Search
 
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"Choose a fresh example path: {output}")
     settings = read(SETTINGS)
     protocol = read(ROOT / settings["frozen_gate"])
     case, instance, descriptor = next(item for item in development_cases(settings, protocol, "validation")
@@ -181,14 +225,16 @@ def example(output):
     cold = FixedRouteOracle(instance)
     plans = [cold.solve(route) for route in state.routes]
     valid, reason = check_solution(instance, plans)
-    if not valid or not isclose(fsum(p.duration_hours for p in plans), state.objective_h, abs_tol=1e-8):
+    if not valid or not isclose(fsum(p.duration_hours for p in plans), state.objective_h, rel_tol=0, abs_tol=1e-8):
         raise ValueError(f"Independent solution check failed: {reason}")
     result = dict(instance=case.key, instance_sha256=descriptor["instance_sha256"], method="B4",
                   status="FEASIBLE", validated=True, decomposition=decompose_solution(instance, plans),
                   customer_orders=state.routes, concrete_routes=[p.stops for p in plans],
                   oracle=search.oracle.stats())
     output.parent.mkdir(parents=True, exist_ok=True)
-    write_record(output, result)
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(result, stream, indent=2, allow_nan=False)
+        stream.write("\n")
 
 
 if __name__ == "__main__":

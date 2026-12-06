@@ -27,3 +27,8 @@
 | S3-03 | Use B3 and B4 with the same adaptive blocks as L2, and retain the Stage 2 B4 and both B5 factory priorities unchanged. | This distinguishes the contribution of ordering from the effect of earlier termination within a ranked scan. Failures in model evaluation fall back to B4. |
 | S3-04 | Use a separate validation-instance calibration subset and report label diagnostics on the remaining validation groups. | Model fitting uses independent training instances only. The frozen development search matrix covers all validation instances, including the calibration subset, and is interpreted as development evidence. |
 | S3-05 | Close Stage 3 as failed after one adaptive tabular correction and keep the final suites locked. | All learned arms fell short of the required joint savings against the strongest analytical controls. Comparisons with B5 alone obscure the effect of the matched adaptive policy and B4's higher target attainment. |
+
+| ID | Stage 5 audit decision | Basis |
+|---|---|---|
+| S5-01 | Describe the exhaustive screening result as matched objective values and report the number of improving starts. | The recorded comparison checks duration within 10⁻⁷ h, with no route-identity evidence in the journal. |
+| S5-02 | Reconstruct both registered decisions independently and publish descriptive budget and anytime tables from the existing traces. | The new reporting tests exercise existing evidence and leave the frozen protocols, comparator selection and experiment outcomes intact. |

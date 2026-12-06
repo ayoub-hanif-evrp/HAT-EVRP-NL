@@ -37,7 +37,7 @@ The preregistered comparison selected **geometry-prioritized ILS as B5**. Both I
 | B5 geometry | 74.1960 | 1,082.5 | 45.0% |
 | B5 charging | 74.0907 | 1,013.0 | 41.2% |
 
-These are descriptive medians and pooled solver shares. Timed runs can finish different amounts of exact work. The independent audit re-solved and validated all 576 classical pilot incumbents and reproduced every full objective. It matched starting objectives across all 72 strong-control cells. In nine complete n=20 scans from fixed shared incumbents, B1 and B2 found the same best neighbor. Their expensive execution counts were 14,919 and 848, respectively, across 9,524 possible moves. This comparison isolates screening from the timed search trajectory. [Independent audit](../../results/v2/stage2/independent_audit.json) ? [Unfiltered stress outcomes](../../results/v2/stage2/stress_runs.jsonl)
+These are descriptive medians and pooled solver shares. Timed runs can finish different amounts of exact work. The independent audit re-solved and validated all 576 classical pilot incumbents and reproduced every full objective. It matched starting objectives across all 72 strong-control cells. In nine complete n=20 scans from fixed shared incumbents, B1 and B2 matched final objective values to 10⁻⁷ h. Eight scans improved the start and one kept the starting objective. Their expensive execution counts were 14,919 and 848, respectively, across 9,524 possible moves. The archived field `same_best_neighbor` records the objective comparison. [Independent audit](../../results/v2/stage2/independent_audit.json) · [Reconciled screening table](../../results/v2/development/screening_replay.csv) · [Unfiltered stress outcomes](../../results/v2/stage2/stress_runs.jsonl)
 
 ## Fresh headroom gate
 
@@ -45,7 +45,7 @@ The predeclared headroom criterion passed. In the high-charging n=80 stratum, al
 
 The absolute gap is small. B4's top 20 captured the best sampled gain at every shared-start state and missed it at three of six post-ILS states. Those misses were 0.0167–0.0898 h each, or about 1–5.4 min. Together they account for 1.03% of summed best available gain across the 12 primary states. At top 40, median relative regret is zero and two sampled late-state misses remain. B4 therefore already captures most of the pooled absolute gain in this pilot. The next research question is whether a learned priority reaches a common solution-quality target sooner, given the small absolute gain left by B4. The fixed Stage 3 call and timing thresholds provide that test.
 
-The locked Windows CPU smoke passed 133 tests in the isolated Stage 2 snapshot and 144 tests in the full working checkout. Stage 2 compilation, the oracle sanity check and historical H2 checkpoint loading passed. [Gate snapshot smoke](../../results/v2/stage2/smoke_gate_snapshot.log) ? [Workspace smoke](../../results/v2/stage2/smoke_windows.log)
+The locked Windows CPU smoke passed 133 tests in the isolated Stage 2 snapshot and 144 tests in the full working checkout. Stage 2 compilation, the oracle sanity check and historical H2 checkpoint loading passed. [Gate snapshot smoke](../../results/v2/stage2/smoke_gate_snapshot.log) · [Workspace smoke](../../results/v2/stage2/smoke_windows.log)
 
 ## Reproduction
 

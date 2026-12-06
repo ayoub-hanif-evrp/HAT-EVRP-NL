@@ -39,7 +39,7 @@ def main():
         python = str(target)
     modules = ["artifact_io.py", "bc_rl.py", "charging.py", "charging_surrogates.py", "data.py",
                "evaluate.py", "export_dimacs_xml.py", "model.py", "solver.py", "solver_ls.py", "train.py",
-               "scripts", "tests"]
+               "evrp_v2", "scripts", "tests"]
     if (ROOT / "search").is_dir():
         modules.append("search")
     run(python, "-m", "compileall", "-q", *modules)

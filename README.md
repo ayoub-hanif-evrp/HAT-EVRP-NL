@@ -2,7 +2,7 @@
 
 This repository contains a development study of classical screening and learned move ranking for electric vehicle routing with nonlinear charging. The model uses static travel, a homogeneous vehicle fleet, and partial charging on station-specific curves. `frvcpy` solves charging at a fixed customer order. The search checks the resulting routes independently for feasibility.
 
-**Result.** The learned methods failed the preregistered development gate after one corrective run. The official and confirmatory benchmarks remain locked. In nine exhaustive one-step comparisons, the screened classical method B2 found the same best neighbor as B1 and reduced expensive charging solves from 14,919 to 848. On six high-charging development instances with 80 customers, B2 and B4 reached 10 of 12 primary targets. The adaptive neural ranker reached 40 of 60 across five fitted models. [Development report](paper_draft.md) · [Final audit](docs/v2/FINAL_RESEARCH_AUDIT.md)
+**Result.** The learned methods failed the preregistered development gate after one corrective run. The official and confirmatory benchmarks remain locked. In nine exhaustive one-step comparisons, the screened classical method B2 matched B1's final objective and reduced expensive charging solves from 14,919 to 848. On six high-charging development instances with 80 customers, B2 and B4 reached 10 of 12 primary targets. The adaptive neural ranker reached 40 of 60 across five fitted models. [Development report](paper_draft.md) · [Final audit](docs/v2/FINAL_RESEARCH_AUDIT.md)
 
 ## Install and run a checked example
 
@@ -24,7 +24,7 @@ Use full duration in hours for the development study, including travel, service 
 & $stagePython -m scripts.experiments.report_development --output results/v2/replay_development
 ```
 
-The command reconciles the archived matrix keys and raw journal hashes, independently recomputes the primary paired effects, and regenerates the report's CSV tables and figure. It reads saved runs and performs no new benchmark optimization. Detailed replay commands for the earlier experiments are in the stage reports. [Stage 1](docs/v2/STAGE_01_REPORT.md) · [Stage 2](docs/v2/STAGE_02_REPORT.md) · [Stage 3](docs/v2/STAGE_03_REPORT.md) · [Checksums and provenance](results/v2/development/summary.json)
+The command verifies the 72 frozen quality targets and both archived matrices. It independently rebuilds the paired effects, bootstrap intervals, and gate decisions, then generates tables and figures from the stored traces. Use a fresh directory for each report replay. The command performs no benchmark optimization. [Stage 1](docs/v2/STAGE_01_REPORT.md) · [Stage 2](docs/v2/STAGE_02_REPORT.md) · [Stage 3](docs/v2/STAGE_03_REPORT.md) · [Checksums and provenance](results/v2/development/summary.json)
 
 | Location | Contents |
 |---|---|
@@ -36,7 +36,7 @@ The command reconciles the archived matrix keys and raw journal hashes, independ
 
 ## Recover the archives
 
-The byte-preserving raw development tag is `hat-evrp-nl-v2-stage-03-archive` at `95e07f7d101f04bb55f58061be03c63f67d1006e`. Its main journals are checked against their recorded SHA-256 digests. The release tag `hat-evrp-nl-v2-development-report` adds the developed report, replay tools and final verification. To inspect the raw snapshot in a separate directory:
+The byte-preserving raw development tag is `hat-evrp-nl-v2-stage-03-archive` at `95e07f7d101f04bb55f58061be03c63f67d1006e`. Its main journals are checked against their recorded SHA-256 digests. The original report is tagged `hat-evrp-nl-v2-development-report`. The audited revision is tagged `hat-evrp-nl-v2-development-report-audit1`. To inspect the raw snapshot in a separate directory:
 
 ```powershell
 git worktree add --detach ../hat-evrp-nl-stage3 hat-evrp-nl-v2-stage-03-archive

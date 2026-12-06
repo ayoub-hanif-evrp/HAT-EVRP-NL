@@ -1,8 +1,10 @@
-# Results index (publication layer)
+# Results index
 
-This directory separates **presentation** (`figures/`, `tables/`) from **evidence** (`raw/`, `archive/`).
+The active v2 development study has its own artifacts under [v2/development](v2/development). Start with the [technical report](../paper_draft.md) or the [evidence audit](../docs/v2/FINAL_RESEARCH_AUDIT.md).
 
-## Current strongest supported results
+## Historical Cycle-3 results
+
+The figures, tables and raw results below support the archived v1 study. Its original protocol and manuscript recovery are indexed separately. [V1 evidence and recovery](../docs/v2/LEGACY_INDEX.md)
 
 | Setting | Configuration | Mean full h | Notes |
 |---|---|---:|---|
@@ -22,7 +24,7 @@ This directory separates **presentation** (`figures/`, `tables/`) from **evidenc
 - Official benchmark evaluation was revisited repeatedly; treat recent search results as exploratory.
 - `frvcpy` is exact for the **fixed-route** charging subproblem, not a proof of global VRP optimality.
 
-## Main-paper figures
+## Figures for the historical manuscript
 
 See [`../docs/FIGURE_CATALOG.md`](../docs/FIGURE_CATALOG.md).
 
