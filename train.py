@@ -1471,6 +1471,8 @@ def decode(
     temperature: float = 1.0,
     trace: list | None = None,
     forced_actions: list[dict] | None = None,
+    proposal: str = "exhaustive",
+    proposal_k: int = 3,
 ) -> dict:
     """Greedy/sampled hierarchical decode with optional oracle-aware scoring.
 
@@ -1504,7 +1506,12 @@ def decode(
         torch.manual_seed(seed)
     owns_oracle = oracle is None
     oracle = oracle or FixedRouteOracle(instance)
-    routes: list[dict] = list(initial_routes) if initial_routes else []
+    entry_requests = oracle.requests
+    entry_hits = oracle.cache_hits
+    entry_calls = oracle.calls
+    # Route dictionaries belong to the caller. Decoding closes routes and
+    # replaces plans, so it must work on its own copy.
+    routes: list[dict] = copy.deepcopy(initial_routes) if initial_routes else []
     if only_customers is not None:
         unserved = set(only_customers)
     else:
@@ -1524,6 +1531,7 @@ def decode(
     history_cache: dict = {}
     insertion_cache: dict = {}
     repair_diag = _empty_repair_diagnostics()
+    proposal_fallbacks = 0
     singleton_plans = {
         customer: oracle.solve((customer,)) for customer in instance.customers
     }
@@ -1686,12 +1694,57 @@ def decode(
                     marginals.append(float(insertion["marginal"]))
             masks.append(True)  # CLOSE
         else:
-            candidate_plans = [
-                oracle.solve((*prefix, candidate)) for candidate in order
-            ]
+            proposal_name = proposal if proposal in {"exhaustive", "neural", "geometry", "neural_geometry"} else ""
+            if proposal_name == "":
+                raise ValueError(f"unknown customer proposal {proposal}")
+            base_duration = float(routes[selected_index]["duration"])
+            if proposal_name == "exhaustive":
+                candidate_plans = [
+                    oracle.solve((*prefix, candidate)) for candidate in order
+                ]
+            else:
+                neural_order = sorted(
+                    range(len(order)),
+                    key=lambda index: float(customer_scores[index].detach()),
+                    reverse=True,
+                )
+                geometry_order = sorted(
+                    range(len(order)),
+                    key=lambda index: (
+                        float(instance.travel_hours[last_node][order[index]]),
+                        float(instance.energy_wh[last_node][order[index]]),
+                    ),
+                )
+                if proposal_name == "neural":
+                    ranking = neural_order
+                elif proposal_name == "geometry":
+                    ranking = geometry_order
+                else:
+                    neural_pos = {index: pos for pos, index in enumerate(neural_order)}
+                    geometry_pos = {index: pos for pos, index in enumerate(geometry_order)}
+                    ranking = sorted(
+                        range(len(order)),
+                        key=lambda index: neural_pos[index] + geometry_pos[index],
+                    )
+                shortlist = ranking[: max(1, int(proposal_k))]
+                candidate_plans = [None] * len(order)
+                for index in shortlist:
+                    candidate_plans[index] = oracle.solve((*prefix, order[index]))
+                if not any(
+                    plan is not None and plan.feasible for plan in candidate_plans
+                ):
+                    proposal_fallbacks += 1
+                    for index in range(len(order)):
+                        if candidate_plans[index] is None:
+                            candidate_plans[index] = oracle.solve((*prefix, order[index]))
+                else:
+                    for index in range(len(order)):
+                        if candidate_plans[index] is None:
+                            candidate_plans[index] = RoutePlan(
+                                False, math.inf, None, "outside proposal"
+                            )
             masks = [plan.feasible for plan in candidate_plans]
             masks.append(True)
-            base_duration = float(routes[selected_index]["duration"])
             marginals = [
                 (plan.duration_hours - base_duration) if plan.feasible else math.inf
                 for plan in candidate_plans
@@ -1836,7 +1889,11 @@ def decode(
     improvements = 0
     search_diag = None
     ruin_diag = None
+    decode_runtime_s = time.perf_counter() - start
+    search_runtime_s = 0.0
+    search_started = None
     if local_passes > 0 and local_budget > 0 and not unserved:
+        search_started = time.perf_counter()
         customer_routes, plans, improvements, search_diag = local_search(
             customer_routes,
             plans,
@@ -1848,6 +1905,8 @@ def decode(
     if ruin_iterations > 0 and ruin_budget > 0 and not unserved and plans:
         from solver_ls import ruin_and_repair
 
+        if search_started is None:
+            search_started = time.perf_counter()
         customer_routes, plans, ruin_improvements, ruin_diag = ruin_and_repair(
             customer_routes,
             plans,
@@ -1858,6 +1917,8 @@ def decode(
             seed=seed + 91,
         )
         improvements += ruin_improvements
+    if search_started is not None:
+        search_runtime_s = time.perf_counter() - search_started
     valid, validation_reason = check_solution(instance, plans) if not unserved else (
         False,
         f"{len(unserved)} customers unserved",
@@ -1872,18 +1933,26 @@ def decode(
         if valid
         else float("inf")
     )
-    oracle_stats = oracle.stats()
+    total_runtime_s = time.perf_counter() - start
     return {
         "feasible": valid,
         "objective": objective,
         "objective_lit": objective_lit,
         "routes": tuple(customer_routes),
         "plans": plans,
-        "runtime": time.perf_counter() - start,
+        "runtime": total_runtime_s,
+        "decode_runtime_s": decode_runtime_s,
+        "search_runtime_s": search_runtime_s,
+        "total_runtime_s": total_runtime_s,
+        # Lifetime counters of the oracle object, including earlier callers.
         "oracle_calls": oracle.calls,
-        "oracle_requests": oracle_stats["oracle_requests"],
-        "oracle_cache_hits": oracle_stats["oracle_cache_hits"],
-        "oracle_solver_executions": oracle_stats["oracle_solver_executions"],
+        "oracle_requests": oracle.requests,
+        "oracle_cache_hits": oracle.cache_hits,
+        "oracle_solver_executions": oracle.calls,
+        # Cost of this invocation. These add up across calls that share an oracle.
+        "decode_oracle_requests": oracle.requests - entry_requests,
+        "decode_cache_hits": oracle.cache_hits - entry_hits,
+        "decode_solver_executions": oracle.calls - entry_calls,
         "reason": reason,
         "log_prob": torch.stack(log_probs).sum() if log_probs else None,
         "decision_log_probs": decision_log_probs,
@@ -1896,6 +1965,7 @@ def decode(
         "n_routes": len(customer_routes),
         "decisions": decision + 1,
         "local_improvements": improvements,
+        "proposal_fallbacks": proposal_fallbacks,
         "cost_lambda": float(cost_lambda),
         "route_lambda": float(route_lambda),
         "repair_insertion": bool(repair_insertion),
@@ -1942,7 +2012,7 @@ def train_model(args: argparse.Namespace) -> None:
         init_path = Path(init_ckpt)
         if not init_path.exists():
             raise FileNotFoundError(f"init checkpoint not found: {init_path}")
-        payload = torch.load(init_path, map_location=device, weights_only=False)
+        payload = load_trusted_checkpoint(init_path, map_location=device)
         model.load_state_dict(payload["state_dict"])
         print({"warm_start": str(init_path), "from_version": payload.get("version")})
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
@@ -2260,9 +2330,25 @@ def train_model(args: argparse.Namespace) -> None:
     )
 
 
+def load_trusted_checkpoint(path: str | Path, map_location: str | torch.device = "cpu") -> dict:
+    """Load a local checkpoint without executing arbitrary pickle globals.
+
+    Historical files store ``torch.torch_version.TorchVersion`` beside the
+    state dict. That class is allowlisted. Any other global still fails.
+    """
+    checkpoint_path = Path(path)
+    if not checkpoint_path.is_file():
+        raise FileNotFoundError(f"checkpoint not found: {checkpoint_path}")
+    with torch.serialization.safe_globals([torch.torch_version.TorchVersion]):
+        payload = torch.load(checkpoint_path, map_location=map_location, weights_only=True)
+    if not isinstance(payload, dict) or "state_dict" not in payload:
+        raise ValueError(f"checkpoint has no state_dict: {checkpoint_path}")
+    return payload
+
+
 def load_policy(path: str | Path, device: torch.device | None = None) -> HATPolicy:
     device = device or torch.device("cpu")
-    checkpoint = torch.load(path, map_location=device, weights_only=False)
+    checkpoint = load_trusted_checkpoint(path, map_location=device)
     model = HATPolicy(PolicyConfig(**checkpoint["config"])).to(device)
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
@@ -2273,7 +2359,7 @@ def load_direct_policy(
     path: str | Path, device: torch.device | None = None
 ) -> DirectChargePolicy:
     device = device or torch.device("cpu")
-    checkpoint = torch.load(path, map_location=device, weights_only=False)
+    checkpoint = load_trusted_checkpoint(path, map_location=device)
     model = DirectChargePolicy().to(device)
     model.load_state_dict(checkpoint["state_dict"])
     model.eval()
@@ -2376,6 +2462,16 @@ def main() -> None:
     parser.add_argument("--selection-cache", type=Path, default=None)
     parser.add_argument("--selection-sample-seed0", type=int, default=950_000)
     parser.add_argument("--mask-curve-features", action="store_true")
+    parser.add_argument(
+        "--history-source",
+        choices=("optimized_plan", "decisions"),
+        default="optimized_plan",
+    )
+    parser.add_argument(
+        "--deepsets-reduce",
+        choices=("sum", "mean", "zero"),
+        default="sum",
+    )
     parser.add_argument("--reward", choices=("legacy", "normalized"), default="normalized")
     parser.add_argument("--reward-epsilon", type=float, default=0.05)
     parser.add_argument("--reward-alpha", type=float, default=1.0)

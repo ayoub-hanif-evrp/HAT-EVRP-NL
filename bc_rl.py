@@ -27,6 +27,7 @@ from data import generate_synthetic
 from train import (
     VARIANTS,
     decode,
+    load_trusted_checkpoint,
     make_teacher_data,
     teacher_loss,
     write_training_csv,
@@ -504,6 +505,13 @@ def train_primary(args) -> dict:
     policy_config = VARIANTS[args.model]
     if bool(getattr(args, "mask_curve_features", False)):
         policy_config = dataclasses.replace(policy_config, mask_curve_features=True)
+    history_source = str(getattr(args, "history_source", "optimized_plan") or "optimized_plan")
+    deepsets_reduce = str(getattr(args, "deepsets_reduce", "sum") or "sum")
+    policy_config = dataclasses.replace(
+        policy_config,
+        history_source=history_source,
+        deepsets_reduce=deepsets_reduce,
+    )
     model = HATPolicy(policy_config).to(device)
     bc_lr = float(getattr(args, "bc_lr", None) or args.lr)
     rl_lr = float(getattr(args, "rl_lr", None) or min(args.lr, 1e-4))
@@ -530,7 +538,7 @@ def train_primary(args) -> dict:
     fleet_counterfactual = bool(getattr(args, "fleet_counterfactual", False))
 
     if source_bc is not None:
-        blob = torch.load(source_bc, map_location=device, weights_only=False)
+        blob = load_trusted_checkpoint(source_bc, map_location=device)
         if blob.get("model") not in (None, args.model):
             raise SystemExit(
                 f"checkpoint model {blob.get('model')} does not match --model {args.model}"

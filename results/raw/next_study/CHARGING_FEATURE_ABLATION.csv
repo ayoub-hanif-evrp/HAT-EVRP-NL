@@ -1,0 +1,3 @@
+question,result,source
+explicit_curve_features_on_fixed_montoya_curves,matched ablation was about 0 h; station type already identifies the curve,docs/FINAL_EXPERIMENT_EXECUTION_REPORT.md
+new_curve_feature_retraining,not run in this study,results/raw/next_study/FAILED_EXPERIMENTS.md

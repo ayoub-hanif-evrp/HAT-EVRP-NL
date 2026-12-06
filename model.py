@@ -24,6 +24,11 @@ class PolicyConfig:
     heads: int = 4
     deepsets_open_only: bool = False
     mask_curve_features: bool = False
+    # optimized_plan encodes the charging solver's stop sequence.
+    # decisions encodes only the customers the policy has already chosen.
+    history_source: str = "optimized_plan"
+    # sum is the historical H4 reduction. mean and zero are controlled variants.
+    deepsets_reduce: str = "sum"
 
 
 def plan_visit_features(instance: Instance, stops) -> list[tuple[int, list[float]]]:
@@ -157,9 +162,15 @@ class HATPolicy(nn.Module):
     ) -> torch.Tensor:
         if not self.config.history:
             return torch.zeros(self.config.d_model, device=self.device)
-        plan = route.get("plan")
-        stops = plan.stops if plan is not None and plan.stops is not None else ()
-        visit_rows = plan_visit_features(instance, stops)
+        if self.config.history_source == "decisions":
+            zeros = [0.0] * VISIT_FEATURE_DIM
+            visit_rows = [(int(node_id), zeros) for node_id in tuple(route.get("customers") or ())]
+        elif self.config.history_source == "optimized_plan":
+            plan = route.get("plan")
+            stops = plan.stops if plan is not None and plan.stops is not None else ()
+            visit_rows = plan_visit_features(instance, stops)
+        else:
+            raise ValueError(f"unknown history source {self.config.history_source}")
         tokens = [self.start_token]
         for node_id, visit_feat in visit_rows:
             extras = torch.tensor(visit_feat, dtype=torch.float32, device=self.device)
@@ -240,7 +251,16 @@ class HATPolicy(nn.Module):
             else:
                 fleet_input = route_tensor
             if len(fleet_input):
-                fleet = self.fleet_rho(self.fleet_phi(fleet_input).sum(dim=0))
+                embedded = self.fleet_phi(fleet_input)
+                if self.config.deepsets_reduce == "mean":
+                    pooled = embedded.mean(dim=0)
+                elif self.config.deepsets_reduce == "zero":
+                    pooled = torch.zeros_like(embedded[0])
+                elif self.config.deepsets_reduce == "sum":
+                    pooled = embedded.sum(dim=0)
+                else:
+                    raise ValueError(f"unknown DeepSets reduction {self.config.deepsets_reduce}")
+                fleet = self.fleet_rho(pooled)
             else:
                 fleet = torch.zeros(self.config.d_model, device=self.device)
         else:
