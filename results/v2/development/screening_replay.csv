@@ -1,0 +1,10 @@
+instance,same_best_neighbor,b1_calls,b2_calls,generated_moves
+v2-dev_bounds-n20-no_charge-722404800,True,1630,0,1091
+v2-dev_bounds-n20-no_charge-722404801,True,1710,0,1068
+v2-dev_bounds-n20-no_charge-722404802,True,1662,0,1083
+v2-dev_bounds-n20-moderate-722404900,True,1919,11,1062
+v2-dev_bounds-n20-moderate-722404901,True,1890,19,1068
+v2-dev_bounds-n20-moderate-722404902,True,1422,699,1001
+v2-dev_bounds-n20-high-722404950,True,1757,53,1086
+v2-dev_bounds-n20-high-722404951,True,1538,35,1072
+v2-dev_bounds-n20-high-722404952,True,1391,31,993

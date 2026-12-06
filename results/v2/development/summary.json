@@ -1,0 +1,44 @@
+{
+  "evidence_anchor": "hat-evrp-nl-v2-stage-03-archive",
+  "gate_passed": false,
+  "matrices": [
+    {
+      "phase": "matrix",
+      "completed": 2064,
+      "FEASIBLE": 2064
+    },
+    {
+      "phase": "correction",
+      "completed": 156,
+      "FEASIBLE": 156
+    }
+  ],
+  "screening_scans": 9,
+  "identical_best": 9,
+  "b1_expensive_solves": 14919,
+  "b2_expensive_solves": 848,
+  "source_sha256": {
+    "results/v2/stage3/final_gate.json": "a110acebf1e879458a7316dc9ef7c533f761c519e341391b76d83d0b8a2f701a",
+    "results/v2/stage3/targets/targets.json": "6c2a3f0b970c0a799aae268897e396a74af2119da2f6060a32c1907810363d01",
+    "results/v2/stage3/independent_audit.json": "1e7749a2fd8e4e1e4b2e130729441ebb443659b38750c9385e6e6725e269ded1",
+    "results/v2/stage3/matrix/runs.jsonl": "2988025b5f6f3e63e02698d700f032c853f2cebaf7a88e01f0e945dd441caaab",
+    "results/v2/stage3/matrix/manifest.json": "c20cce620bacad0a97f94df68020d910f71b6753a07e22f746534ef647537c7c",
+    "results/v2/stage3/matrix/matrix_summary.json": "a9beb486c2ef78b4a4ff80590ac4ac20c060c1cfba2308710dd2779314ca2011",
+    "results/v2/stage3/correction/runs.jsonl": "0397fdd28dc8535b08af2c526723790a9cb822d8026f6b76cebb70bda91920bc",
+    "results/v2/stage3/correction/manifest.json": "9b16ce3d01a6dca3849144f5c85ffe896546dddaa94ff19438a6787b0886d289",
+    "results/v2/stage3/correction/matrix_summary.json": "687e0b15cce02ce2e82af4c7d4874d011f3b43c85361327d832b063d0017e0c8"
+  },
+  "lf_text_source_sha256": {
+    "results/v2/stage2/bounds/summary.json": "d9344b1c5a370bbcf973edd9ddfdcefa56cca75b83096ebf42516f137c29d08a",
+    "results/v2/stage2/independent_audit.json": "00c3a5ac37f6617bc23d71ac2ad7bceb09ca16b96623a39a6ad8fc1460616b69",
+    "results/v2/stage2/pilot/runs.jsonl": "6bc18ab78fa69d7cb52e7d1cf7dee5c5999bb27100129ea1c06f37e172f5dd3a",
+    "configs/v2/protocol_dev.yaml": "13d7689b48d518d1fedb2d7d17f6f4064d9dd8c43bed046747cde25dc9f6cdf4"
+  },
+  "artifact_sha256": {
+    "primary_methods.csv": "449bb44f81a1cb061f4212bcbd13ae00d9c50e783ca29b7c8088d914133a4823",
+    "paired_effects.csv": "0f51b89e7e7004e50447bd0a6c0f4d4b7906fe9b522116304e7c0454cb61815b",
+    "screening_replay.csv": "fd2a24957a45d0bfd4ebf08d7a48624d88e7b5b1d47c60c56b2113fc45cbf9a3",
+    "pilot_high80.csv": "b2a7c00b4d87b6f9c0cf9bb5a23fffb0585544a3813e1612bcc6ce8f25ac36da",
+    "primary_target.png": "a2e3165e98ada480542ed89dcce3a1cc2e8a49f8f39cf2caca03e703e8ed93ad"
+  }
+}

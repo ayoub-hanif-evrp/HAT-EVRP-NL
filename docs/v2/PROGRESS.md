@@ -3,10 +3,10 @@
 | Stage | Status | Revision | Next action |
 |---|---|---|---|
 | 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 gate completed |
-| 2 | PASS | Local gate tag `hat-evrp-nl-v2-stage-02` and [stage report](STAGE_02_REPORT.md) | Stage 3 awaits start |
+| 2 | PASS | Local gate tag `hat-evrp-nl-v2-stage-02` and [stage report](STAGE_02_REPORT.md) | Stage 3 development study completed |
 | 3 | FAIL | Local decision tag `hat-evrp-nl-v2-stage-03-fail` and byte-preserving archive tag `hat-evrp-nl-v2-stage-03-archive` | Preserve negative results, classical controls and locked splits |
 | 4 | NOT_STARTED | — | Stage 3 gate failed. Confirmation stays locked |
-| 5 | NOT_STARTED | — | Stage 4 gate |
+| 5 | PASS | Development-only release at `hat-evrp-nl-v2-development-report` and [closeout](STAGE_05_REPORT.md) | Archive the negative result. Stage 4 remains closed |
 
 ## Stage 1 entries
 
@@ -67,3 +67,13 @@ See the [Stage 2 report](STAGE_02_REPORT.md) for measurements, limitations and r
 | Verify journal and artifact digests in Git | Completed Stage 3 artifacts | Byte-preserving archive keeps manifest hashes independent of checkout newline conventions | The gate commit retained its original tag |
 
 See the [Stage 3 report](STAGE_03_REPORT.md) for paired estimates, uncertainty, raw evidence and reproduction commands.
+
+## Stage 5 development-only closeout
+
+| Command or action | Inputs | Outputs and evidence | Runtime or deviation |
+|---|---|---|---|
+| Rewrite the active manuscript and README | Stage 1–3 frozen evidence and prior work | [Development report](../../paper_draft.md), [README](../../README.md) and [final audit](FINAL_RESEARCH_AUDIT.md) | Stage 4 confirmation remains locked |
+| `python -m scripts.experiments.report_development --output results/v2/development` | Tagged Stage 3 matrix and independent Stage 2 scans | Four canonical tables, figure and checksums | All paired point estimates independently reconciled |
+| Verify artifacts in a clean Windows snapshot | Locked CPU environment, verified report generator and checked synthetic example | 140 tests passed. All seven regenerated artifacts matched byte-for-byte | 26.413 s. The first attempt exposed a Git newline-dependent protocol digest in the reporting index |
+| Recover and check archived evidence | Git bundle and raw Stage 3 tag | Historic v1 objective independently replayed. 13 Stage 3 artifact digests, 120 official XML files and 25 pre-existing working files checked | No official scoring campaign |
+| Remove verified ignored bytecode | Three directories containing only regenerable Python bytecode | 8,980 cache files removed, 205,443,570 bytes | Historical data, local environment and user work retained |

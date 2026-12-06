@@ -104,7 +104,7 @@ class PublicationFigureTests(unittest.TestCase):
             self.assertAlmostEqual(tot, float(r["full_h"]), places=5, msg=r["instance"])
 
     def test_paper_embeds_main_figures(self):
-        paper = (ROOT / "paper_draft.md").read_text(encoding="utf-8")
+        paper = (ROOT / "tests" / "fixtures" / "v1_paper.md").read_text(encoding="utf-8")
         for name in (
             "fig01_hat_evrp_nl_architecture.png",
             "fig_validation_protocols.png",
@@ -123,7 +123,7 @@ class PublicationFigureTests(unittest.TestCase):
             self.assertIn(name, paper, f"paper missing embed/reference for {name}")
 
     def test_paper_captions_hold_interpretive_limits(self):
-        paper = (ROOT / "paper_draft.md").read_text(encoding="utf-8")
+        paper = (ROOT / "tests" / "fixtures" / "v1_paper.md").read_text(encoding="utf-8")
         self.assertIn("n=80", paper)
         self.assertIn("does not reliably improve", paper)
         self.assertIn("[−0.944, −0.484]", paper)
@@ -152,7 +152,7 @@ class PublicationFigureTests(unittest.TestCase):
     def test_reference_file_matches_froger_2022_table13(self):
         import json
 
-        paper = (ROOT / "paper_draft.md").read_text(encoding="utf-8")
+        paper = (ROOT / "tests" / "fixtures" / "v1_paper.md").read_text(encoding="utf-8")
         provenance = json.loads(
             (ROOT / "results" / "literature_bks_provenance.json").read_text(encoding="utf-8")
         )

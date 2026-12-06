@@ -1,173 +1,49 @@
-# HAT-EVRP-NL
+# HAT-EVRP-NL v2
 
-Hybrid **History-Aware Transformer + DeepSets** construction for the electric
-vehicle routing problem with **nonlinear charging** (Montoya E-VRP-NL), using
-exact fixed-route charging optimization (`frvcpy`) and an independent Python
-feasibility validator.
+This repository contains a development study of classical screening and learned move ranking for electric vehicle routing with nonlinear charging. The model uses static travel, a homogeneous vehicle fleet, and partial charging on station-specific curves. `frvcpy` solves charging at a fixed customer order. The search checks the resulting routes independently for feasibility.
 
-## Motivation
+**Result.** The learned methods failed the preregistered development gate after one corrective run. The official and confirmatory benchmarks remain locked. In nine exhaustive one-step comparisons, the screened classical method B2 found the same best neighbor as B1 and reduced expensive charging solves from 14,919 to 848. On six high-charging development instances with 80 customers, B2 and B4 reached 10 of 12 primary targets. The adaptive neural ranker reached 40 of 60 across five fitted models. [Development report](paper_draft.md) · [Final audit](docs/v2/FINAL_RESEARCH_AUDIT.md)
 
-E-VRP-NL couples customer sequencing with piecewise-linear concave charging.
-This repository studies whether causal EV-history encoding and DeepSets fleet
-aggregation improve neural construction when charging amounts and station
-visits are optimized by an exact FRVCP solver for each fixed customer order.
+## Install and run a checked example
 
-## Objective (E-VRP-NL)
+Use Python 3.12. The Windows CPU lock was exercised on Python 3.12.10. From the repository root:
 
-For each feasible solution:
+```powershell
+python scripts/stage1_smoke.py --install
+$stagePython = '.venv-stage1/Scripts/python.exe'
+& $stagePython -m scripts.experiments.report_development --example results/v2/replay_development/example_b4.json
+```
 
-- **Full duration** = travel + service + nonlinear charging
-- **Literature-compatible duration** = travel + nonlinear charging  
-  (= full − Σ customer service, constant once all customers are covered)
+The smoke runner installs the [CPU lock](configs/v2/requirements-stage1-cpu.txt), runs the tests and checks a trusted archived checkpoint already in the repository. The B4 example needs no model download. It returns customer orders, charging stops and amounts, and the independently checked objective. [Saved example](results/v2/development/example_b4.json)
 
-Nonlinear charging time for a visit is \(F_s(q_\text{out}) - F_s(q_\text{in})\).
-Service time counts toward the route-duration limit \(T_{\max}\) but is excluded
-from literature BKS gaps. `frvcpy` optimizes charging for a **fixed** customer
-sequence; it does not prove global VRP optimality.
+Use full duration in hours for the development study, including travel, service and charging. Literature-compatible duration excludes the constant customer-service sum. Route duration limits still include service. [Mathematical model](docs/v2/RESEARCH_SPEC.md)
 
-## Architecture and ablations
+## Regenerate the development results
 
-Shared causal EV-history Transformer → dynamic route-state fusion → DeepSets
-fleet aggregation → hierarchical route/customer decoder → `frvcpy` → Python
-`check_route` / `check_solution`.
+```powershell
+& $stagePython -m scripts.experiments.report_development --output results/v2/replay_development
+```
 
-| Variant | Meaning |
+The command reconciles the archived matrix keys and raw journal hashes, independently recomputes the primary paired effects, and regenerates the report's CSV tables and figure. It reads saved runs and performs no new benchmark optimization. Detailed replay commands for the earlier experiments are in the stage reports. [Stage 1](docs/v2/STAGE_01_REPORT.md) · [Stage 2](docs/v2/STAGE_02_REPORT.md) · [Stage 3](docs/v2/STAGE_03_REPORT.md) · [Checksums and provenance](results/v2/development/summary.json)
+
+| Location | Contents |
 |---|---|
-| H0 / H0_strong | Classical baselines |
-| H1 | State-only neural |
-| H2 | + history Transformer |
-| H3 | DeepSets without history |
-| H4 | Full architecture |
+| [`evrp_v2/`](evrp_v2) | Customer-order moves, mathematical screening, exact search and learned ordering |
+| [`configs/v2/`](configs/v2) | CPU lock, frozen development criteria and confirmatory skeleton |
+| [`results/v2/`](results/v2) | Raw timing and feasibility logs, target traces, checkpoints and report artifacts |
+| [`docs/v2/`](docs/v2) | Stage reports, source register, data provenance, decisions and final audit |
+| [`dataset/`](dataset) | All 120 original Montoya files |
 
-## Install
+## Recover the archives
 
-```bash
-pip install -r requirements.txt
-python evaluate.py --mode sanity --data dataset
+The byte-preserving raw development tag is `hat-evrp-nl-v2-stage-03-archive` at `95e07f7d101f04bb55f58061be03c63f67d1006e`. Its main journals are checked against their recorded SHA-256 digests. The release tag `hat-evrp-nl-v2-development-report` adds the developed report, replay tools and final verification. To inspect the raw snapshot in a separate directory:
+
+```powershell
+git worktree add --detach ../hat-evrp-nl-stage3 hat-evrp-nl-v2-stage-03-archive
 ```
 
-No Java and no external checker installation are required.
+The historical Cycle-3 and locked v1 behavior cloning and REINFORCE studies are separate results under `hat-evrp-nl-v1-frozen-e3e130f` at `e3e130fd9c4faa2aef214c302e91a4bc131a8656`. The legacy index documents bundle verification, retrieval, the historical manuscript, saved checkpoints and original commands. [Historical archive](docs/v2/LEGACY_INDEX.md)
 
-## Minimal inference
+The primary timing result comes from six development instances and one Windows host. A concurrent process was observed during timing. The tested search is heuristic at the routing level, and generalization to new charging curves, larger instances and geography remains untested. See the final audit for claim-by-claim scope.
 
-```python
-from train import load_policy, decode
-from data import parse_instance
-
-policy = load_policy("checkpoints/H2_n10_seed42_c3.pt")
-instance = parse_instance("dataset/montoya-et-al-2017/tc0c10s2cf1.xml")
-result = decode(policy, instance, sample=False, seed=42)
-```
-
-## Reproduce main benchmarks
-
-```bash
-# Cycle-3 fair-LS (n=10)
-python evaluate.py --mode compare --size 10 --limit 20 --samples 10 --seed 42 \
-  --version c3 --local-passes 3 --local-budget 4000 --fair-ls --tag fairls_final
-
-# Recovered n=40 ordinary λ=0 + hybrid search
-python scripts/experiments/run_regression_recovery.py --stage pipeline
-```
-
-## Research questions
-
-1. **RQ1** — Does causal route history improve over state-only neural routing?
-2. **RQ2** — Does DeepSets improve upon the history Transformer?
-3. **RQ3** — Does nonlinear charging matter vs linear surrogates under true physics?
-4. **RQ4** — Does REINFORCE improve upon behavior cloning?
-
-## Nonlinear charging study (RQ3)
-
-```bash
-python scripts/experiments/run_nonlinear_charging_study.py --stage all
-python scripts/reporting/charging_and_reward_figures.py
-```
-
-Report: [`results/NONLINEAR_CHARGING_STUDY.md`](results/NONLINEAR_CHARGING_STUDY.md) · Table: [`results/tables/table15_nonlinear_vs_linear_charging.md`](results/tables/table15_nonlinear_vs_linear_charging.md)
-
-## Controlled BC vs RL (RQ4; does not overwrite Cycle-3)
-
-```bash
-python scripts/experiments/run_bc_rl_controlled.py --stage all --models H2,H4 --seeds 42,43,44
-```
-
-Report: [`results/REWARD_AND_LEARNING_STUDY.md`](results/REWARD_AND_LEARNING_STUDY.md)
-
-## Generate all figures and tables
-
-```bash
-python scripts/reporting/publication_figures.py   # 20 main-paper PNGs
-python scripts/reporting/build_results.py --all --skip-decomp
-```
-
-- [`results/figures/`](results/figures/) — 20 main-paper PNGs ([`docs/FIGURE_CATALOG.md`](docs/FIGURE_CATALOG.md))
-- [`results/supplementary/figures/`](results/supplementary/figures/) — supporting plots + contact sheet
-- [`results/tables/`](results/tables/) — Markdown tables
-- [`paper_draft.md`](paper_draft.md) — manuscript with embedded figures
-
-## Current strongest supported results
-
-| Setting | Configuration | Mean full h |
-|---|---|---:|
-| n=40 | H4 Cycle-3 + ordinary λ=0 + hybrid_insert | **56.370** |
-| n=40 | H2 Cycle-3 + ordinary λ=0 + hybrid_insert | **56.806** |
-| n=10 | H2 Cycle-3 fair-LS (seeds 42–44) | **19.813** |
-
-Historical fair-LS n40 reference: H2 57.173 h, H4 57.506 h.
-
-Corrected literature BKS gaps (travel+charging vs Froger Table 13) are on the
-order of **~5%** for H2 on n=10 fair-LS — **not** the obsolete ~43% figure that
-compared full duration to literature BKS.
-
-## Important limitations
-
-- H4’s better recovered n40 mean (single seed) does **not** establish a general DeepSets advantage.
-- Equal wall-clock neural-search superiority has **not** been established.
-- Recent official-benchmark search results are exploratory.
-- Charging optimization is exact only for the fixed-route subproblem.
-
-## Directory overview
-
-```text
-data.py, model.py, train.py, evaluate.py, charging.py, solver.py, solver_ls.py
-dataset/                 # official Montoya XML (read-only)
-checkpoints/             # Cycle-3 primary + ablation + historical
-scripts/experiments/     # experiment drivers
-scripts/reporting/       # build_results.py
-results/figures|tables|raw|archive
-docs/CLEANUP_AUDIT.md
-paper_draft.md
-```
-
-## Method display names
-
-| Key | Name |
-|---|---|
-| H0 | Randomized Greedy Routing |
-| H0_strong | Randomized Greedy + Local Search |
-| H1 | State-Only Hierarchical Pointer |
-| H2 | History Transformer Routing |
-| H3 | DeepSets Fleet Routing |
-| H4 | History Transformer + DeepSets (HAT-EVRP-NL) |
-
-## Learning note
-
-Cycle-3 uses **400 BC + 40 standard REINFORCE** on synthetic n=10. Historical synthetic-val RL endpoints beat best-BC on **1/3 H2** and **0/3 H4** seeds; deployed H4 often retains BC-selected weights. A separate controlled RQ4 bake-off (construction-only official n=10) shows H4 RL improving on 3/3 seeds and H2 on 1/3 — protocol-dependent, not a claim that RL always helps deployed Cycle-3 H4. Details: [`docs/TRAINING_AND_REWARD_METHODOLOGY.md`](docs/TRAINING_AND_REWARD_METHODOLOGY.md), [`results/REWARD_AND_LEARNING_STUDY.md`](results/REWARD_AND_LEARNING_STUDY.md).
-
-## Documents
-
-| Document | Role |
-|---|---|
-| [`paper_draft.md`](paper_draft.md) | Manuscript (RQ1–RQ4) |
-| [`docs/METHODOLOGY_AUDIT.md`](docs/METHODOLOGY_AUDIT.md) | RQ1–RQ4 strengths, confounders, required ablations |
-| [`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md) | Reproducible commands and compute policy |
-| [`docs/PHASE1_CHANGE_REPORT.md`](docs/PHASE1_CHANGE_REPORT.md) | Correctness fixes change log |
-| [`docs/FINALIZATION_REPORT.md`](docs/FINALIZATION_REPORT.md) | Finalization evidence + readiness checklist |
-| [`results/SCIENTIFIC_RESULTS_AUDIT.md`](results/SCIENTIFIC_RESULTS_AUDIT.md) | Independent numerical audit |
-| [`results/NONLINEAR_CHARGING_STUDY.md`](results/NONLINEAR_CHARGING_STUDY.md) | Linear vs nonlinear under true physics |
-| [`results/REWARD_AND_LEARNING_STUDY.md`](results/REWARD_AND_LEARNING_STUDY.md) | BC/RL + reward logs |
-| [`results/README.md`](results/README.md) | Results index |
-| [`docs/TRAINING_AND_REWARD_METHODOLOGY.md`](docs/TRAINING_AND_REWARD_METHODOLOGY.md) | Training + reward specification |
-| [`results/FINAL_REPORT.md`](results/FINAL_REPORT.md) | Cycle-3 baseline tables |
-| [`results/REGRESSION_RECOVERY_REPORT.md`](results/REGRESSION_RECOVERY_REPORT.md) | n40 recovery audit |
+The project inherits its benchmark from Montoya et al. and uses the published `frvcpy` implementation. The repository has no declared project license. Distribution terms for the benchmark and other third-party materials are indexed alongside source provenance. [Benchmark](https://doi.org/10.1016/j.trb.2017.02.004) · [Fixed-route solver](https://doi.org/10.1287/ijoc.2020.1035) · [Data provenance](docs/v2/DATA_PROVENANCE.md)

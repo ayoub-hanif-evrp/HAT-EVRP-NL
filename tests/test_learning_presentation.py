@@ -151,7 +151,7 @@ class TableAndFigureTests(unittest.TestCase):
             self.assertFalse((main / name).exists(), f"{name} must not be in main figures/")
 
     def test_paper_links_resolve(self):
-        paper = (ROOT / "paper_draft.md").read_text(encoding="utf-8")
+        paper = (ROOT / "tests" / "fixtures" / "v1_paper.md").read_text(encoding="utf-8")
         # No obsolete SVG architecture path
         self.assertNotIn("fig_architecture.svg", paper)
         # Linked relative paths that look like repo files

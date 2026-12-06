@@ -1,0 +1,17 @@
+[
+    {
+        "path":  "__pycache__",
+        "files":  5,
+        "bytes":  133978
+    },
+    {
+        "path":  ".stage1-scratch/pycache",
+        "files":  8830,
+        "bytes":  202586302
+    },
+    {
+        "path":  ".stage1-scratch/stage2-pycache",
+        "files":  145,
+        "bytes":  2723290
+    }
+]

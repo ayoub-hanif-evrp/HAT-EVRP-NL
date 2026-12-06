@@ -13,6 +13,8 @@ The local tag `hat-evrp-nl-v1-frozen-e3e130f` resolves to `e3e130fd9c4faa2aef214
 | Frozen KL v1 pilot | `results/raw/bc_rl_kl_v1/`, including all checkpoints, logs and protocols. The current driver explicitly targets `bc_rl_kl_v2`. |
 | Original manuscript and figures | `paper_draft.md`, `docs/FIGURE_CATALOG.md`, `results/figures/`, `results/final/`, `results/tables/final/`, and `scripts/reporting/`. |
 
+The active draft at the repository root now records v2 development. The archived v1 draft remains at its original path under the frozen v1 tag. An exact text fixture for the historical manuscript checks is in [the tests](../../tests/fixtures/v1_paper.md). Historical results and figure builders stay available for the legacy smoke and reproducibility tests.
+
 The persistent external archive is under `$env:LOCALAPPDATA/HAT-EVRP-NL/research-archives/e3e130f` on the execution host. Both destination files matched the previously verified archive hashes. The full per-file hashes and recovery paths are in [CLEANUP_MANIFEST.csv](CLEANUP_MANIFEST.csv).
 
 | File | SHA-256 |
