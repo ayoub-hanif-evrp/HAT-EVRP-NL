@@ -1,0 +1,16 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "logical_processors": 24,
+  "measured_physical_ram_bytes": 16853458944,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "torch": "2.14.0+cpu",
+    "frvcpy": "0.1.1"
+  },
+  "benchmark_blas_threads": 1,
+  "model_fit_torch_threads": 1,
+  "device": "CPU"
+}

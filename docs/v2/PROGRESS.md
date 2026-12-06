@@ -4,8 +4,8 @@
 |---|---|---|---|
 | 1 | PASS | Local gate tag `hat-evrp-nl-v2-stage-01` | Stage 2 gate completed |
 | 2 | PASS | Local gate tag `hat-evrp-nl-v2-stage-02` and [stage report](STAGE_02_REPORT.md) | Stage 3 awaits start |
-| 3 | RUNNING | Stage 2 gate and `configs/v2/stage3_development.json` | Record independent B5 targets, then run the matched development study |
-| 4 | NOT_STARTED | — | Stage 3 gate |
+| 3 | FAIL | Local decision tag `hat-evrp-nl-v2-stage-03-fail` and [stage report](STAGE_03_REPORT.md) | Preserve negative results, classical controls and locked splits |
+| 4 | NOT_STARTED | — | Stage 3 gate failed. Confirmation stays locked |
 | 5 | NOT_STARTED | — | Stage 4 gate |
 
 ## Stage 1 entries
@@ -56,5 +56,13 @@ See the [Stage 2 report](STAGE_02_REPORT.md) for measurements, limitations and r
 | Command or action | Inputs | Outputs and evidence | Runtime or deviation |
 |---|---|---|---|
 | Freeze the Stage 3 operational protocol | Stage 2 gate, frozen development criteria and selected B5 geometry control | `configs/v2/stage3_development.json` | No locked cases or learned outputs used |
-| `python -m scripts.experiments.stage3_data --output results/v2/stage3/targets` | 72 Stage 2 validation descriptors and the selected B5 priority | 72 frozen B5 target values, underlying runs and SHA-256 verifier | Separate target seed and 12 s soft limit per instance |
+| `python -m scripts.experiments.stage3_data --output results/v2/stage3/targets` | 72 Stage 2 validation descriptors and the selected B5 priority | 72 frozen B5 target values, underlying runs and SHA-256 verifier | 217.649 summed wall seconds, 48,515 expensive solves. Separate target seeds and 12 s soft limit per instance |
 | `python -m unittest tests.test_stage3_ranking -v` | Locked CPU environment | Six focused tests passed, including feature leakage, fallback, independent validation and expansion | 0.105 s |
+| `python -m scripts.experiments.stage3_labels --output results/v2/stage3/labels_verified` | 360 training and 72 validation instances, with two fixed classical sampling policies | 61,385 exact outcomes in 1,250 distinct states, 46 duplicate states logged, zero unknown labels or false safe rejections | 452.226 s wall, 445.813 s CPU, 26.273 exclusive label solver seconds |
+| `python -m scripts.experiments.stage3_train --labels results/v2/stage3/labels_verified --output results/v2/stage3/models` | Separate train, calibration and diagnostic instance groups | One B6 checkpoint, five L1 checkpoints, one geometry ablation and complete diagnostic tables | 34.900 s wall and 21.344 s CPU |
+| `python -m scripts.experiments.stage3_matrix --targets results/v2/stage3/targets --models results/v2/stage3/models --output results/v2/stage3/matrix` | Fixed search protocol, same validation descriptors, frozen target and model hashes | All 2,064 planned runs returned validated incumbents. No learned arm passed | 5,368.969 summed run seconds |
+| `python -m scripts.experiments.stage3_matrix --correction` and `stage3_evaluate` | Predeclared B6 adaptive variant, same checkpoint and matched budgets | All 156 correction runs returned validated incumbents. The final decision remained FAIL | 333.445 summed run seconds. The first evaluator stopped on JSON serialization. A type conversion resolved it without changing the calculations |
+| `python -m scripts.experiments.stage3_verify` | All 72 targets and 2,220 comparison runs, plus a deterministic stratified sample of 600 labels | 2,292 incumbent replays reproduced the objectives exactly. All sampled features and labels agreed | 6.304 s |
+| Stage 1 lock smoke and Stage 3 compilation | Isolated gate snapshot and full working checkout | 140 snapshot tests and 151 workspace tests passed. Compilation, historical oracle sanity and H2 loading passed | 41.764 s snapshot and 30.141 s workspace |
+
+See the [Stage 3 report](STAGE_03_REPORT.md) for paired estimates, uncertainty, raw evidence and reproduction commands.

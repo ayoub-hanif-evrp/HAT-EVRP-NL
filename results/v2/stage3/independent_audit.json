@@ -1,0 +1,96 @@
+{
+  "counts": {
+    "replayed_solution": 2292,
+    "replayed_label": 600
+  },
+  "exact_solution_max_error_h": 0.0,
+  "label_errors": [],
+  "sampled_label_groups": [
+    [
+      "calibration",
+      false,
+      "FEASIBLE",
+      490,
+      50
+    ],
+    [
+      "calibration",
+      false,
+      "INFEASIBLE",
+      598,
+      50
+    ],
+    [
+      "calibration",
+      true,
+      "FEASIBLE",
+      1880,
+      50
+    ],
+    [
+      "calibration",
+      true,
+      "INFEASIBLE",
+      296,
+      50
+    ],
+    [
+      "diagnostics",
+      false,
+      "FEASIBLE",
+      1018,
+      50
+    ],
+    [
+      "diagnostics",
+      false,
+      "INFEASIBLE",
+      1221,
+      50
+    ],
+    [
+      "diagnostics",
+      true,
+      "FEASIBLE",
+      3816,
+      50
+    ],
+    [
+      "diagnostics",
+      true,
+      "INFEASIBLE",
+      1155,
+      50
+    ],
+    [
+      "fit",
+      false,
+      "FEASIBLE",
+      7759,
+      50
+    ],
+    [
+      "fit",
+      false,
+      "INFEASIBLE",
+      8901,
+      50
+    ],
+    [
+      "fit",
+      true,
+      "FEASIBLE",
+      28120,
+      50
+    ],
+    [
+      "fit",
+      true,
+      "INFEASIBLE",
+      6131,
+      50
+    ]
+  ],
+  "wall_s": 6.303914599993732,
+  "label_sha256": "f38b0e91e6f7e044f062cf5ff1e2c19ab62651dd377ec93094cc15fe1bd7cfbb"
+}

@@ -10,7 +10,7 @@ from evrp_v2.ranked_search import RankedSearch, new_search
 from evrp_v2.ranking import FEATURES, GEOMETRY, MoveFeatures, outcomes, rank_matrix
 from evrp_v2.ranking_model import Ranker
 from scripts.experiments.stage3_data import ROOT, SETTINGS, development_cases, read
-from scripts.experiments.stage3_evaluate import reached
+from scripts.experiments.stage3_evaluate import reached, relative_saving
 
 
 class Stage3RankingTests(unittest.TestCase):
@@ -91,6 +91,11 @@ class Stage3RankingTests(unittest.TestCase):
                    trace=[dict(wall_s=4.1, full_h=2.0, calls=8)])
         self.assertEqual(reached(row, 4), (False, 4, None))
         self.assertEqual(reached(row, 5), (True, 4.1, 8))
+
+    def test_effect_threshold_returns_a_json_compatible_predicate(self):
+        effect = relative_saving(np.float64(2), np.float64(3))
+        self.assertAlmostEqual(effect, 1 / 3)
+        self.assertIs(type(effect >= 0.3), bool)
 
 
 if __name__ == "__main__":

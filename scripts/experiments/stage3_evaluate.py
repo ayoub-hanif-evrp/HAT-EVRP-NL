@@ -61,7 +61,7 @@ def reached(row, window):
 
 
 def relative_saving(treatment, control):
-    return 1 - treatment / control if control > 0 else None
+    return float(1 - treatment / control) if control > 0 else None
 
 
 def paired_metrics(groups, samples):
