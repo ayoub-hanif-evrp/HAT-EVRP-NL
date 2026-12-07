@@ -1,4 +1,0 @@
-comparison,source,h2_h,h4_h,note
-cycle3_n10_fair_local_search,results/raw/cycle3/FINAL_n10_fairls.csv,19.813,19.886,existing study; H4 is not shorter
-recovered_n40_hybrid,results/README.md,56.806,56.370,single seed; not a DeepSets claim
-official_n10_greedy_bc,results/tables/final/official_greedy_summary.csv,22.379,,five-seed construction; H4 is a different row in that file

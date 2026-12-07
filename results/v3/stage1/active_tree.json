@@ -1,0 +1,35 @@
+{
+  "staged_tree_without_this_inventory": "0e18428b039b017af0f01aed10313b8a83c86d55",
+  "tracked_paths_before": 1771,
+  "tracked_bytes_before": 1105917594,
+  "tracked_paths_after_excluding_this_inventory": 190,
+  "tracked_bytes_after_excluding_this_inventory": 7820310,
+  "counts_by_top": {
+    "(root)": 6,
+    ".github": 1,
+    "configs": 5,
+    "data": 15,
+    "dataset": 121,
+    "docs": 7,
+    "experiments": 3,
+    "prompts": 1,
+    "results": 14,
+    "rf_nco": 15,
+    "tests": 2
+  },
+  "bytes_by_top": {
+    "(root)": 6002,
+    ".github": 1192,
+    "configs": 5243,
+    "data": 3938947,
+    "dataset": 2764414,
+    "docs": 45940,
+    "experiments": 26413,
+    "prompts": 91485,
+    "results": 830864,
+    "rf_nco": 92644,
+    "tests": 17166
+  },
+  "git_metadata_and_objects_local_bytes": 871167276,
+  "recovery": "results/v3/stage1/archive/verification.json"
+}

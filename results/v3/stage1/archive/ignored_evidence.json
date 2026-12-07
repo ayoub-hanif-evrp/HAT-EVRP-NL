@@ -1,0 +1,488 @@
+{
+  "filename": "ignored-research-evidence.zip",
+  "sha256": "d372002d0039c3e41163c15350b36d06dd3326079e10a6e53f2f17d965be7067",
+  "bytes": 479381,
+  "files": [
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/constraints/Cons_CSCapacity.class",
+      "sha256": "90d1fd7bcc45108b2552a3423d5c21081c817b5ae155ce73e7394597319e25c9",
+      "bytes": 4689
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/constraints/Cons_CustomersVisited.class",
+      "sha256": "bdca30f264aff9157e5131455926c8f9e494ccc0e9b09dd60d80361e2b478e83",
+      "bytes": 3413
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/constraints/Cons_routeCharge.class",
+      "sha256": "d72e146c4eb46892a2104c206a96cb71e4cb49789d1b1a71f2db25b115651118",
+      "bytes": 4336
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/constraints/Cons_routeDuration.class",
+      "sha256": "d055dd39b1e6be3ad5f68033c669b2713da9b0ebf831c1d22d950ef499c75ea6",
+      "bytes": 3787
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/constraints/Cons_routeStartEnd.class",
+      "sha256": "e44e38c58816c098c6c0310eb26d288d3906ac61953e4a8acc1f79ea8f07b02c",
+      "bytes": 1922
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/controller/Controller.class",
+      "sha256": "92dc3571a58e408c5be0932b81bd4da84a33be312bff1a97ba56e2c223e92cdc",
+      "bytes": 2955
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/AbstractObjectID.class",
+      "sha256": "1cae1caf5775180714fd091b7b1443409469f5c75bf8bd0365932e15ed202aa8",
+      "bytes": 326
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/AbstractObjectIDName.class",
+      "sha256": "87ac6ca9d466a0e264624d3a21d0a18ce539fa5b43949a9d4cac4c64249523c3",
+      "bytes": 407
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/ChargingOperation$1.class",
+      "sha256": "107cdbbf7e9cf2332182c12c89d5a3ace0f9a6d59bca6d8f66c7078e5a7f3133",
+      "bytes": 859
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/ChargingOperation.class",
+      "sha256": "603467acabd69f9432ef02996f52e502da0c40f846cee7dc9268bed96f037109",
+      "bytes": 1666
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/ChargingOperationTask$1.class",
+      "sha256": "3ee141d2c6368b1b55415ebf1cdfa9df1de3776f47df67cf427a873d376e561b",
+      "bytes": 897
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/ChargingOperationTask.class",
+      "sha256": "c18736d5c250aa8d53ea929edc16ab41ede12555df5c4183432e826522968a8c",
+      "bytes": 7190
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/InstanceEVRPNLC.class",
+      "sha256": "c3bf57f57841b45883903a80c0f604f4c8a752b5c52c31b6979e2ac2ee305d8e",
+      "bytes": 14062
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/Node.class",
+      "sha256": "bb7b0d7009de3a35d50deb16cb6f646c9fed31e191923374f969c3ec8ec28961",
+      "bytes": 1095
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/NodeType.class",
+      "sha256": "fa0a7edbf4ca01ad76053ac8b9759e49b307a102589334b329af9e17993f3423",
+      "bytes": 1819
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/Route.class",
+      "sha256": "2404fcf4dd3492b1c90c930f91facde7709e8e901a9e93eaab84b9b8b2273905",
+      "bytes": 534
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/RouteArray.class",
+      "sha256": "94beb5852b6d07a10cc87487089269989b03db24bd8c637f98c6897fc7598a9d",
+      "bytes": 3795
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/dataStructures/Solution.class",
+      "sha256": "4a68d2b661f4a9db4f248fe2d0de57877163f4a7e2fd4b9ff5513de15ccb9a93",
+      "bytes": 3351
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/evaluators/Evaluator_Constraints.class",
+      "sha256": "79ca20503846ad8036b5b9ae2d26b1f94d97413c4931e9255af87c6cb08d88ba",
+      "bytes": 1113
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/evaluators/Evaluator_FO.class",
+      "sha256": "a97e54d5cf9753121136c787027c1ddd97bfa90a1d78b21c169a015f79fbcebe",
+      "bytes": 3338
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/globalParameters/GlobalParameters.class",
+      "sha256": "64f6ad6ab2cf36f36f06b62bf7cb111ee75fa96c28f33b66ab2152c89436edba",
+      "bytes": 1054
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/globalParameters/GlobalParametersReader.class",
+      "sha256": "dafe5b90f4ae78c9dde74a9644be2584b9f444a6f38a9595e71c72fc4953dd8a",
+      "bytes": 2823
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/main/MVC.class",
+      "sha256": "8866cf7b2967836da68837e5708c7e1e03f6913ad05ed64d220344377a110345",
+      "bytes": 410
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/massiveChecking/Main_Checker.class",
+      "sha256": "67d2411cb377968bc77a67cf1ce903ff8c2ef0aa0c59c7a304f9c8f3c08d77ca",
+      "bytes": 808
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/model/Checker.class",
+      "sha256": "5cf1231e84758da5972bc23e7c3a99727910afbadc819cddfb5b2d7cf0c45b86",
+      "bytes": 16260
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/model/Manager.class",
+      "sha256": "0a18963de2627c30b2075ea653d60802d7ed8a4073ca57b7202e93e47777bdbe",
+      "bytes": 463
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/utilities/EuclideanCalculator.class",
+      "sha256": "68c7d5562f8a480bd422f410a4157634f9f58311a1b53b19fb2e338b499c3ee6",
+      "bytes": 782
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/utilities/Maths$1.class",
+      "sha256": "6538ca68fe08ef8d008c82b901f46e84d6e85a39161d5f16c6be0cb3edca5360",
+      "bytes": 864
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/utilities/Maths.class",
+      "sha256": "1b8de1aee37e8798e00638176f2bab61a4687f34b209ad05d7ffbee00315a90f",
+      "bytes": 6048
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/utilities/Utilities$1.class",
+      "sha256": "d6202db0819f9539afe313e237fad213ba571b52806b1725611d795d90520f0d",
+      "bytes": 775
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/utilities/Utilities.class",
+      "sha256": "68a6a6fcdbaa7d3bbc95a5bf81ac7c99331d07756187bb29a5255e32b235421b",
+      "bytes": 10223
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/utilities/XMLParser.class",
+      "sha256": "d11b59ebc7cd5323c1253adebd75210db0ab8b761402bf41ab31f8cf35218acf",
+      "bytes": 625
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/classes/view/ManagerView.class",
+      "sha256": "d2c59dfa9419bcd1e1de2ee8e86e9adeb1532280a06d8c7a43b19360e81f54af",
+      "bytes": 897
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/config/parametersGlobal.xml",
+      "sha256": "b7230c6adcfed526afceee13c21aebb07dafa213b4fd7a4b9dc9864b456e799d",
+      "bytes": 540
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/instances/tc0c10s2cf1.xml",
+      "sha256": "7f42c642fcb4b2eee638a10afddc8ffc715ee8b5e5b11a51b42eca148a38dee4",
+      "bytes": 3635
+    },
+    {
+      "path": "dimacs-79448463618441fbac677f1f83d8bccf/solutions/tc0c10s2cf1.xml",
+      "sha256": "e1b0fdddeef16099768a882a2a7ef5bcf37ee31490b97bacd9b9489f82ac5652",
+      "bytes": 1044
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/constraints/Cons_CSCapacity.class",
+      "sha256": "90d1fd7bcc45108b2552a3423d5c21081c817b5ae155ce73e7394597319e25c9",
+      "bytes": 4689
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/constraints/Cons_CustomersVisited.class",
+      "sha256": "bdca30f264aff9157e5131455926c8f9e494ccc0e9b09dd60d80361e2b478e83",
+      "bytes": 3413
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/constraints/Cons_routeCharge.class",
+      "sha256": "d72e146c4eb46892a2104c206a96cb71e4cb49789d1b1a71f2db25b115651118",
+      "bytes": 4336
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/constraints/Cons_routeDuration.class",
+      "sha256": "d055dd39b1e6be3ad5f68033c669b2713da9b0ebf831c1d22d950ef499c75ea6",
+      "bytes": 3787
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/constraints/Cons_routeStartEnd.class",
+      "sha256": "e44e38c58816c098c6c0310eb26d288d3906ac61953e4a8acc1f79ea8f07b02c",
+      "bytes": 1922
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/controller/Controller.class",
+      "sha256": "92dc3571a58e408c5be0932b81bd4da84a33be312bff1a97ba56e2c223e92cdc",
+      "bytes": 2955
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/AbstractObjectID.class",
+      "sha256": "1cae1caf5775180714fd091b7b1443409469f5c75bf8bd0365932e15ed202aa8",
+      "bytes": 326
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/AbstractObjectIDName.class",
+      "sha256": "87ac6ca9d466a0e264624d3a21d0a18ce539fa5b43949a9d4cac4c64249523c3",
+      "bytes": 407
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/ChargingOperation$1.class",
+      "sha256": "107cdbbf7e9cf2332182c12c89d5a3ace0f9a6d59bca6d8f66c7078e5a7f3133",
+      "bytes": 859
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/ChargingOperation.class",
+      "sha256": "603467acabd69f9432ef02996f52e502da0c40f846cee7dc9268bed96f037109",
+      "bytes": 1666
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/ChargingOperationTask$1.class",
+      "sha256": "3ee141d2c6368b1b55415ebf1cdfa9df1de3776f47df67cf427a873d376e561b",
+      "bytes": 897
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/ChargingOperationTask.class",
+      "sha256": "c18736d5c250aa8d53ea929edc16ab41ede12555df5c4183432e826522968a8c",
+      "bytes": 7190
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/InstanceEVRPNLC.class",
+      "sha256": "c3bf57f57841b45883903a80c0f604f4c8a752b5c52c31b6979e2ac2ee305d8e",
+      "bytes": 14062
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/Node.class",
+      "sha256": "bb7b0d7009de3a35d50deb16cb6f646c9fed31e191923374f969c3ec8ec28961",
+      "bytes": 1095
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/NodeType.class",
+      "sha256": "fa0a7edbf4ca01ad76053ac8b9759e49b307a102589334b329af9e17993f3423",
+      "bytes": 1819
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/Route.class",
+      "sha256": "2404fcf4dd3492b1c90c930f91facde7709e8e901a9e93eaab84b9b8b2273905",
+      "bytes": 534
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/RouteArray.class",
+      "sha256": "94beb5852b6d07a10cc87487089269989b03db24bd8c637f98c6897fc7598a9d",
+      "bytes": 3795
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/dataStructures/Solution.class",
+      "sha256": "4a68d2b661f4a9db4f248fe2d0de57877163f4a7e2fd4b9ff5513de15ccb9a93",
+      "bytes": 3351
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/evaluators/Evaluator_Constraints.class",
+      "sha256": "79ca20503846ad8036b5b9ae2d26b1f94d97413c4931e9255af87c6cb08d88ba",
+      "bytes": 1113
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/evaluators/Evaluator_FO.class",
+      "sha256": "a97e54d5cf9753121136c787027c1ddd97bfa90a1d78b21c169a015f79fbcebe",
+      "bytes": 3338
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/globalParameters/GlobalParameters.class",
+      "sha256": "64f6ad6ab2cf36f36f06b62bf7cb111ee75fa96c28f33b66ab2152c89436edba",
+      "bytes": 1054
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/globalParameters/GlobalParametersReader.class",
+      "sha256": "dafe5b90f4ae78c9dde74a9644be2584b9f444a6f38a9595e71c72fc4953dd8a",
+      "bytes": 2823
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/main/MVC.class",
+      "sha256": "8866cf7b2967836da68837e5708c7e1e03f6913ad05ed64d220344377a110345",
+      "bytes": 410
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/massiveChecking/Main_Checker.class",
+      "sha256": "67d2411cb377968bc77a67cf1ce903ff8c2ef0aa0c59c7a304f9c8f3c08d77ca",
+      "bytes": 808
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/model/Checker.class",
+      "sha256": "5cf1231e84758da5972bc23e7c3a99727910afbadc819cddfb5b2d7cf0c45b86",
+      "bytes": 16260
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/model/Manager.class",
+      "sha256": "0a18963de2627c30b2075ea653d60802d7ed8a4073ca57b7202e93e47777bdbe",
+      "bytes": 463
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/utilities/EuclideanCalculator.class",
+      "sha256": "68c7d5562f8a480bd422f410a4157634f9f58311a1b53b19fb2e338b499c3ee6",
+      "bytes": 782
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/utilities/Maths$1.class",
+      "sha256": "6538ca68fe08ef8d008c82b901f46e84d6e85a39161d5f16c6be0cb3edca5360",
+      "bytes": 864
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/utilities/Maths.class",
+      "sha256": "1b8de1aee37e8798e00638176f2bab61a4687f34b209ad05d7ffbee00315a90f",
+      "bytes": 6048
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/utilities/Utilities$1.class",
+      "sha256": "d6202db0819f9539afe313e237fad213ba571b52806b1725611d795d90520f0d",
+      "bytes": 775
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/utilities/Utilities.class",
+      "sha256": "68a6a6fcdbaa7d3bbc95a5bf81ac7c99331d07756187bb29a5255e32b235421b",
+      "bytes": 10223
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/utilities/XMLParser.class",
+      "sha256": "d11b59ebc7cd5323c1253adebd75210db0ab8b761402bf41ab31f8cf35218acf",
+      "bytes": 625
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/classes/view/ManagerView.class",
+      "sha256": "d2c59dfa9419bcd1e1de2ee8e86e9adeb1532280a06d8c7a43b19360e81f54af",
+      "bytes": 897
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/config/parametersGlobal.xml",
+      "sha256": "b7230c6adcfed526afceee13c21aebb07dafa213b4fd7a4b9dc9864b456e799d",
+      "bytes": 540
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/instances/tc0c10s2cf1.xml",
+      "sha256": "7f42c642fcb4b2eee638a10afddc8ffc715ee8b5e5b11a51b42eca148a38dee4",
+      "bytes": 3635
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/results/DetailsReport_tc0c10s2cf1-HAT-EVRP-NL hybrid.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/results/Report_tc0c10s2cf1-HAT-EVRP-NL hybrid.txt",
+      "sha256": "a512bd543230ed84daa4fc5de8cfcbbdd3309b4fb4979065184ab66dc201481f",
+      "bytes": 520
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/results/ShortReport_tc0c10s2cf1-HAT-EVRP-NL hybrid.txt",
+      "sha256": "0236ef53344e55546ec642b3600210a0d0314c615ae0bc4509feb4d4ddda583a",
+      "bytes": 189
+    },
+    {
+      "path": "dimacs-921cc681c67e4c93a2e717df4d8d6b3a/solutions/tc0c10s2cf1.xml",
+      "sha256": "fc5c36a67628aa139880e232366982bf46a0e56d070bfd758f3fe83048f51a01",
+      "bytes": 1109
+    },
+    {
+      "path": "review-user-digests.json",
+      "sha256": "17f54a3e58e03479110a5346cbd517ddb43df3e1b966dd1b71df30ae36cd42a9",
+      "bytes": 2716
+    },
+    {
+      "path": "stage1-phases.prof",
+      "sha256": "e8f459b7040eee466a4ca5dcab7424ef135d8f091675a7230202d9bebe14a421",
+      "bytes": 206923
+    },
+    {
+      "path": "stage1.prof",
+      "sha256": "7a9188cf18430902324c2d3a24caa2e58fd412084e41e6061230dcaafe72e696",
+      "bytes": 206500
+    },
+    {
+      "path": "stage2-geography-final-rebuild/geography.jsonl",
+      "sha256": "7170a2930c39776b81fce01752cbc6cd451e62b77a319546062dd53ea6fe8c3f",
+      "bytes": 52824
+    },
+    {
+      "path": "stage2-geography-final-rebuild/manifest.json",
+      "sha256": "4ee04771d0f23fa9cbd28b79adbf5d9929a7655db5059780e50b0a5eff70eee0",
+      "bytes": 2049
+    },
+    {
+      "path": "stage2-geography-final-rebuild/source_points.csv",
+      "sha256": "17a3a40a84697be164c3d4f9c08474a84d8f1c7d6fdab6e775aef49bfdfdbc99",
+      "bytes": 67734
+    },
+    {
+      "path": "stage2-geography-rebuild/geography.jsonl",
+      "sha256": "7170a2930c39776b81fce01752cbc6cd451e62b77a319546062dd53ea6fe8c3f",
+      "bytes": 52824
+    },
+    {
+      "path": "stage2-geography-rebuild/manifest.json",
+      "sha256": "4ee04771d0f23fa9cbd28b79adbf5d9929a7655db5059780e50b0a5eff70eee0",
+      "bytes": 2049
+    },
+    {
+      "path": "stage2-geography-rebuild/source_points.csv",
+      "sha256": "17a3a40a84697be164c3d4f9c08474a84d8f1c7d6fdab6e775aef49bfdfdbc99",
+      "bytes": 67734
+    },
+    {
+      "path": "stage2-sources/afdc-boston-0.json",
+      "sha256": "b29b1655aeb79c43fd869b0adada6bc8c301e5c9b6e5b71f95d386757702b5d3",
+      "bytes": 160616
+    },
+    {
+      "path": "stage2-sources/afdc-boston-1.json",
+      "sha256": "0b54b1e133cd2be781e77c8d1468fc52373d6a48e3c530384236e201d1da1117",
+      "bytes": 172842
+    },
+    {
+      "path": "stage2-sources/afdc-boston-2.json",
+      "sha256": "7f868665dd3dcfd92170b567b7a5fb7ee8c2566c03d517ed1e060303d176afe9",
+      "bytes": 187025
+    },
+    {
+      "path": "stage2-sources/afdc-boston-3.json",
+      "sha256": "6c774072ab45eb72a1d9dc135a080c97b6ce0c6410cdd6a32b3cee29e6b6c645",
+      "bytes": 174306
+    },
+    {
+      "path": "stage2-sources/afdc-los-angeles-0.json",
+      "sha256": "312a7e8be4ea5c59c47b14826b6e2270d94285d4389d9b069d23e883f83d910e",
+      "bytes": 295497
+    },
+    {
+      "path": "stage2-sources/afdc-los-angeles-1.json",
+      "sha256": "4edac13ca85c992d73fb56448be4347c013e14902b098dfb6ee4e2f48249e91a",
+      "bytes": 205550
+    },
+    {
+      "path": "stage2-sources/afdc-los-angeles-2.json",
+      "sha256": "62f61063247fc82c2fd45bc12fe7cbfd5fecd994bc08e9430118ada58ff32b17",
+      "bytes": 221272
+    },
+    {
+      "path": "stage2-sources/afdc-los-angeles-3.json",
+      "sha256": "d706d3ab7be2228c73ddb8af3da30538b34894dc106d32abb21a3743d7ced4f5",
+      "bytes": 200458
+    },
+    {
+      "path": "stage2-sources/census-ca-2026.txt",
+      "sha256": "5b6b6d1c6c4be364b22b583e18157dc2a338bead635f6a5cd6627ca058b446cd",
+      "bytes": 166630
+    },
+    {
+      "path": "stage2-sources/census-ma-2026.txt",
+      "sha256": "85e85ec4c3cc3606a55626bf66e12498f99886a693f36f677cee4bd7f82b4e57",
+      "bytes": 26271
+    },
+    {
+      "path": "stage2-sources/download-status.json",
+      "sha256": "5cf88d2e85aa70bc33a2a510316b0ea8646dcbdfd66684e0517e0e6ec0ace3f0",
+      "bytes": 816
+    },
+    {
+      "path": "stage5-before.json",
+      "sha256": "bb041fd466543e2901ccca946de3daa242658fc429caa265ace1cfeaf424d979",
+      "bytes": 3365
+    }
+  ],
+  "scope": "Ignored raw geography, DIMACS checks, profiles and prior audits. Original scratch files remain available locally. Credentials and transient environment directories are outside archive scope."
+}

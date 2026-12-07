@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: "RF-NCO"
+message: "Cite this software version and its documented archived evidence when using it."
+authors:
+  - name: "HAT-EVRP-NL / RF-NCO research project"
+version: "0.1.0"
+repository-code: "https://github.com/ayoub-hanif-evrp/HAT-EVRP-NL"
+type: software

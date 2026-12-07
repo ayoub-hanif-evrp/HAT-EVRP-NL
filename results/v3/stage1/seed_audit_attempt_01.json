@@ -1,0 +1,39 @@
+{
+  "historical_seed_like_values": 5010,
+  "files_scanned_by_format": {
+    ".yml": 1,
+    "other_formats": 633,
+    ".md": 93,
+    ".py": 125,
+    "csv_without_seed_or_instance_fields": 291,
+    ".yaml": 3,
+    ".txt": 63,
+    ".json": 336,
+    ".csv": 205,
+    ".jsonl": 20
+  },
+  "parse_exceptions": [
+    {
+      "path": "results/raw/bc_rl_full_v1_test_transcript.txt",
+      "error": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    }
+  ],
+  "new_values_per_manifest": {
+    "synthetic.jsonl": 3064,
+    "draws.jsonl": 3081,
+    "external.jsonl": 40,
+    "montoya_capacity.jsonl": 120
+  },
+  "distinct_new_values": 6305,
+  "new_namespace_overlaps": 0,
+  "historical_collisions": [],
+  "scope": "Structured seed and instance fields, seed-labelled text, and numeric seed suffixes in the archived tree. Binary files and values without seed metadata are outside the scan.",
+  "first_attempt_same_descriptor_hashes": {
+    "draws.jsonl": true,
+    "external.jsonl": true,
+    "montoya.jsonl": true,
+    "montoya_capacity.jsonl": true,
+    "sensitivity.jsonl": true,
+    "synthetic.jsonl": true
+  }
+}

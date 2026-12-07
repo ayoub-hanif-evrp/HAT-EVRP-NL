@@ -1,8 +1,0 @@
-Parameter:Value
-Solver:HAT-EVRP-NL hybrid
-Instance:tc0c10s2cf1
-CPU_Time:94
-SolutionIsSupposedToBeOptimal:false
-InstanceCapacity:0
-Feasibility:1
-ObjectiveFunction:19.753250463750796

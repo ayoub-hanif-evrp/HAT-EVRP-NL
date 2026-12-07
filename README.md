@@ -1,49 +1,42 @@
-# HAT-EVRP-NL v2
+# RF-NCO research project
 
-This repository contains a development study of classical screening and learned move ranking for electric vehicle routing with nonlinear charging. The model uses static travel, a homogeneous vehicle fleet, and partial charging on station-specific curves. `frvcpy` solves charging at a fixed customer order. The search checks the resulting routes independently for feasibility.
+RF-NCO studies whether an exact continuous battery–time frontier improves learned customer selection for static capacitated electric vehicle routing with nonlinear charging. The [master specification](prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md) defines the sequential research gates. The current implementation includes the registered problem schema, data protocol, independent feasibility checker and fixed-customer-order charging reference. Research status and measured outcomes are in the [progress ledger](docs/PROGRESS.md).
 
-**Result.** The learned methods failed the preregistered development gate after one corrective run. The official and confirmatory benchmarks remain locked. In nine exhaustive one-step comparisons, the screened classical method B2 matched B1's final objective and reduced expensive charging solves from 14,919 to 848. On six high-charging development instances with 80 customers, B2 and B4 reached 10 of 12 primary targets. The adaptive neural ranker reached 40 of 60 across five fitted models. [Development report](paper_draft.md) · [Final audit](docs/v2/FINAL_RESEARCH_AUDIT.md)
+## Run the verification
 
-## Install and run a checked example
-
-Use Python 3.12. The Windows CPU lock was exercised on Python 3.12.10. From the repository root:
+Use Python 3.12. Windows uses `.venv\Scripts\python.exe` and `.venv\Scripts\rf-nco.exe`. Linux and macOS use `.venv/bin/python` and `.venv/bin/rf-nco` where compatible wheels are available.
 
 ```powershell
-python scripts/stage1_smoke.py --install
-$stagePython = '.venv-stage1/Scripts/python.exe'
-& $stagePython -m scripts.experiments.report_development --example results/v2/replay_development/example_b4.json
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r configs/v3/requirements-core.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps --no-build-isolation .
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\rf-nco.exe smoke
+.\.venv\Scripts\rf-nco.exe verify-montoya dataset/montoya-et-al-2017
 ```
 
-The smoke runner installs the [CPU lock](configs/v2/requirements-stage1-cpu.txt), runs the tests and checks a trusted archived checkpoint already in the repository. The B4 example needs no model download. It returns customer orders, charging stops and amounts, and the independently checked objective. [Saved example](results/v2/development/example_b4.json)
-
-Use full duration in hours for the development study, including travel, service and charging. Literature-compatible duration excludes the constant customer-service sum. Route duration limits still include service. [Mathematical model](docs/v2/RESEARCH_SPEC.md)
-
-## Regenerate the development results
+The optional CPU tensor smoke test uses the separate lock and exercises a forward and backward pass. It complements the independently validated routing smoke.
 
 ```powershell
-& $stagePython -m scripts.experiments.report_development --output results/v2/replay_development
+.\.venv\Scripts\python.exe -m pip install -r configs/v3/requirements-learning-cpu.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\rf-nco.exe smoke --learning-dependency
 ```
 
-The command verifies the 72 frozen quality targets and both archived matrices. It independently rebuilds the paired effects, bootstrap intervals, and gate decisions, then generates tables and figures from the stored traces. Use a fresh directory for each report replay. The command performs no benchmark optimization. [Stage 1](docs/v2/STAGE_01_REPORT.md) · [Stage 2](docs/v2/STAGE_02_REPORT.md) · [Stage 3](docs/v2/STAGE_03_REPORT.md) · [Checksums and provenance](results/v2/development/summary.json)
+## Research records
 
-| Location | Contents |
-|---|---|
-| [`evrp_v2/`](evrp_v2) | Customer-order moves, mathematical screening, exact search and learned ordering |
-| [`configs/v2/`](configs/v2) | CPU lock, frozen development criteria and confirmatory skeleton |
-| [`results/v2/`](results/v2) | Raw timing and feasibility logs, target traces, checkpoints and report artifacts |
-| [`docs/v2/`](docs/v2) | Stage reports, source register, data provenance, decisions and final audit |
-| [`dataset/`](dataset) | All 120 original Montoya files |
+- [Problem definition and proofs](docs/problem.md)
+- [Prior-art matrix](docs/literature_matrix.md) and [research gap](docs/research_gap.md)
+- [Data provenance and frozen splits](docs/data_provenance.md)
+- [Stage 1 report](docs/stage_01_report.md) and [decision log](docs/DECISIONS.md)
+- [Historical archive and recovery](archive_manifest.json)
 
-## Recover the archives
-
-The byte-preserving raw development tag is `hat-evrp-nl-v2-stage-03-archive` at `95e07f7d101f04bb55f58061be03c63f67d1006e`. Its main journals are checked against their recorded SHA-256 digests. The original report is tagged `hat-evrp-nl-v2-development-report`. The audited revision is tagged `hat-evrp-nl-v2-development-report-audit1`. To inspect the raw snapshot in a separate directory:
+On the recorded Python version, reproduce the input descriptors and development exposure audit into new output directories.
 
 ```powershell
-git worktree add --detach ../hat-evrp-nl-stage3 hat-evrp-nl-v2-stage-03-archive
+.\.venv\Scripts\python.exe -m experiments.build_data_v3 --output .rf-nco-scratch/replay-data
+.\.venv\Scripts\python.exe -m experiments.stage1_audit --manifests .rf-nco-scratch/replay-data exposure --output .rf-nco-scratch/replay-exposure
 ```
 
-The historical Cycle-3 and locked v1 behavior cloning and REINFORCE studies are separate results under `hat-evrp-nl-v1-frozen-e3e130f` at `e3e130fd9c4faa2aef214c302e91a4bc131a8656`. The legacy index documents bundle verification, retrieval, the historical manuscript, saved checkpoints and original commands. [Historical archive](docs/v2/LEGACY_INDEX.md)
-
-The primary timing result comes from six development instances and one Windows host. A concurrent process was observed during timing. The tested search is heuristic at the routing level, and generalization to new charging curves, larger instances and geography remains untested. See the final audit for claim-by-claim scope.
-
-The project inherits its benchmark from Montoya et al. and uses the published `frvcpy` implementation. The repository has no declared project license. Distribution terms for the benchmark and other third-party materials are indexed alongside source provenance. [Benchmark](https://doi.org/10.1016/j.trb.2017.02.004) · [Fixed-route solver](https://doi.org/10.1287/ijoc.2020.1035) · [Data provenance](docs/v2/DATA_PROVENANCE.md)
+The confirmation protocol controls access to labels and objectives for locked suites. Original Montoya scoring uses travel plus charging. The primary objective also records service and adds the frozen per-vehicle penalty. See the data provenance for attribution and source terms.

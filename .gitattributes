@@ -1,8 +1,12 @@
 rf_nco/**/*.py text eol=lf
 experiments/*.py text eol=lf
 configs/v3/*.json text eol=lf
+configs/v3/*.txt text eol=lf
 data/source/* -text
 data/manifests/* -text
 results/v3/**/*.json -text
 results/v3/**/*.jsonl -text
+results/v3/**/*.log text eol=lf
+results/v3/**/*.csv text eol=lf
+results/v3/**/*.txt text eol=lf
 prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md -text

@@ -1,0 +1,107 @@
+> .venv\Scripts\python.exe --version
+Python 3.12.10
+exit 0
+> .venv\Scripts\python.exe -m pip check
+No broken requirements found.
+exit 0
+> .venv\Scripts\python.exe -m compileall -q rf_nco experiments tests
+exit 0
+> .venv\Scripts\python.exe -m unittest discover -s tests -v
+test_checker_rejects_bad_soc_charge_and_coverage (test_cevrp_contract.CevrpContractTests.test_checker_rejects_bad_soc_charge_and_coverage) ... ok
+test_co_location_is_rejected_and_remaining_inputs_are_immutable (test_cevrp_contract.CevrpContractTests.test_co_location_is_rejected_and_remaining_inputs_are_immutable) ... ok
+test_directed_metric_checks_customer_intermediaries (test_cevrp_contract.CevrpContractTests.test_directed_metric_checks_customer_intermediaries) ... ok
+test_partial_charge_with_repeat_and_exact_component_recomposition (test_cevrp_contract.CevrpContractTests.test_partial_charge_with_repeat_and_exact_component_recomposition) ... ok
+test_payload_independent_of_physical_arc_values (test_cevrp_contract.CevrpContractTests.test_payload_independent_of_physical_arc_values) ... ok
+test_pwl_knots_and_invalid_curves (test_cevrp_contract.CevrpContractTests.test_pwl_knots_and_invalid_curves) ... ok
+test_scientific_variants_preserve_units_and_references (test_cevrp_contract.CevrpContractTests.test_scientific_variants_preserve_units_and_references) ... ok
+test_bounded_reference_stress (test_legacy_oracle.StageOneOracleTests.test_bounded_reference_stress) ... ok
+test_continuous_reference (test_legacy_oracle.StageOneOracleTests.test_continuous_reference) ... ok
+test_dimacs_export_requires_metadata_and_preserves_existing_file (test_legacy_oracle.StageOneOracleTests.test_dimacs_export_requires_metadata_and_preserves_existing_file) ... ok
+test_failures_are_not_cached (test_legacy_oracle.StageOneOracleTests.test_failures_are_not_cached) ... ok
+test_fast_path_and_fingerprints (test_legacy_oracle.StageOneOracleTests.test_fast_path_and_fingerprints) ... ok
+test_invalid_physics (test_legacy_oracle.StageOneOracleTests.test_invalid_physics) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.101s
+
+OK
+exit 0
+> .venv\Scripts\python.exe -c import importlib, pkgutil, rf_nco; ms=[m.name for m in pkgutil.walk_packages(rf_nco.__path__, rf_nco.__name__+chr(46))]; [importlib.import_module(n) for n in ms]; print(ms)
+['rf_nco._legacy', 'rf_nco._legacy.bounds', 'rf_nco._legacy.charging', 'rf_nco._legacy.classical', 'rf_nco._legacy.data', 'rf_nco._legacy.export', 'rf_nco._legacy.moves', 'rf_nco.charging', 'rf_nco.cli', 'rf_nco.data', 'rf_nco.export', 'rf_nco.generate', 'rf_nco.instance', 'rf_nco.validate']
+exit 0
+> .venv\Scripts\rf-nco.exe verify-montoya dataset/montoya-et-al-2017
+{
+  "parsed": 120,
+  "sizes": {
+    "10": 20,
+    "160": 20,
+    "20": 20,
+    "40": 20,
+    "80": 20,
+    "320": 20
+  },
+  "reference": "travel plus charging hours"
+}
+exit 0
+> .venv\Scripts\rf-nco.exe smoke --learning-dependency
+{
+  "kind": "stage1-fixed-order-reference",
+  "routes": [
+    {
+      "customers": [
+        1,
+        2
+      ],
+      "payload_kg": 180.0,
+      "travel_h": 0.9,
+      "service_h": 0.15000000000000002,
+      "charge_h": 0.33333333333333337,
+      "departure_kwh": [
+        12.0,
+        10.0,
+        6.0,
+        5.0,
+        4.0,
+        0.0
+      ]
+    }
+  ],
+  "travel_h": 0.9,
+  "service_h": 0.15000000000000002,
+  "charge_h": 0.33333333333333337,
+  "duration_h": 1.3833333333333333,
+  "vehicle_cost_h": 0.5,
+  "objective_h": 1.8833333333333333,
+  "literature_h": null,
+  "plan": [
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 2.0
+    },
+    {
+      "node": 1,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 2,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 4.0
+    },
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    }
+  ],
+  "learning_dependency": {
+    "version": "2.14.0+cpu",
+    "loss": 0.6802696706417346
+  }
+}
+exit 0

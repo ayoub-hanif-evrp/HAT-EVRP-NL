@@ -1,0 +1,5 @@
+# Python 3.12 x64. Core contains no deep-learning dependencies.
+setuptools==78.1.0
+numpy==2.5.3
+xmltodict==1.0.6
+frvcpy==0.1.1

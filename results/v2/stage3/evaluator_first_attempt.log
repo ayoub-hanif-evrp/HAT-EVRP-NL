@@ -1,1 +1,0 @@
-Initial evaluator exit 1: a NumPy boolean effect predicate was not JSON serializable. Only effect output was converted to a native float. The original matrix and estimators remained unchanged.

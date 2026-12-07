@@ -1,0 +1,32 @@
+{
+  "baseline_commit": "e4f06883c0ecc3558b1ad4e8c0d501324acdf4db",
+  "baseline_tag": "hat-evrp-nl-v2-frozen-e4f0688",
+  "research_branch": "research/rf-nco-v3",
+  "git_blob_manifest": "results/v3/stage1/archive/historical_blobs.jsonl",
+  "git_blob_manifest_sha256": "369842436e5d70aae95492eb4e4f383dafe0aa6ff36201e191e1d9c42b1659ea",
+  "active_tree_removals": "results/v3/stage1/removals.csv",
+  "recovery_verification": "results/v3/stage1/archive/verification.json",
+  "local_archive_directory": "%LOCALAPPDATA%/HAT-EVRP-NL/research-archives/e4f0688",
+  "location_scope": "A verified local backup exists on the execution host. Original Git history remains reachable. No remote archive was authorized. Copying the bundle and the companion research ZIP to another host is required for independent archival portability.",
+  "git_bundle": {
+    "filename": "hat-evrp-nl-v2-project.bundle",
+    "bytes": 813221696,
+    "sha256": "f6f8c24b1ad70f29c919c31710cf44caaa5284897d6035e968202fe2919fd9d4",
+    "contents": "Pre-v3 repository history, branches and tags, including raw successful and unsuccessful studies, checkpoints, data, configs, scripts, and manuscript. Includes 1,771 paths in the baseline tree.",
+    "verify_command": "git bundle verify <path-to-bundle>",
+    "recover_command": "git clone --branch hat-evrp-nl-v2-frozen-e4f0688 <path-to-bundle> legacy-rf-nco",
+    "recover_from_git_history": "git worktree add --detach <new-sibling-directory> hat-evrp-nl-v2-frozen-e4f0688"
+  },
+  "private_companion_archive": {
+    "filename": "ignored-research-evidence.zip",
+    "bytes": 479381,
+    "sha256": "d372002d0039c3e41163c15350b36d06dd3326079e10a6e53f2f17d965be7067",
+    "manifest": "results/v3/stage1/archive/ignored_evidence.json",
+    "scope": "Verified copies of 96 historical ignored research files, including raw geographic source captures, prior DIMACS checks, baseline profiles and audit records. Original ignored files also remain available on the source machine."
+  },
+  "owner_specification": {
+    "filename": "RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md",
+    "active_path": "prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md",
+    "sha256": "746747a91d0bb54a80b01f9ffffc87e93ec296972fbcac9b47cced36c90e0ef7"
+  }
+}

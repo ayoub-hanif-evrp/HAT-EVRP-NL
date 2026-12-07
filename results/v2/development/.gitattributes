@@ -1,3 +1,0 @@
-# Preserve the exact regenerated artifact bytes recorded in summary.json.
-*.csv -text
-*.json -text

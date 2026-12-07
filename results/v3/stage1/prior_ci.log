@@ -1,0 +1,8 @@
+Source: https://github.com/ayoub-hanif-evrp/HAT-EVRP-NL/actions/runs/47707096158/job/146264027414
+Prior public workflow job 146264027414 on 2026-12-06. Selected setup and cleanup log lines.
+
+2026-12-06T21:58:12.4583618Z Version 3.12.10 was not found in the local cache
+2026-12-06T21:58:13.3759701Z ##[error]The version '3.12.10' with architecture 'x64' was not found for Ubuntu 26.04.
+2026-12-06T21:58:13.5983141Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5.
+
+GitHub job steps recorded Checkout as successful, Setup Python as failed, and install and verification steps as skipped. The local v3 replacement selects Ubuntu 24.04, Python 3.12 and updated actions. Cross-platform dependencies resolved locally. The v3 workflow has no GitHub run because the research branch has not been published.

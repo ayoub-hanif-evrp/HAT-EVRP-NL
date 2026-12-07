@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools==78.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rf-nco"
+version = "0.1.0"
+description = "Research software for static capacitated electric vehicle routing with nonlinear charging"
+requires-python = ">=3.12,<3.13"
+dependencies = ["frvcpy==0.1.1", "numpy==2.5.3"]
+
+[project.scripts]
+rf-nco = "rf_nco.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rf_nco*"]

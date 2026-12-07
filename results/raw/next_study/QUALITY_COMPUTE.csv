@@ -1,6 +1,0 @@
-method,subset,penalized_mean_h,seconds,solver_executions,cache_note
-h2_greedy,coverable,22.000,0.043,55,fresh oracle per method
-h2_lds_customer,coverable,21.124,0.161,142,fresh oracle per method
-h2_beam4,coverable,21.261,0.397,149,fresh oracle per method
-classical_search,coverable,22.387,0.063,236,cap 400 including local search
-route_pool_neural,coverable,20.991,0.004,0,MILP only; route generation is already counted in the rows above

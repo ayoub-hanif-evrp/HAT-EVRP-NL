@@ -1,0 +1,40 @@
+{
+  "reference": "Deterministic angular sweep with contiguous fixed-order extensions and independently verified singleton fallback. No optimization performance claim.",
+  "wall_per_case_s": 10,
+  "samples": 27,
+  "regimes": {
+    "no_charge": {
+      "instances": 9,
+      "with_charging": 0,
+      "routes": 47,
+      "charged_routes": 0,
+      "crossing_instances": 9,
+      "mean_charge_h": 0.0,
+      "mean_max_payload_fraction": 0.9041764830272381,
+      "mean_max_horizon_fraction": 0.902637791383712,
+      "max_elapsed_s": 0.03582269998150878
+    },
+    "low": {
+      "instances": 9,
+      "with_charging": 6,
+      "routes": 50,
+      "charged_routes": 14,
+      "crossing_instances": 9,
+      "mean_charge_h": 0.3261675483969405,
+      "mean_max_payload_fraction": 0.8774425671360057,
+      "mean_max_horizon_fraction": 0.8421965041940992,
+      "max_elapsed_s": 0.04000680000171997
+    },
+    "high": {
+      "instances": 9,
+      "with_charging": 8,
+      "routes": 64,
+      "charged_routes": 33,
+      "crossing_instances": 9,
+      "mean_charge_h": 1.0246974788859495,
+      "mean_max_payload_fraction": 0.8355303536687245,
+      "mean_max_horizon_fraction": 0.9481590688277783,
+      "max_elapsed_s": 0.03275050001684576
+    }
+  }
+}

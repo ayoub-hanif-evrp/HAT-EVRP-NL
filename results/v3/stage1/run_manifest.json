@@ -1,0 +1,55 @@
+{
+  "stage": 1,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "logical_cpu_count": 24,
+    "cpu": "Intel Core i7-13700",
+    "physical_memory_gb": 16.85,
+    "gpu_observed": "NVIDIA RTX A2000 12 GB, driver 596.71",
+    "torch_smoke_mode": "CPU; OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1, MKL_NUM_THREADS=1"
+  },
+  "git_baseline": "e4f06883c0ecc3558b1ad4e8c0d501324acdf4db",
+  "generator_commit": "04cdf13bc88dd0621160b87e3385fd507ecdaddb",
+  "checkout_status": "Stage 1 verification run with active migration changes staged or in the worktree.",
+  "input_sha256": {
+    "prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md": "746747a91d0bb54a80b01f9ffffc87e93ec296972fbcac9b47cced36c90e0ef7",
+    "configs/v3/data.json": "0b0797f3f4d62b68ab601a04705780544d4bbacc58e10e72a602a37393129fed",
+    "configs/v3/requirements-core.txt": "44755a47bf1be7b5b99ce79713653fa8a706e7a26bbe435b0b88941eb36affe6",
+    "configs/v3/requirements-learning-cpu.txt": "e43fc81748963e71a6fe29213b34be9350539b28c3d235e720ce12284224123a",
+    "configs/v3/confirmation.json": "3d6fcb646c59eee51da502d61d8160e0711f18e17e07f7c58c2c77704b829752",
+    "data/manifests/provenance.json": "8d5263dede359ec605012dc7a5b548afe96fcdb64eddb442f0e3bb2a6460936f",
+    "experiments/stage1_audit.py": "18060d5592d9938d12a3e644eca2648493cb55025c746a3e8e0a39fe1cdbd1ab",
+    "experiments/build_data_v3.py": "cb28ae277e354506a6e0ffab783f81adb8232f5e4a4cd77638032519e90a7ebf",
+    "rf_nco/instance.py": "c2d4899457a0f9930e1bc86d9331cf3c0996334fbc636a231590f0fb7fd5e753",
+    "rf_nco/charging.py": "e633339d9d699305feafe3b24fb302c0debfcce3bd61e168be0e84119b67971f",
+    "rf_nco/validate.py": "ccde6393702d91e86573ec1a190f095024cd5143277d65cd647ca1cceb523e54"
+  },
+  "output_sha256": {
+    "results/v3/stage1/archive/historical_blobs.jsonl": "369842436e5d70aae95492eb4e4f383dafe0aa6ff36201e191e1d9c42b1659ea",
+    "results/v3/stage1/archive/ignored_evidence.json": "34c431cc1413424e7093edfc9cc11fa4fef15824d719283ea91c2e82cc8caf2e",
+    "results/v3/stage1/archive/verification.json": "dcbbe7d607c61f11c91bf2bc0eed38a0c071bdd576b793095caf59a1a2a4ec06",
+    "results/v3/stage1/exposure/routes.jsonl": "f0f9c84581f5b177b6500642dc7c031a846ef60b8c3a7f89def980adb4331e2f",
+    "results/v3/stage1/exposure/summary.json": "c4902283ae6f160cc60b19d683dbe0e619fc9855ce4e15d656525d86ca715469",
+    "results/v3/stage1/fresh_install.log": "4a33db047e24771e9d0711a54714a97d36d9e7edc5ea65c6337e3fee30e1148a",
+    "results/v3/stage1/linux-cpu-resolved.txt": "6cb70fafa4985c73575e20df2cc99163765eb93cf618b0f5c0b714f4e50b047b",
+    "results/v3/stage1/prior_ci.log": "715f83b0cd8b66abc7c1ca7ac3a8aef4aa96bfecbfae32a4d24cee6e80b905fc",
+    "results/v3/stage1/removals.csv": "6ef24fbd13300ca50ebee066ec93f098d92cfccd966aa0a6d5e6ec095271662b",
+    "results/v3/stage1/seed_audit.json": "c2a452677c1320919f94359d4b2f8e3fff1f69a39be367d2ee8fa7e76bf44bb0",
+    "results/v3/stage1/seed_audit_attempt_01.json": "afece1b0f0b2e13194a6e7a5029630a69929ca59e1d0016d704a1e0611b88ced",
+    "results/v3/stage1/verification.log": "5ebccc125d439e3ed3e8c3cad7ad046ac9cb20d5606aa0d91f459dba8082952d",
+    "results/v3/stage1/wheel_verification.log": "f7ae98f4b61145622ebe6698566ef0d0e4bde67da0543c23684e569de59c5c9b"
+  },
+  "commands": [
+    "python -m experiments.build_data_v3 --output data/manifests",
+    "python -m experiments.stage1_audit seeds --historical-tree <checkout-of-baseline> --output <new-audit.json>",
+    "python -m experiments.stage1_audit exposure --output <new-exposure-dir>",
+    "python -m pip check",
+    "python -m compileall -q rf_nco experiments tests",
+    "python -m unittest discover -s tests -v",
+    "rf-nco verify-montoya dataset/montoya-et-al-2017",
+    "rf-nco smoke --learning-dependency",
+    "uv pip compile configs/v3/requirements-learning-cpu.txt --python-version 3.12 --python-platform x86_64-manylinux_2_28 --index-strategy unsafe-best-match"
+  ],
+  "locked_confirmation_access": "Descriptor integrity and eligibility only; never evaluated locked route objectives, charge exposure or learned labels."
+}

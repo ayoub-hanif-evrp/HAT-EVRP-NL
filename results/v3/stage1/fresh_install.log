@@ -1,0 +1,58 @@
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting setuptools==78.1.0 (from -r <checkout>\configs\v3\requirements-core.txt (line 2))
+  Using cached https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting numpy==2.5.3 (from -r <checkout>\configs\v3\requirements-core.txt (line 3))
+  Using cached numpy-2.5.3-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Collecting xmltodict==1.0.6 (from -r <checkout>\configs\v3\requirements-core.txt (line 4))
+  Using cached xmltodict-1.0.6-py3-none-any.whl.metadata (16 kB)
+Collecting frvcpy==0.1.1 (from -r <checkout>\configs\v3\requirements-core.txt (line 5))
+  Using cached frvcpy-0.1.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting torch==2.14.0+cpu (from -r configs/v3/requirements-learning-cpu.txt (line 4))
+  WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x000001C6D515DE80>: Failed to establish a new connection: [Errno 11001] getaddrinfo failed')': /whl/cpu/torch-2.14.0%2Bcpu-cp312-cp312-win_amd64.whl.metadata
+  Using cached https://download-r2.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp312-cp312-win_amd64.whl.metadata (38 kB)
+Collecting filelock==4.2.4 (from -r configs/v3/requirements-learning-cpu.txt (line 5))
+  Using cached filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing_extensions==4.16.0 (from -r configs/v3/requirements-learning-cpu.txt (line 6))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy==1.14.0 (from -r configs/v3/requirements-learning-cpu.txt (line 7))
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting mpmath==1.3.0 (from -r configs/v3/requirements-learning-cpu.txt (line 8))
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting networkx==3.7 (from -r configs/v3/requirements-learning-cpu.txt (line 9))
+  Using cached networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting Jinja2==3.1.6 (from -r configs/v3/requirements-learning-cpu.txt (line 10))
+  Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe==3.0.3 (from -r configs/v3/requirements-learning-cpu.txt (line 11))
+  Using cached https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-win_amd64.whl.metadata (2.8 kB)
+Collecting fsspec==2026.9.0 (from -r configs/v3/requirements-learning-cpu.txt (line 12))
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Using cached https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+Using cached numpy-2.5.3-cp312-cp312-win_amd64.whl (12.6 MB)
+Using cached xmltodict-1.0.6-py3-none-any.whl (14 kB)
+Using cached frvcpy-0.1.1-py3-none-any.whl (75 kB)
+Using cached https://download-r2.pytorch.org/whl/cpu/torch-2.14.0%2Bcpu-cp312-cp312-win_amd64.whl (124.0 MB)
+Using cached filelock-4.2.4-py3-none-any.whl (162 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached https://download.pytorch.org/whl/markupsafe-3.0.3-cp312-cp312-win_amd64.whl (15 kB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Installing collected packages: mpmath, xmltodict, typing_extensions, sympy, setuptools, numpy, networkx, MarkupSafe, fsspec, filelock, Jinja2, frvcpy, torch
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.3 filelock-4.2.4 frvcpy-0.1.1 fsspec-2026.9.0 mpmath-1.3.0 networkx-3.7 numpy-2.5.3 setuptools-78.1.0 sympy-1.14.0 torch-2.14.0+cpu typing_extensions-4.16.0 xmltodict-1.0.6
+Obtaining <checkout>
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: rf-nco
+  Building editable for rf-nco (pyproject.toml): started
+  Building editable for rf-nco (pyproject.toml): finished with status 'done'
+  Created wheel for rf-nco: filename=rf_nco-0.1.0-0.editable-py3-none-any.whl size=3015 sha256=e6f746b5c9c90647329e0298aed475d735f14d00da6d13223e86ae94bf4c9b61
+  Stored in directory: <localappdata>\Temp\pip-ephem-wheel-cache-7lwtk0tv\wheels\70\29\81\584eb7cfd50461a95c30798586e9ba37369417c22019c09d13
+Successfully built rf-nco
+Installing collected packages: rf-nco
+Successfully installed rf-nco-0.1.0
+No broken requirements found.
+EXIT 0

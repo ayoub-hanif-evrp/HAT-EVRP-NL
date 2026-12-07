@@ -1,0 +1,79 @@
+{
+  "synthetic": {
+    "counts": {
+      "train": {
+        "WITNESSED": 2160,
+        "rejected_draws": 15
+      },
+      "development": {
+        "WITNESSED": 160,
+        "rejected_draws": 1
+      },
+      "frontier_diagnostic": {
+        "WITNESSED": 160
+      },
+      "confirmation": {
+        "WITNESSED": 320,
+        "rejected_draws": 1
+      },
+      "scaling": {
+        "WITNESSED": 60
+      },
+      "physics_shift": {
+        "WITNESSED": 60
+      },
+      "stress": {
+        "WITNESSED": 81,
+        "PROVEN_INFEASIBLE": 7,
+        "UNKNOWN": 20
+      },
+      "tiny": {
+        "WITNESSED": 36
+      }
+    },
+    "parent_geometries": 3064,
+    "distinct_instances": 3064,
+    "sensitivity_instances": 45,
+    "distinct_base_seeds": 3064
+  },
+  "external": {
+    "boston": 20,
+    "los-angeles": 20
+  },
+  "montoya": {
+    "10": 20,
+    "160": 20,
+    "20": 20,
+    "40": 20,
+    "80": 20,
+    "320": 20
+  },
+  "generator_commit": "04cdf13bc88dd0621160b87e3385fd507ecdaddb",
+  "source_sha256": {
+    "configs/v3/data.json": "0b0797f3f4d62b68ab601a04705780544d4bbacc58e10e72a602a37393129fed",
+    "experiments/build_data_v3.py": "cb28ae277e354506a6e0ffab783f81adb8232f5e4a4cd77638032519e90a7ebf",
+    "data/source/census_afdc_points.csv": "17a3a40a84697be164c3d4f9c08474a84d8f1c7d6fdab6e775aef49bfdfdbc99",
+    "data/source/montoya_reference_audit.json": "24548f6a37f5ffe968e1114f71340429500f7a9f11c6bbef6542b0028f53eb8d",
+    "data/source/montoya_reference_snapshot.csv": "9097026a4ef4b9d77880cfeb284652435c9c9598969be478265b443847139a4a",
+    "data/source/montoya_reference_source_rows.csv": "98ce3414c13979f0f859ee55953c6d7487ff3b8d1eace55c33e0d75f8d9d2400",
+    "data/source/montoya_reference_unmatched.csv": "f450e93b63e42dc8000bfb82f9b620c2febf081138485af81d732914e09ef090",
+    "data/source/v2_geographic_layouts.jsonl": "7170a2930c39776b81fce01752cbc6cd451e62b77a319546062dd53ea6fe8c3f",
+    "data/source/v2_geography_calibration.json": "026edcfce02bd04c63e0b989d342e2612f9a476981c0e1678c59d1670656db63",
+    "data/source/v2_geography_design.json": "0e18e237e0f6566b0448f15123af99a6b85327af6eda62a1957e6c823c41d6d2",
+    "rf_nco/instance.py": "c2d4899457a0f9930e1bc86d9331cf3c0996334fbc636a231590f0fb7fd5e753",
+    "rf_nco/data.py": "bd3eece08a780b0157fac54164bced6b8c1566a2808c67d5bb22f0a7247499a6",
+    "rf_nco/generate.py": "09ea7bb058ee7bfc2fde415f5c870f5a33e02b8b1bbd7e6390b5051a7b5b4df5",
+    "rf_nco/validate.py": "ccde6393702d91e86573ec1a190f095024cd5143277d65cd647ca1cceb523e54",
+    "rf_nco/_legacy/data.py": "37e90c988f5e7c4a65d5994a12a3f6aa15972fd5268007dacfbe8816b3f347bd"
+  },
+  "output_sha256": {
+    "draws.jsonl": "44f55e5d6cc6cd596297306703ebb94c21ae94e3769fd18fa580dc1da3173b4a",
+    "external.jsonl": "8786e77c7a0656113e25e3f823c8f0609baf4d2e2a10f52cfc2ffefeea02943b",
+    "montoya.jsonl": "d73ba4c35f8c13feb00545cdea167f8e38f94fb566d43252c3f7aadc65537b86",
+    "montoya_capacity.jsonl": "e8d5e69e9b89fc8af29324bfd9e56311224c11155cb7c24eda8de64947b0168b",
+    "sensitivity.jsonl": "98edbab9a59de42ba5e0cbdee43b62132646142fd1c33ca83a58eb7d1216fbea",
+    "synthetic.jsonl": "f7b74e89ab019e978071bbb13efce6097001810a4f57edebabe5ed653daa9022"
+  },
+  "locked_scope": "Input descriptors only. Singleton certificates are used solely for core eligibility.",
+  "historical_seed_inventory": "results/v3/stage1/seed_audit.json"
+}

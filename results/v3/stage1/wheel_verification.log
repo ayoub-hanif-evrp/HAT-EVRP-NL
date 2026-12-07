@@ -1,0 +1,81 @@
+> .venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+Processing c:\users\ayoub\onedrive - emsi\bureau\phd_work\hat-evrp-nl
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: rf-nco
+  Building wheel for rf-nco (pyproject.toml): started
+  Building wheel for rf-nco (pyproject.toml): finished with status 'done'
+  Created wheel for rf-nco: filename=rf_nco-0.1.0-py3-none-any.whl size=32065 sha256=d36e2aa98e1976715aa5eac08f677b737722fb750cbcba98ebf978d974c36acb
+  Stored in directory: c:\users\ayoub\appdata\local\pip\cache\wheels\70\29\81\584eb7cfd50461a95c30798586e9ba37369417c22019c09d13
+Successfully built rf-nco
+Installing collected packages: rf-nco
+  Attempting uninstall: rf-nco
+    Found existing installation: rf-nco 0.1.0
+    Uninstalling rf-nco-0.1.0:
+      Successfully uninstalled rf-nco-0.1.0
+Successfully installed rf-nco-0.1.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: <checkout>\.venv\Scripts\python.exe -m pip install --upgrade pip
+exit 0
+> .venv\Scripts\python.exe -c import rf_nco; from pathlib import Path; p=Path(rf_nco.__file__); assert 'site-packages' in p.parts; print(p.relative_to(p.parents[1]))
+rf_nco\__init__.py
+exit 0
+> .venv\Scripts\rf-nco.exe smoke
+{
+  "kind": "stage1-fixed-order-reference",
+  "routes": [
+    {
+      "customers": [
+        1,
+        2
+      ],
+      "payload_kg": 180.0,
+      "travel_h": 0.9,
+      "service_h": 0.15000000000000002,
+      "charge_h": 0.33333333333333337,
+      "departure_kwh": [
+        12.0,
+        10.0,
+        6.0,
+        5.0,
+        4.0,
+        0.0
+      ]
+    }
+  ],
+  "travel_h": 0.9,
+  "service_h": 0.15000000000000002,
+  "charge_h": 0.33333333333333337,
+  "duration_h": 1.3833333333333333,
+  "vehicle_cost_h": 0.5,
+  "objective_h": 1.8833333333333333,
+  "literature_h": null,
+  "plan": [
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 2.0
+    },
+    {
+      "node": 1,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 2,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 4.0
+    },
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    }
+  ]
+}
+exit 0
