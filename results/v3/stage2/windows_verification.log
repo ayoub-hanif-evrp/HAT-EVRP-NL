@@ -1,12 +1,12 @@
 > python -m pip install --no-build-isolation --no-deps .
-Processing c:\users\ayoub\onedrive - emsi\bureau\phd_work\hat-evrp-nl
+Processing <checkout>
   Preparing metadata (pyproject.toml): started
   Preparing metadata (pyproject.toml): finished with status 'done'
 Building wheels for collected packages: rf-nco
   Building wheel for rf-nco (pyproject.toml): started
   Building wheel for rf-nco (pyproject.toml): finished with status 'done'
   Created wheel for rf-nco: filename=rf_nco-0.1.0-py3-none-any.whl size=36745 sha256=36b751a56d890b51e26c3c9ef0cecd37f4e2a2fc82dd3054542d710050d3ce24
-  Stored in directory: c:\users\ayoub\appdata\local\pip\cache\wheels\70\29\81\584eb7cfd50461a95c30798586e9ba37369417c22019c09d13
+  Stored in directory: <localappdata>\pip\cache\wheels\70\29\81\584eb7cfd50461a95c30798586e9ba37369417c22019c09d13
 Successfully built rf-nco
 Installing collected packages: rf-nco
   Attempting uninstall: rf-nco

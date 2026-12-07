@@ -34,6 +34,7 @@ jobs:
           python -m compileall -q rf_nco experiments tests
           python -m unittest discover -s tests -q
           rf-nco smoke
+          rf-nco smoke-frontier
           rf-nco verify-montoya dataset/montoya-et-al-2017
       - name: Check the explicit CPU learning dependency
         run: |

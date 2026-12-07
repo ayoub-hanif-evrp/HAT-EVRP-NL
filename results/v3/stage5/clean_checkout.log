@@ -1,0 +1,193 @@
+Clean staged Git tree 09462fbdc2c0435c1c577b2bc93500419698ae41
+> python.exe -m pip install --no-deps --no-build-isolation .
+Processing <snapshot>
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: rf-nco
+  Building wheel for rf-nco (pyproject.toml): started
+  Building wheel for rf-nco (pyproject.toml): finished with status 'done'
+  Created wheel for rf-nco: filename=rf_nco-0.1.0-py3-none-any.whl size=36951 sha256=5177dffbdacb2f11374a4fab0bf0395010e7fd99d6d4023089af989557933acf
+  Stored in directory: <localappdata>\Temp\pip-ephem-wheel-cache-zpm8j0is\wheels\fe\24\c8\deebdaa6566d52a5b08955f065d804fc7de6c7ccb8baa9e572
+Successfully built rf-nco
+Installing collected packages: rf-nco
+Successfully installed rf-nco-0.1.0
+exit 0
+> python.exe -m pip check
+No broken requirements found.
+exit 0
+> python.exe -m compileall -q rf_nco experiments tests
+exit 0
+> python.exe -m unittest discover -s tests -v
+test_checker_rejects_bad_soc_charge_and_coverage (test_cevrp_contract.CevrpContractTests.test_checker_rejects_bad_soc_charge_and_coverage) ... ok
+test_co_location_is_rejected_and_remaining_inputs_are_immutable (test_cevrp_contract.CevrpContractTests.test_co_location_is_rejected_and_remaining_inputs_are_immutable) ... ok
+test_directed_metric_checks_customer_intermediaries (test_cevrp_contract.CevrpContractTests.test_directed_metric_checks_customer_intermediaries) ... ok
+test_partial_charge_with_repeat_and_exact_component_recomposition (test_cevrp_contract.CevrpContractTests.test_partial_charge_with_repeat_and_exact_component_recomposition) ... ok
+test_payload_independent_of_physical_arc_values (test_cevrp_contract.CevrpContractTests.test_payload_independent_of_physical_arc_values) ... ok
+test_pwl_knots_and_invalid_curves (test_cevrp_contract.CevrpContractTests.test_pwl_knots_and_invalid_curves) ... ok
+test_scientific_variants_preserve_units_and_references (test_cevrp_contract.CevrpContractTests.test_scientific_variants_preserve_units_and_references) ... ok
+test_control_and_cache_isolation (test_frontier.FrontierTests.test_control_and_cache_isolation) ... ok
+test_direct_closure_witness_can_hide_better_continuation (test_frontier.FrontierTests.test_direct_closure_witness_can_hide_better_continuation) ... ok
+test_envelope_crossing_tie_gap_and_isolated_point (test_frontier.FrontierTests.test_envelope_crossing_tie_gap_and_isolated_point) ... ok
+test_no_charge_optimal_closure_preserves_open_charging_alternatives (test_frontier.FrontierTests.test_no_charge_optimal_closure_preserves_open_charging_alternatives) ... ok
+test_real_witness_and_closed_optimum (test_frontier.FrontierTests.test_real_witness_and_closed_optimum) ... ok
+test_bounded_reference_stress (test_legacy_oracle.StageOneOracleTests.test_bounded_reference_stress) ... ok
+test_continuous_reference (test_legacy_oracle.StageOneOracleTests.test_continuous_reference) ... ok
+test_dimacs_export_requires_metadata_and_preserves_existing_file (test_legacy_oracle.StageOneOracleTests.test_dimacs_export_requires_metadata_and_preserves_existing_file) ... ok
+test_failures_are_not_cached (test_legacy_oracle.StageOneOracleTests.test_failures_are_not_cached) ... ok
+test_fast_path_and_fingerprints (test_legacy_oracle.StageOneOracleTests.test_fast_path_and_fingerprints) ... ok
+test_invalid_physics (test_legacy_oracle.StageOneOracleTests.test_invalid_physics) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.137s
+
+OK
+exit 0
+> rf-nco.exe verify-montoya dataset/montoya-et-al-2017
+{
+  "parsed": 120,
+  "sizes": {
+    "10": 20,
+    "160": 20,
+    "20": 20,
+    "40": 20,
+    "80": 20,
+    "320": 20
+  },
+  "reference": "travel plus charging hours"
+}
+exit 0
+> rf-nco.exe smoke-frontier
+{
+  "kind": "exact-open-frontier",
+  "open_piece_count": 2,
+  "routes": [
+    {
+      "customers": [
+        1,
+        2
+      ],
+      "payload_kg": 180.0,
+      "travel_h": 0.9,
+      "service_h": 0.15000000000000002,
+      "charge_h": 0.33333333333333337,
+      "departure_kwh": [
+        12.0,
+        10.0,
+        6.0,
+        5.0,
+        4.0,
+        0.0
+      ]
+    }
+  ],
+  "travel_h": 0.9,
+  "service_h": 0.15000000000000002,
+  "charge_h": 0.33333333333333337,
+  "duration_h": 1.3833333333333333,
+  "vehicle_cost_h": 0.5,
+  "objective_h": 1.8833333333333333,
+  "literature_h": null,
+  "plan": [
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 2.0
+    },
+    {
+      "node": 1,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 2,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 4.0
+    },
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    }
+  ]
+}
+exit 0
+> rf-nco.exe smoke --learning-dependency
+{
+  "kind": "stage1-fixed-order-reference",
+  "routes": [
+    {
+      "customers": [
+        1,
+        2
+      ],
+      "payload_kg": 180.0,
+      "travel_h": 0.9,
+      "service_h": 0.15000000000000002,
+      "charge_h": 0.33333333333333337,
+      "departure_kwh": [
+        12.0,
+        10.0,
+        6.0,
+        5.0,
+        4.0,
+        0.0
+      ]
+    }
+  ],
+  "travel_h": 0.9,
+  "service_h": 0.15000000000000002,
+  "charge_h": 0.33333333333333337,
+  "duration_h": 1.3833333333333333,
+  "vehicle_cost_h": 0.5,
+  "objective_h": 1.8833333333333333,
+  "literature_h": null,
+  "plan": [
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 2.0
+    },
+    {
+      "node": 1,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 2,
+      "charge_kwh": 0.0
+    },
+    {
+      "node": 3,
+      "charge_kwh": 4.0
+    },
+    {
+      "node": 0,
+      "charge_kwh": 0.0
+    }
+  ],
+  "learning_dependency": {
+    "version": "2.14.0+cpu",
+    "loss": 0.6802696706417346
+  }
+}
+exit 0
+> python.exe -m experiments.closeout_audit --output audit-check
+Independent audit reproduced 160 cases and the Stage 2 no-go.
+exit 0
+> python.exe -m experiments.stage2_correction_data --output input-replay
+Counter({'80-high': 32, '20-no_charge': 16, '20-low': 16, '20-high': 16, '40-no_charge': 16, '40-low': 16, '40-high': 16, '80-no_charge': 16, '80-low': 16})
+exit 0
+> python.exe -m experiments.stage2_correctness --kind open --output open-replay
+{'AGREE': 4510, 'ENERGY_BOUNDARY_ROUNDOFF': 1, 'elapsed_s': 0.8142303999920841}
+exit 0
+Byte-identical reproduction results/v3/stage5/diagnostic_table.csv 09f023d5b69ef3b7717c43f32f25f47997854fe1ea075e7da47f9ba8564f935b
+Byte-identical reproduction results/v3/stage5/independent_audit.json f395d368faa69ecf57873da535d73b13283d8e5355210f58c7f1d55913baf1ed
+Byte-identical reproduction results/v3/stage2/correction_inputs/synthetic.jsonl 9cdac805d4ec7015409e4390eef59e1cb943ad6592d505d3db9d0637292bf554
+Byte-identical reproduction results/v3/stage2/correction_inputs/draws.jsonl 257f7984bd8675fb504bdb9e4e492860f49da5c95e6ece5d2e3c62eda4a29401
+EXIT 0

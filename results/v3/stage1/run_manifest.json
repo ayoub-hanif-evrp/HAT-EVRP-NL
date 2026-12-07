@@ -38,7 +38,7 @@
     "results/v3/stage1/seed_audit.json": "c2a452677c1320919f94359d4b2f8e3fff1f69a39be367d2ee8fa7e76bf44bb0",
     "results/v3/stage1/seed_audit_attempt_01.json": "afece1b0f0b2e13194a6e7a5029630a69929ca59e1d0016d704a1e0611b88ced",
     "results/v3/stage1/verification.log": "5ebccc125d439e3ed3e8c3cad7ad046ac9cb20d5606aa0d91f459dba8082952d",
-    "results/v3/stage1/wheel_verification.log": "f7ae98f4b61145622ebe6698566ef0d0e4bde67da0543c23684e569de59c5c9b"
+    "results/v3/stage1/wheel_verification.log": "e48433ad01d5f71e2774b68b068ec2a41ece9237bea428e55e51a3b6dea20810"
   },
   "commands": [
     "python -m experiments.build_data_v3 --output data/manifests",

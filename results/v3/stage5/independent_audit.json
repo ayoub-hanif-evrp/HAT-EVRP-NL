@@ -1,0 +1,28 @@
+{
+  "independent_cases": 160,
+  "coverage": {
+    "S": 160,
+    "E": 160,
+    "F": 160
+  },
+  "primary": {
+    "size": 80,
+    "regime": "high",
+    "cases": 32,
+    "control": "S",
+    "control_mean_h": 61.05139578771593,
+    "frontier_mean_h": 60.7059283122126,
+    "relative_saving": 0.005449829394887254,
+    "ci_low": -0.002970275329835062,
+    "ci_high": 0.014793187956991062,
+    "material_regret_count": 0
+  },
+  "gate": "NO_GO",
+  "source_sha256": {
+    "results/v3/stage2/diagnostic_corrected_0/diagnostic.jsonl": "f9c651437c51322c7eadcad04085dd01b1f915e8c800d64a7d61d80a98dd382a",
+    "results/v3/stage2/diagnostic_corrected_120/diagnostic.jsonl": "e57714cb22db57ce458da4763bd1fbb4d7ff79c8b9a077ec07c91ccc48a7cde7",
+    "results/v3/stage2/diagnostic_corrected_40/diagnostic.jsonl": "a38e444f051d89525c5e137949ff887a6e5fee21f039cfe473198995317cbfe9",
+    "results/v3/stage2/diagnostic_corrected_80/diagnostic.jsonl": "7de96b10e351292fb36330bebe64e5c0feb3b9af7cc68ec585d0514fd0624dde"
+  },
+  "diagnostic_gate_sha256": "adb7efda8f8f5933aef4866fd499c63763bfdb2eca5a180803154163c871ac6f"
+}

@@ -1,0 +1,25 @@
+{
+  "verified_tree": "95c579641cd24795556bd3fe94d990cffe9fa0d3",
+  "tracked_paths_excluding_inventory_and_index": 267,
+  "tracked_bytes_excluding_inventory_and_index": 16141260,
+  "bytes_by_top": {
+    "(root)": 6515,
+    ".github": 1224,
+    "configs": 8219,
+    "data": 3938947,
+    "dataset": 2764414,
+    "docs": 78052,
+    "experiments": 96639,
+    "paper": 10418,
+    "prompts": 91485,
+    "results": 9012322,
+    "rf_nco": 108508,
+    "tests": 24517
+  },
+  "original_montoya_xml_blobs_verified": 120,
+  "git_local_disk_bytes": 872836088,
+  "baseline_git_paths": 1771,
+  "baseline_git_bytes": 1105917594,
+  "ignored_scientific_sources": "Excluded from release tree and recoverable through the verified archive.",
+  "remote_ci": "Unverified; local release only."
+}

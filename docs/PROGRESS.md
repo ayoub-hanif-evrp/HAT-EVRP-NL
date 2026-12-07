@@ -8,7 +8,7 @@ The controlling file is [the RF-NCO v3 specification](../prompts/RF_NCO_V3_CODIN
 | 2 | FAIL | Local decision tag `rf-nco-v3-stage-02-no-go` and [Stage 2 report](stage_02_report.md) | Correctness and engineering verified. G2 headroom criteria missed after one correction on a fresh cohort |
 | 3 | NOT_STARTED | Training skipped under the G2 decision | Would require G2 to pass |
 | 4 | NOT_STARTED | Confirmation remains locked | Would require a valid Stage 3 pass |
-| 5 | RUNNING | Development closeout after G2 | Archive, independent verification, negative report and final review |
+| 5 | DEVELOPMENT_CLOSEOUT | Local tag `rf-nco-v3-development-closeout` and [Stage 5 report](stage_05_report.md) | Negative-result closeout complete on 7 December 2026 |
 
 ## Stage 1
 
@@ -36,3 +36,12 @@ The controlling file is [the RF-NCO v3 specification](../prompts/RF_NCO_V3_CODIN
 | Tiny optimum reference | `results/v3/stage2/tiny` | All 36 held-out-from-training tiny controls were solved to optimality and their reconstructed objectives matched independent subset-DP values |
 | Bounded correction | No-charge exact-open regression and `experiments.stage2_correction_data` | The first diagnostic used an invalid open-state shortcut. The proof that charging cannot improve a closed no-charge route does not eliminate attainable higher-SOC states in the open envelope. Keep the original diagnostic and use one matched independently seeded cohort for the correction |
 | Final G2 decision | [Corrected 160-instance result](../results/v3/stage2/diagnostic_final_gate/gate.json) | A 0.545% average saving versus the strongest scalar on 32 primary cases and zero material regret-reduction cases missed both predeclared alternatives. All 160 cases covered and timing targets passed. No more correction was authorized |
+
+## Stage 5
+
+| Task | Evidence | Observation |
+|---|---|---|
+| Independently reproduce G2 | [Audit](../results/v3/stage5/independent_audit.json) and [table](../results/v3/stage5/diagnostic_table.csv) | Recomputed paired estimates, material regret and common action membership across all 160 corrected inputs |
+| Verify a clean installation | [Fresh dependencies](../results/v3/stage5/fresh_cpu_install.log) and [clean Git snapshot](../results/v3/stage5/clean_checkout.log) | Windows CPU wheel, 18 tests, installed exact-frontier CLI, 120 original inputs and byte-identical input and reporting artifacts |
+| Complete the negative report and final review | [Development result](../paper/development_report.md), [reviewer audit](final_review.md) and [reproduction](../paper/reproducibility.md) | Retained all first-run and corrected evidence. Training and confirmation stayed gated. No journal submission was recommended for the learned method |
+| Final recovery and active audit | [Stage 5 inventory](../results/v3/stage5/final_inventory.json) and [artifact index](../results/v3/stage5/artifact_index.json) | Local history and archive preserved, current science files indexed by SHA-256, remote CI verification open |

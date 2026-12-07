@@ -1,6 +1,6 @@
 # RF-NCO research project
 
-RF-NCO studies whether an exact continuous battery–time frontier improves learned customer selection for static capacitated electric vehicle routing with nonlinear charging. The [master specification](prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md) defines the sequential research gates. The current implementation includes the registered problem schema, data protocol, independent feasibility checker and fixed-customer-order charging reference. Research status and measured outcomes are in the [progress ledger](docs/PROGRESS.md).
+RF-NCO studies whether an exact continuous battery–time frontier could improve customer selection for static capacitated electric vehicle routing with nonlinear charging. The implemented engine propagates continuous open states, reconstructs a closed route and verifies its charging schedule. The corrected developmental diagnostic saved **0.545%** against its strongest scalar rule on 32 high-exposure 80-customer instances (95% interval −0.297% to 1.479%). The 1% gate and its alternative regret criterion were missed. Training and locked confirmation were skipped under the [master specification](prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md). [Development report](paper/development_report.md) · [Progress ledger](docs/PROGRESS.md)
 
 ## Run the verification
 
@@ -13,6 +13,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\rf-nco.exe smoke
+.\.venv\Scripts\rf-nco.exe smoke-frontier
 .\.venv\Scripts\rf-nco.exe verify-montoya dataset/montoya-et-al-2017
 ```
 
@@ -30,6 +31,8 @@ The optional CPU tensor smoke test uses the separate lock and exercises a forwar
 - [Prior-art matrix](docs/literature_matrix.md) and [research gap](docs/research_gap.md)
 - [Data provenance and frozen splits](docs/data_provenance.md)
 - [Stage 1 report](docs/stage_01_report.md) and [decision log](docs/DECISIONS.md)
+- [Continuous frontier proof](docs/frontier_math.md), [Stage 2 report](docs/stage_02_report.md) and [final review](docs/final_review.md)
+- [Independent closeout audit](results/v3/stage5/independent_audit.json) and [reproduction commands](paper/reproducibility.md)
 - [Historical archive and recovery](archive_manifest.json)
 
 On the recorded Python version, reproduce the input descriptors and development exposure audit into new output directories.

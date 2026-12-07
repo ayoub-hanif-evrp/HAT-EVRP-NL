@@ -1,0 +1,5 @@
+# Planned policy status
+
+The research protocol gated learned policies on independent evidence of practical headroom. The corrected Stage 2 experiment fell short of both predeclared signal thresholds. The implemented method is the continuous resource engine and its nonlearning F probe. This artifact has no trained policy, optimizer state, learned attention results or policy-performance claims. [Final gate](../results/v3/stage2/diagnostic_final_gate/gate.json)
+
+The contemplated comparison used the current customer-order prefix to construct candidate query embeddings. Each candidate would attend to the alternative time–SOC states of the current open frontier before producing its customer score. The exact engine would supply shared feasibility and would reconstruct the chosen closed route. The scalar variants would consume the same instance, payload and feasibility information. These are research design statements. Stage 2 F uses exact candidate closure increments as a computational diagnostic, so it is a different operation from the contemplated learned compatibility query. [Research gap](research_gap.md) · [Resource math](frontier_math.md)

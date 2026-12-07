@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .charging import FixedOrderReference, Status
 from .data import official_files, parse_montoya
+from .frontier import FrontierEngine
 from .instance import Curve, Euclidean, Instance, Kind, Node
 from .validate import validate_solution
 
@@ -45,16 +46,36 @@ def smoke(learning):
     return output
 
 
+def frontier_smoke():
+    instance = smoke_instance()
+    engine = FrontierEngine(instance)
+    frontier = engine.initial_frontier()
+    for node in instance.customers:
+        step = engine.extend(frontier, node)
+        if step.status != Status.FEASIBLE:
+            raise RuntimeError(f"Open frontier smoke failed: {step.status}: {step.reason}")
+        frontier = step.frontier
+    closed = engine.close(frontier)
+    if closed.status != Status.FEASIBLE:
+        raise RuntimeError(f"Frontier closure smoke failed: {closed.status}: {closed.reason}")
+    checked = validate_solution(instance, (closed.stops,))
+    return dict(kind="exact-open-frontier", open_piece_count=len(frontier.pieces), **asdict(checked),
+                plan=[asdict(stop) for stop in closed.stops])
+
+
 def main(argv=None):
     cli = ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
     check = commands.add_parser("smoke", help="run a tiny checked capacitated closed-route example")
     check.add_argument("--learning-dependency", action="store_true")
+    commands.add_parser("smoke-frontier", help="append two customers and independently verify exact closure")
     dataset = commands.add_parser("verify-montoya", help="parse the 120 original inputs without solving")
     dataset.add_argument("directory", type=Path)
     args = cli.parse_args(argv)
     if args.command == "smoke":
         result = smoke(args.learning_dependency)
+    elif args.command == "smoke-frontier":
+        result = frontier_smoke()
     else:
         sizes = {}
         for path in official_files(args.directory):
