@@ -143,7 +143,7 @@ def montoya(directory, config):
     manifest = ROOT / "results/v3/stage1/archive/historical_blobs.jsonl"
     with manifest.open(encoding="utf-8") as stream:
         for row in map(json.loads, stream):
-            if row["path"].startswith("dataset/montoya-et-al-2017/"):
+            if row["path"].startswith("dataset/montoya-et-al-2017/") and Path(row["path"]).suffix == ".xml":
                 historical[row["path"]] = row["sha256"]
     counts = Counter()
     seeds = set()
