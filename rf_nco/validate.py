@@ -28,10 +28,14 @@ class RouteCheck:
     service_h: float
     charge_h: float
     departure_kwh: tuple[float, ...]
+    wait_h: float = 0.0
+    arrival_h: tuple[float, ...] = ()
+    departure_h: tuple[float, ...] = ()
+    arrival_kwh: tuple[float, ...] = ()
 
     @property
     def duration_h(self):
-        return fsum((self.travel_h, self.service_h, self.charge_h))
+        return fsum((self.travel_h, self.service_h, self.charge_h, self.wait_h))
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +48,7 @@ class SolutionCheck:
     vehicle_cost_h: float
     objective_h: float
     literature_h: float | None
+    wait_h: float = 0.0
 
 
 def _simulate(instance, stops, order, *, closed):
@@ -54,6 +59,8 @@ def _simulate(instance, stops, order, *, closed):
         raise InvalidPlan("A nonempty prefix must start at depot 0")
     soc = instance.battery_kwh
     travel, service, charging, departures, customers = [], [], [], [], []
+    waiting, arrival_h, departure_h, arrival_kwh = [], [], [], []
+    elapsed = 0.0
     for i, stop in enumerate(stops):
         node = stop.node
         if type(node) is not int or not 0 <= node < len(instance.nodes):
@@ -69,21 +76,33 @@ def _simulate(instance, stops, order, *, closed):
         if i:
             previous = stops[i - 1].node
             travel.append(instance.travel_h[previous][node])
+            elapsed += travel[-1]
             soc -= instance.energy_kwh[previous][node]
             if soc < -ENERGY_TOL_KWH:
                 raise InvalidPlan(f"Negative arrival charge at node {node}")
             soc = max(0.0, soc)
+        arrival_h.append(elapsed)
+        arrival_kwh.append(soc)
         if point.kind == Kind.CUSTOMER:
             customers.append(node)
             service.append(point.service_h)
+            if point.window_h is not None:
+                a, b = point.window_h
+                if elapsed > b + TIME_TOL_H:
+                    raise InvalidPlan(f"Missed service-start deadline at customer {node}")
+                waiting.append(max(0.0, a - elapsed))
+                elapsed = max(a, elapsed)
+            elapsed += point.service_h
         if quantity:
             charged = soc + quantity
             if charged > instance.battery_kwh + ENERGY_TOL_KWH:
                 raise InvalidPlan(f"Battery over capacity at station {node}")
             charged = min(charged, instance.battery_kwh)
             charging.append(point.curve.time_at(charged) - point.curve.time_at(soc))
+            elapsed += charging[-1]
             soc = charged
         departures.append(soc)
+        departure_h.append(elapsed)
     if not customers or len(customers) != len(set(customers)):
         raise InvalidPlan("A route must serve distinct customers")
     if order is not None and tuple(customers) != tuple(order):
@@ -91,7 +110,8 @@ def _simulate(instance, stops, order, *, closed):
     payload = fsum(instance.nodes[c].demand_kg for c in customers)
     if payload > instance.payload_kg:
         raise InvalidPlan("Payload capacity exceeded")
-    checked = RouteCheck(tuple(customers), payload, fsum(travel), fsum(service), fsum(charging), tuple(departures))
+    checked = RouteCheck(tuple(customers), payload, fsum(travel), fsum(service), fsum(charging), tuple(departures),
+                         fsum(waiting), tuple(arrival_h), tuple(departure_h), tuple(arrival_kwh))
     if checked.duration_h > instance.horizon_h + TIME_TOL_H:
         raise InvalidPlan("Route horizon exceeded")
     return checked
@@ -107,13 +127,16 @@ def validate_prefix(instance: Instance, stops, *, order=None):
 
 def validate_solution(instance: Instance, routes):
     checked = tuple(validate_route(instance, route) for route in routes)
+    if instance.fleet_limit is not None and len(checked) > instance.fleet_limit:
+        raise InvalidPlan("Fleet limit exceeded")
     covered = sorted(customer for route in checked for customer in route.customers)
     if covered != list(instance.customers):
         raise InvalidPlan("Complete solution must serve every customer exactly once")
     travel = fsum(r.travel_h for r in checked)
     service = fsum(r.service_h for r in checked)
     charge = fsum(r.charge_h for r in checked)
-    duration = fsum((travel, service, charge))
+    wait = fsum(r.wait_h for r in checked)
+    duration = fsum((travel, service, charge, wait))
     penalty = len(checked) * instance.vehicle_cost_h
     literature = fsum((travel, charge)) if instance.mode == "montoya" else None
-    return SolutionCheck(checked, travel, service, charge, duration, penalty, duration + penalty, literature)
+    return SolutionCheck(checked, travel, service, charge, duration, penalty, duration + penalty, literature, wait)

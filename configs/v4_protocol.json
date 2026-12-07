@@ -1,0 +1,41 @@
+{
+  "version": "dc-rf-v4-2026-12-07",
+  "starting_revision": "6f29f0f7f10d7e17474cebd4cf1115e41b5d78ae",
+  "specification_sha256": "83f3a6a5bf0399391c9933ec8a6cbe6825ff989f6bd5e4394ebdc3238d1e298f",
+  "primary_population": "synthetic, tight service windows, tight fleet, high ex-ante charging, all registered learning sizes",
+  "objective": {"fixed_start_h": 0.0, "vehicle_penalty_h": 0.5, "closed_components": ["travel_h", "service_h", "charge_h", "wait_h"]},
+  "splits": {
+    "tiny": {"seed": 840000000, "sizes": [3, 4, 5, 6, 7, 8, 9], "count": 60},
+    "calibration": {"seed": 840100000, "sizes": [20, 50, 100], "count": 144},
+    "training": {"seed": 840200000, "sizes": [20, 50, 100], "count": 600},
+    "validation": {"seed": 840300000, "sizes": [20, 50, 100], "count": 180},
+    "confirmation": {"seed": 840400000, "sizes": [20, 50, 100], "count": 300, "primary_count": 108, "locked": true},
+    "scaling": {"seed": 840500000, "sizes": [150, 200], "count": 60, "locked": true},
+    "stress": {"seed": 840600000, "sizes": [20, 50, 100], "count": 27}
+  },
+  "factorial": {"windows": ["wide", "tight"], "fleet": ["loose", "tight"], "energy": ["ordinary", "high"], "no_charge_every": 12},
+  "construction": {
+    "max_attempts": 8,
+    "cover_orders_per_draw": 6,
+    "nondimensional_span_ordinary": [0.35, 0.53],
+    "nondimensional_span_high": [0.64, 0.82],
+    "nominal_customers_per_route": {"tight": 8.0, "loose": 6.0},
+    "nominal_payload_fraction": {"tight": 0.78, "loose": 0.64},
+    "slack_h_each_side": {"tight": [0.15, 0.40], "wide": [0.70, 1.60]},
+    "fraction_with_windows": 0.82,
+    "stress_window_shrink": 0.30
+  },
+  "benchmark": {
+    "source_doi": "10.17632/h3mrm5dhxw.1",
+    "mirror_revision": "ac2fc7d9c388424475e2f79d32f0a65b5d7bcdf3",
+    "source_scale_h": 8.5,
+    "speed_kmph": 42.0,
+    "battery_kwh": 52.0,
+    "sizes": [25, 50, 100],
+    "minimum_count": 60,
+    "locked": true
+  },
+  "calibration": {"wall_s": {"20": 1.0, "50": 2.5, "100": 5.0}, "prefixes_per_instance": 4, "relative_soc_delta": 0.05},
+  "stage3": {"objective_saving": 0.01, "coverage_improvement": 0.05, "coverage_tolerance": 0.02, "objective_loss_tolerance": 0.01, "bootstrap_replicates": 10000},
+  "identification": "Only calibration and training/design partitions may produce tuning outcomes. All related benchmark projections share their source group. Generating certificates are not training targets or decoder inputs."
+}

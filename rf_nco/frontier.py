@@ -100,6 +100,21 @@ def _travel(pieces, energy, duration, node, horizon):
     return tuple(arrivals)
 
 
+def _service(pieces, earliest, service):
+    """Map an already deadline-filtered arrival envelope through waiting and service."""
+    result = []
+    for p in pieces:
+        if p.time_lo < earliest < p.time_hi:
+            cross = p.lo + (p.hi - p.lo) * ((earliest - p.time_lo) / (p.time_hi - p.time_lo))
+            if p.lo < cross < p.hi:
+                result.append(Piece(p.lo, cross, earliest + service, earliest + service, p.trace))
+                result.append(Piece(cross, p.hi, earliest + service, p.time_hi + service, p.trace))
+                continue
+        result.append(Piece(p.lo, p.hi, max(earliest, p.time_lo) + service,
+                            max(earliest, p.time_hi) + service, p.trace))
+    return tuple(result)
+
+
 def _charge(pieces, curve, horizon):
     # On an affine interval of V(x)-F(x) its minimum over x<=y is at
     # a fixed endpoint or x=y. The latter is already one of the input pieces.
@@ -137,6 +152,7 @@ class FrontierEngine:
         self.fingerprint = instance.fingerprint()
         self.cache_capacity = cache_capacity
         self._cache = OrderedDict()
+        self._closed = OrderedDict()
         self._horizon = instance.horizon_h + TIME_TOL_H
         self._station_arcs = tuple(tuple(s for s in instance.stations if s != i
                                          and instance.energy_kwh[i][s] <= instance.battery_kwh
@@ -195,6 +211,58 @@ class FrontierEngine:
             return FixedOrderResult(Status.ERROR, reason="Frontier duration and independent simulator disagree")
         return FixedOrderResult(Status.FEASIBLE, stops, checked.duration_h)
 
+    def solve(self, order, *, deadline=None):
+        """Find minimum-duration closure for a fixed customer order."""
+        order = tuple(order)
+        i = self.instance
+        if not order or len(order) != len(set(order)) or not set(order) <= set(i.customers):
+            return FixedOrderResult(Status.ERROR, reason="Expected distinct valid customers")
+        if deadline is not None and perf_counter() >= deadline:
+            return FixedOrderResult(Status.TIMEOUT, reason="Fixed-order deadline")
+        if order in self._closed:
+            self._closed.move_to_end(order)
+            return self._closed[order]
+        result = self._solve(order, deadline)
+        if self.cache_capacity and result.status in (Status.FEASIBLE, Status.PROVEN_INFEASIBLE):
+            self._closed[order] = result
+            if len(self._closed) > self.cache_capacity:
+                self._closed.popitem(last=False)
+        return result
+
+    def lower_bound(self, order):
+        """Earliest direct schedule, ignoring battery and retaining hard windows."""
+        i = self.instance
+        elapsed = 0.0
+        source = 0
+        for target in (*order, 0):
+            node = i.nodes[target]
+            elapsed += i.travel_h[source][target]
+            if node.window_h is not None:
+                a, b = node.window_h
+                if elapsed > b + TIME_TOL_H:
+                    return inf
+                elapsed = max(a, elapsed)
+            elapsed += node.service_h
+            source = target
+        return elapsed
+
+    def _solve(self, order, deadline):
+        i = self.instance
+        if fsum(i.nodes[j].demand_kg for j in order) > i.payload_kg or self.lower_bound(order) > self._horizon:
+            return FixedOrderResult(Status.PROVEN_INFEASIBLE, reason="Capacity or direct clock bound")
+        direct = (0, *order, 0)
+        if fsum(i.energy_kwh[a][b] for a, b in zip(direct, direct[1:])) <= i.battery_kwh:
+            stops = tuple(Stop(j) for j in direct)
+            check = validate_route(i, stops, order=order)
+            return FixedOrderResult(Status.FEASIBLE, stops, check.duration_h)
+        frontier = self.initial_frontier()
+        for customer in order:
+            appended = self.extend(frontier, customer, deadline=deadline)
+            if appended.status != Status.FEASIBLE:
+                return FixedOrderResult(appended.status, reason=appended.reason)
+            frontier = appended.frontier
+        return self.close(frontier, deadline=deadline)
+
     def _verify_open(self, stops, elapsed, threshold, *, order=None):
         checked = validate_prefix(self.instance, stops, order=order)
         if abs(checked.duration_h - elapsed) > TIME_TOL_H or checked.departure_kwh[-1] + ENERGY_TOL_KWH < threshold:
@@ -206,14 +274,22 @@ class FrontierEngine:
         if deadline is not None and perf_counter() >= deadline:
             return (), FrontierCounters(), True
 
+        node = instance.nodes[target]
+        opening, latest = node.window_h if node.window_h is not None else (0.0, self._horizon)
+        arrival_bound = min(latest + TIME_TOL_H, self._horizon - node.service_h)
+
         def travel(pieces, a, b, horizon=None):
-            return _travel(pieces, instance.energy_kwh[a][b], instance.travel_h[a][b] + instance.nodes[b].service_h,
+            energy, time = instance.energy_kwh[a][b], instance.travel_h[a][b]
+            if b == target and node.window_h is not None:
+                return _service(_travel(pieces, energy, time, b, arrival_bound), opening, node.service_h)
+            return _travel(pieces, energy, time + instance.nodes[b].service_h,
                            b, self._horizon if horizon is None else horizon)
 
         result = travel(frontier.pieces, source, target)
         relaxations, updates, peak = 1, 0, len(result)
-        earliest = frontier.minimum_time(0.0) + instance.travel_h[source][target] + instance.nodes[target].service_h
-        if earliest > self._horizon:
+        arrival = frontier.minimum_time(0.0) + instance.travel_h[source][target]
+        earliest = max(opening, arrival) + node.service_h
+        if arrival > arrival_bound or earliest > self._horizon:
             return (), FrontierCounters(relaxations, updates, peak), False
         if target == 0 and result and _pwl.at(result, 0.0).at(0.0) == earliest:
             return result, FrontierCounters(relaxations, updates, peak), False
@@ -225,7 +301,7 @@ class FrontierEngine:
             nonlocal relaxations, updates, peak
             for station in self._station_arcs[origin]:
                 relaxations += 1
-                remaining_h = self._horizon - instance.travel_h[station][target] - instance.nodes[target].service_h
+                remaining_h = arrival_bound - instance.travel_h[station][target]
                 incoming = travel(pieces, origin, station, remaining_h)
                 combined, changed = _pwl.overlay(arrivals.get(station, ()), incoming)
                 if changed:

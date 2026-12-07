@@ -56,6 +56,7 @@ class Node:
     demand_kg: float = 0.0
     service_h: float = 0.0
     curve: Curve | None = None
+    window_h: tuple[float, float] | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "kind", Kind(self.kind))
@@ -67,6 +68,14 @@ class Node:
             raise ValueError("Demand and service belong to customers")
         if (self.kind == Kind.STATION) != isinstance(self.curve, Curve):
             raise ValueError("A charging curve is required exactly at a station")
+        if self.window_h is not None:
+            bounds = tuple(self.window_h)
+            if self.kind != Kind.CUSTOMER or len(bounds) != 2:
+                raise ValueError("Only customers may have a pair of service-start bounds")
+            a, b = bounds
+            if not isfinite(a) or not isfinite(b) or not 0 <= a <= b:
+                raise ValueError("A service-start window must satisfy 0 <= earliest <= latest")
+            object.__setattr__(self, "window_h", bounds)
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,6 +125,7 @@ class Instance:
     vehicle_cost_h: float
     mode: str
     euclidean: Euclidean | None = None
+    fleet_limit: int | None = None
     customers: tuple[int, ...] = field(init=False)
     stations: tuple[int, ...] = field(init=False)
 
@@ -133,10 +143,13 @@ class Instance:
         stations = tuple(i for i, n in enumerate(nodes) if n.kind == Kind.STATION)
         if not customers:
             raise ValueError("At least one customer is required")
+        if self.fleet_limit is not None and (type(self.fleet_limit) is not int or self.fleet_limit < 1):
+            raise ValueError("A fleet limit must be a positive integer")
         if any(nodes[i].curve.energy_kwh[-1] != self.battery_kwh for i in stations):
             raise ValueError("Every curve must span exactly to battery capacity")
-        if self.mode == "montoya" and (self.vehicle_cost_h or any(nodes[i].demand_kg for i in customers)):
-            raise ValueError("Original Montoya mode requires zero demands and vehicle cost")
+        if self.mode == "montoya" and (self.vehicle_cost_h or self.fleet_limit is not None or
+                                        any(nodes[i].demand_kg or nodes[i].window_h for i in customers)):
+            raise ValueError("Original Montoya mode requires its unlimited fleet and zero demands and vehicle cost")
         object.__setattr__(self, "customers", customers)
         object.__setattr__(self, "stations", stations)
         travel = _matrix(self.travel_h, len(nodes), positive=True)
@@ -159,17 +172,20 @@ class Instance:
 
     @classmethod
     def from_points(cls, name, nodes, *, physics, battery_kwh, payload_kg, horizon_h,
-                    vehicle_cost_h=0.5, mode="synthetic"):
+                    vehicle_cost_h=0.5, mode="synthetic", fleet_limit=None):
         nodes = tuple(nodes)
         travel, energy = physics.matrices(nodes)
         return cls(name, nodes, travel, energy, battery_kwh, payload_kg, horizon_h,
-                   vehicle_cost_h, mode, physics)
+                   vehicle_cost_h, mode, physics, fleet_limit)
 
     def fingerprint(self):
         """Hash physical and economic inputs independently of file paths and case names."""
         metadata = [self.battery_kwh, self.payload_kg, self.horizon_h, self.vehicle_cost_h,
                     [(n.kind, n.x_km, n.y_km, n.demand_kg, n.service_h,
                       None if n.curve is None else (n.curve.energy_kwh, n.curve.cumulative_h)) for n in self.nodes]]
+        windows = [n.window_h for n in self.nodes]
+        if self.fleet_limit is not None or any(windows):
+            metadata.append([self.fleet_limit, windows])
         checksum = sha256(json.dumps(metadata, separators=(",", ":"), allow_nan=False).encode())
         pack = Struct(f"!{len(self.nodes)}d").pack
         for matrix in (self.travel_h, self.energy_kwh):

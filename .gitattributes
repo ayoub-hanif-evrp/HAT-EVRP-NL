@@ -10,3 +10,9 @@ results/v3/**/*.log text eol=lf
 results/v3/**/*.csv text eol=lf
 results/v3/**/*.txt text eol=lf
 prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md -text
+prompts/RF_NCO_V4_RESEARCH_EXECUTION_PROMPT.md -text
+configs/v4*.json text eol=lf
+data/v4/**/* -text
+results/v4/**/*.json -text
+results/v4/**/*.jsonl -text
+results/v4/**/*.csv text eol=lf
