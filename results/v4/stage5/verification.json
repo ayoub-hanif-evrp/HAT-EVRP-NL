@@ -1,0 +1,22 @@
+{
+  "protocol_outcome": "Stage 3 negative actual-learning gate; Stage 4 not run",
+  "repository_branch": "main",
+  "pinned_source_commit_for_stage3": "9effec305da8b5e2828cc44a76bf776ca296c522",
+  "stage3_raw_artifact_sha_matches": 152,
+  "stage3_csv_normalized_sha_matches": 6,
+  "stage3_frozen_script_sha_matches": 22,
+  "reproduced_tables": [
+    "analysis.jsonl",
+    "paired.csv",
+    "coverage_runtime.csv"
+  ],
+  "local_clean_windows_tests_passed": 26,
+  "pinned_core_clean_wheel_install_and_pip_check": "PASS",
+  "remote_ci_run": "NOT_RUN_FOR_V4",
+  "installed_exact_frontier_smoke": "PASS",
+  "installed_montoya_xml_parsed": 120,
+  "bundled_models_loaded_and_independently_checked": 9,
+  "retired_files_with_verified_history": 14,
+  "duplicate_working_checkpoints_archived": 27,
+  "stage5_reporting_tool_sha256": "a8b9766bcb649801b261a1c7090e3c3cf1a7fb3955dc4dc53196e9d8039c87a8"
+}

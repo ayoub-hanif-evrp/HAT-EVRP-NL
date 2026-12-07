@@ -132,6 +132,8 @@ def tables(args):
     checked = Counter()
     audited_prefixes = Counter()
     for shard in sorted(args.root.glob(f"{args.prefix}*")):
+        if not shard.name.removeprefix(args.prefix).isdigit():
+            continue
         if not (shard/"complete").is_file():
             raise ValueError(f"Incomplete evaluation shard: {shard}")
         probes.extend(rows(shard/"actions.jsonl"))

@@ -2,7 +2,7 @@
 
 V4 studies whether learned customer-specific queries of a continuous battery–time frontier help electric vehicle routing under hard time windows and a limited fleet. The active study is defined by the [V4 specification](prompts/RF_NCO_V4_RESEARCH_EXECUTION_PROMPT.md), [problem contract](docs/v4_problem_and_gap.md) and [progress ledger](docs/v4_progress.md).
 
-The preceding V3 nonlearning study is recoverable at `6f29f0f7f10d7e17474cebd4cf1115e41b5d78ae`. [V3 development report](paper/development_report.md) · [Recovery index](docs/v4_archive.md)
+V4 ran all three matched neural policies through training and validation. The frozen primary gate missed, so locked confirmation stayed unopened. [V4 technical manuscript](paper/v4_development_report.md) · [Pilot report](docs/v4_stage3_report.md) · [Reproduction and closeout](docs/v4_stage5_report.md)
 
 ## Run the verification
 
@@ -19,29 +19,20 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\rf-nco.exe verify-montoya dataset/montoya-et-al-2017
 ```
 
-The optional CPU tensor smoke test uses the separate lock and exercises a forward and backward pass. It complements the independently validated routing smoke.
+The CPU learning environment uses a separate lock. Use it to exercise the policy tests and reproduce the corrected development comparison from the saved schedules.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r configs/v3/requirements-learning-cpu.txt
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\rf-nco.exe smoke --learning-dependency
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_v4_policy.py -q
+.\.venv\Scripts\python.exe -m experiments.v4_pilot_report --scope cpu --root results/v4/stage3 --prefix corrected_ --output reproduced-v4
 ```
 
 ## Research records
 
-- [Problem definition and proofs](docs/problem.md)
-- [Prior-art matrix](docs/literature_matrix.md) and [research gap](docs/research_gap.md)
-- [Data provenance and frozen splits](docs/data_provenance.md)
-- [Stage 1 report](docs/stage_01_report.md) and [decision log](docs/DECISIONS.md)
-- [Continuous frontier proof](docs/frontier_math.md), [Stage 2 report](docs/stage_02_report.md) and [final review](docs/final_review.md)
-- [Independent closeout audit](results/v3/stage5/independent_audit.json) and [reproduction commands](paper/reproducibility.md)
-- [Historical archive and recovery](archive_manifest.json)
+- [V4 data and difficulty](docs/v4_stage1_report.md), [exact transition validation](docs/v4_stage2_report.md) and [decisions](docs/v4_decision_log.md)
+- [V4 fitted weights](results/v4/stage3/checkpoint_manifest.json) and [experiment manifest](results/v4/stage3/run_manifest.json)
+- [V3 development report](paper/development_report.md) and [historical recovery](docs/v4_archive.md). The preceding nonlearning study is reproducible at `6f29f0f7f10d7e17474cebd4cf1115e41b5d78ae`.
 
-On the recorded Python version, reproduce the input descriptors and development exposure audit into new output directories.
-
-```powershell
-.\.venv\Scripts\python.exe -m experiments.build_data_v3 --output .rf-nco-scratch/replay-data
-.\.venv\Scripts\python.exe -m experiments.stage1_audit --manifests .rf-nco-scratch/replay-data exposure --output .rf-nco-scratch/replay-exposure
-```
-
-The confirmation protocol controls access to labels and objectives for locked suites. Original Montoya scoring uses travel plus charging. The primary objective also records service and adds the frozen per-vehicle penalty. See the data provenance for attribution and source terms.
+Original Montoya scores use travel plus charging. V4 uses summed travel, service, charging and waiting with a per-vehicle penalty. The [V4 problem and data sources](docs/v4_problem_and_gap.md) document the objective and source attribution.

@@ -1,0 +1,29 @@
+{
+  "previous_revision": "6f29f0f7f10d7e17474cebd4cf1115e41b5d78ae",
+  "local_archive": ".rf-nco-scratch/v4-v3-retired.zip",
+  "archive_sha256": "6b9b92d9490b0be26424b5217ac3984821906c49e4cb488df43fa122d23fa043",
+  "checked_paths": {
+    "experiments/archive_stage1.py": "c1d7d65061bd33d72cf07ee8c360303983e54d85024eddda67fe532aa9353389",
+    "experiments/build_data_v3.py": "cb28ae277e354506a6e0ffab783f81adb8232f5e4a4cd77638032519e90a7ebf",
+    "experiments/closeout_audit.py": "62540b91b6bf6092b7de46083861387351af455c63a97247f729f02b387467dd",
+    "experiments/stage1_audit.py": "18060d5592d9938d12a3e644eca2648493cb55025c746a3e8e0a39fe1cdbd1ab",
+    "experiments/stage2_commitment.py": "799a6fd1476c470505abf3ebd44aafe3c724c82a5652821b262b4e85b600863c",
+    "experiments/stage2_correction_data.py": "94d7cad6eede709f4f04fecabad65b4ef8f5394d7070bd75996a164f0db7f06a",
+    "experiments/stage2_correctness.py": "bb5c876efd19d6886d8b576445223ab085431d1250217b00a5b6983cf48d467b",
+    "experiments/stage2_diagnostic.py": "2934e32f4a6e3b3afbb8bb9bea058896e97c55922a76d3885de3c39b065c4f8c",
+    "experiments/stage2_frontier_figure.py": "cf7accfe58f6ea81a22431cb7c2af3ec0fc9e8b864f590f8dd6422e71b63c17a",
+    "experiments/stage2_gate.py": "50612a06f695031697159704dc10b4f7b3a48d811b8df694d2eb859ebba00ad1",
+    "experiments/stage2_profile.py": "a20bc4f70fe05235e4e3ca2ecd022fc6d4445394c29618853cbefcb0718039e4",
+    "experiments/stage2_tiny.py": "6dfa89fb7880bce89bc23541469cafd28488ef1bd17c72085863e2d2b7b5eccf",
+    "rf_nco/_legacy/bounds.py": "216669e20da4c8746264f65ef51d33b31feca38ea25f74359e6d5c3236034811",
+    "rf_nco/_legacy/classical.py": "120cff4224042560d0120954a52d36e47f8f73498528a283d54c71a602e0f3d5"
+  },
+  "dependencies_kept": [
+    "experiments/continuous_reference.py",
+    "rf_nco/_legacy/moves.py",
+    "rf_nco/_legacy/charging.py",
+    "rf_nco/_legacy/data.py",
+    "rf_nco/_legacy/export.py"
+  ],
+  "historical_results_retained": true
+}
