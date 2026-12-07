@@ -1,0 +1,14 @@
+{
+  "split": "confirmation",
+  "counts": {
+    "unresolved_draw": 138,
+    "WITNESSED": 295,
+    "unresolved_instance": 5
+  },
+  "wall_s": 5.321526700019604,
+  "protocol_sha256": "c8b6e9ad65d51ce202cd5923b79d65ab9cf805a0247211f93be3c44bc9af82e7",
+  "outputs": {
+    "draws.jsonl": "8e324668f2c8e32b61f5ce4b17e07cb0559bf86a9b75a530b229d6be1bbe626f",
+    "instances.jsonl": "876a931ac40ed9eb9568a6a6f599579d0e1dc856352861c4dbb176646f3624f8"
+  }
+}

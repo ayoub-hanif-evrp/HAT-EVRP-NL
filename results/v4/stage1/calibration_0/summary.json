@@ -1,0 +1,13 @@
+{
+  "stats": {
+    "FEASIBLE": 28,
+    "UNKNOWN": 8
+  },
+  "calibration_only": true,
+  "wall_s": 50.50582890000078,
+  "protocol_sha256": "c8b6e9ad65d51ce202cd5923b79d65ab9cf805a0247211f93be3c44bc9af82e7",
+  "outputs": {
+    "exposure.csv": "c25306976d2678738066cf0ecb52892abda2c76bc4acf1a5a410238b6e3fee59",
+    "runs.jsonl": "e08c92f7b4a9a13846fe05c7a702780e1c0bacecbec336f603b58136f2cfc908"
+  }
+}

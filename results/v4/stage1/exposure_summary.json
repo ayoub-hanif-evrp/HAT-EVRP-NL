@@ -1,0 +1,102 @@
+{
+  "ordinary": {
+    "cases": 72,
+    "statuses": {
+      "FEASIBLE": 64,
+      "UNKNOWN": 8
+    },
+    "means_on_cover": {
+      "charged_route_fraction": 0.029947916666666664,
+      "charge_share_objective": 0.0008610302904145909,
+      "station_visits": 0.109375,
+      "energy_added_over_initial": 0.005281020870228805,
+      "taper_charge_share": 0.0006739226911952772,
+      "vehicles_per_K": 0.8739379620583665,
+      "payload_utilization": 0.6447039038790889,
+      "workday_utilization": 0.4226987541966138,
+      "wait_h": 0.058632877187856015,
+      "window_slack_mean_h": 0.6818061081688572,
+      "customers_per_route": 6.879689958734077,
+      "unlimited_battery_route_duration_gain_h": 0.028565389769535238
+    },
+    "direct_route_battery_conflict": 6,
+    "sampled_prefixes": 256,
+    "soc_tradeoff_prefixes": 105,
+    "window_trial_recoveries": 0
+  },
+  "high": {
+    "cases": 60,
+    "statuses": {
+      "FEASIBLE": 50,
+      "UNKNOWN": 10
+    },
+    "means_on_cover": {
+      "charged_route_fraction": 0.27811088618983354,
+      "charge_share_objective": 0.012056853517620468,
+      "station_visits": 2.02,
+      "energy_added_over_initial": 0.06275049624492485,
+      "taper_charge_share": 0.040910804015992674,
+      "vehicles_per_K": 0.8568081109636837,
+      "payload_utilization": 0.6725489984184021,
+      "workday_utilization": 0.5380614355175269,
+      "wait_h": 0.3425840826106455,
+      "window_slack_mean_h": 0.6562692224385194,
+      "customers_per_route": 6.341183142622771,
+      "unlimited_battery_route_duration_gain_h": 0.4757746317569825
+    },
+    "direct_route_battery_conflict": 89,
+    "sampled_prefixes": 200,
+    "soc_tradeoff_prefixes": 91,
+    "window_trial_recoveries": 2
+  },
+  "primary": {
+    "cases": 12,
+    "statuses": {
+      "FEASIBLE": 8,
+      "UNKNOWN": 4
+    },
+    "means_on_cover": {
+      "charged_route_fraction": 0.3966517857142857,
+      "charge_share_objective": 0.019418893234143527,
+      "station_visits": 1.875,
+      "energy_added_over_initial": 0.09537140760454905,
+      "taper_charge_share": 0.06441602162761056,
+      "vehicles_per_K": 0.9729102167182663,
+      "payload_utilization": 0.6737911051567937,
+      "workday_utilization": 0.5626963132360067,
+      "wait_h": 0.4909905568366167,
+      "window_slack_mean_h": 0.2858963987452608,
+      "customers_per_route": 5.9315476190476195,
+      "unlimited_battery_route_duration_gain_h": 0.3422284487518632
+    },
+    "direct_route_battery_conflict": 15,
+    "sampled_prefixes": 32,
+    "soc_tradeoff_prefixes": 14,
+    "window_trial_recoveries": 0
+  },
+  "no_charge": {
+    "cases": 12,
+    "statuses": {
+      "FEASIBLE": 11,
+      "UNKNOWN": 1
+    },
+    "means_on_cover": {
+      "charged_route_fraction": 0.0,
+      "charge_share_objective": 0.0,
+      "station_visits": 0,
+      "energy_added_over_initial": 0.0,
+      "taper_charge_share": 0.0,
+      "vehicles_per_K": 0.8835497835497835,
+      "payload_utilization": 0.7863018134223202,
+      "workday_utilization": 0.503007749006319,
+      "wait_h": 0.007795135167940851,
+      "window_slack_mean_h": 0.6390970753831973,
+      "customers_per_route": 7.234848484848485,
+      "unlimited_battery_route_duration_gain_h": 7.266914343001025e-16
+    },
+    "direct_route_battery_conflict": 0,
+    "sampled_prefixes": 44,
+    "soc_tradeoff_prefixes": 20,
+    "window_trial_recoveries": 0
+  }
+}

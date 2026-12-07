@@ -1,0 +1,84 @@
+{
+  "splits": {
+    "calibration": {
+      "counts": {
+        "WITNESSED": 144
+      },
+      "primary": 12,
+      "primary_witnessed": 12,
+      "sha256": "48df7a0b46f034e9f790a121258a1d3d86011a1fb103d677c624fcba3671330f"
+    },
+    "confirmation": {
+      "counts": {
+        "WITNESSED": 295,
+        "UNKNOWN": 5
+      },
+      "primary": 108,
+      "primary_witnessed": 103,
+      "sha256": "876a931ac40ed9eb9568a6a6f599579d0e1dc856352861c4dbb176646f3624f8"
+    },
+    "confirmation_reserve": {
+      "counts": {
+        "WITNESSED": 12
+      },
+      "primary": 6,
+      "primary_witnessed": 6,
+      "sha256": "a6bb4c83d184490eba08d319d50a1dc570c32c5c7c99396af0a19cc7b2d77fed"
+    },
+    "scaling": {
+      "counts": {
+        "WITNESSED": 59,
+        "UNKNOWN": 1
+      },
+      "primary": 4,
+      "primary_witnessed": 4,
+      "sha256": "a515024764a647f812faf75a1254abb7aa6d4b76018191b876398c26d7350342"
+    },
+    "stress": {
+      "counts": {
+        "UNKNOWN": 27
+      },
+      "primary": 3,
+      "primary_witnessed": 0,
+      "sha256": "6d08903cc1451f046edc12276195ff9a2c3b175888c536506d12fbf8ca4e137d"
+    },
+    "tiny": {
+      "counts": {
+        "WITNESSED": 59,
+        "UNKNOWN": 1
+      },
+      "primary": 7,
+      "primary_witnessed": 6,
+      "sha256": "42c7ba75964e6e6bc5e3cbdf939038ee0e4bac7ea09c17a1a55741cce4585025"
+    },
+    "training": {
+      "counts": {
+        "WITNESSED": 599,
+        "UNKNOWN": 1
+      },
+      "primary": 51,
+      "primary_witnessed": 51,
+      "sha256": "31a8579049849cf493dbd3ee184130ffd51fe9d29e57cf83632fee8ad7632987"
+    },
+    "training_reserve": {
+      "counts": {
+        "WITNESSED": 3
+      },
+      "primary": 0,
+      "primary_witnessed": 0,
+      "sha256": "47089abf539382b5768f38c6e66a5f83dcd315655adbc8f1982a8226e0e5e835"
+    },
+    "validation": {
+      "counts": {
+        "WITNESSED": 180
+      },
+      "primary": 15,
+      "primary_witnessed": 15,
+      "sha256": "75ba20aee6ee905ac34be2b6a153f676f3e88a227396008952ad925811581a9b"
+    }
+  },
+  "distinct_ids": 1386,
+  "distinct_accepted_geometries": 1378,
+  "checked_against_prior_v3": 6448,
+  "raw_unknown_designs_reconstructed": 8
+}

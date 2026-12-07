@@ -1,0 +1,56 @@
+{
+  "revision": "6f29f0f7f10d7e17474cebd4cf1115e41b5d78ae",
+  "method": "git archive of the immutable detached V3 tree; matched canonical blobs, allowing Windows CRLF for text only",
+  "files": {
+    "experiments/stage2_diagnostic.py": {
+      "canonical_sha256": "2934e32f4a6e3b3afbb8bb9bea058896e97c55922a76d3885de3c39b065c4f8c",
+      "restored_sha256": "2934e32f4a6e3b3afbb8bb9bea058896e97c55922a76d3885de3c39b065c4f8c",
+      "exact_bytes": true
+    },
+    "paper/development_report.md": {
+      "canonical_sha256": "5c083f5cdb77246aec0c4f822451863a75a2b5ce4b48d7703de01d86edb1231d",
+      "restored_sha256": "d12c55e91786145144759c7d0abf2cf2d898796fa7fc11786bfa81a96aaafc97",
+      "exact_bytes": false
+    },
+    "results/v3/stage2/diagnostic_corrected_0/diagnostic.jsonl": {
+      "canonical_sha256": "f9c651437c51322c7eadcad04085dd01b1f915e8c800d64a7d61d80a98dd382a",
+      "restored_sha256": "f9c651437c51322c7eadcad04085dd01b1f915e8c800d64a7d61d80a98dd382a",
+      "exact_bytes": true
+    },
+    "results/v3/stage2/diagnostic_corrected_120/diagnostic.jsonl": {
+      "canonical_sha256": "e57714cb22db57ce458da4763bd1fbb4d7ff79c8b9a077ec07c91ccc48a7cde7",
+      "restored_sha256": "e57714cb22db57ce458da4763bd1fbb4d7ff79c8b9a077ec07c91ccc48a7cde7",
+      "exact_bytes": true
+    },
+    "results/v3/stage2/diagnostic_corrected_40/diagnostic.jsonl": {
+      "canonical_sha256": "a38e444f051d89525c5e137949ff887a6e5fee21f039cfe473198995317cbfe9",
+      "restored_sha256": "a38e444f051d89525c5e137949ff887a6e5fee21f039cfe473198995317cbfe9",
+      "exact_bytes": true
+    },
+    "results/v3/stage2/diagnostic_corrected_80/diagnostic.jsonl": {
+      "canonical_sha256": "7de96b10e351292fb36330bebe64e5c0feb3b9af7cc68ec585d0514fd0624dde",
+      "restored_sha256": "7de96b10e351292fb36330bebe64e5c0feb3b9af7cc68ec585d0514fd0624dde",
+      "exact_bytes": true
+    },
+    "results/v3/stage2/diagnostic_final_gate/gate.json": {
+      "canonical_sha256": "adb7efda8f8f5933aef4866fd499c63763bfdb2eca5a180803154163c871ac6f",
+      "restored_sha256": "adb7efda8f8f5933aef4866fd499c63763bfdb2eca5a180803154163c871ac6f",
+      "exact_bytes": true
+    },
+    "results/v3/stage2/diagnostic_initial_gate/gate.json": {
+      "canonical_sha256": "cdd0cb64e22f65ff404a46b0c2f7648a93995f6c79c579be513a272273eb14df",
+      "restored_sha256": "cdd0cb64e22f65ff404a46b0c2f7648a93995f6c79c579be513a272273eb14df",
+      "exact_bytes": true
+    },
+    "results/v3/stage5/independent_audit.json": {
+      "canonical_sha256": "f395d368faa69ecf57873da535d73b13283d8e5355210f58c7f1d55913baf1ed",
+      "restored_sha256": "f395d368faa69ecf57873da535d73b13283d8e5355210f58c7f1d55913baf1ed",
+      "exact_bytes": true
+    },
+    "rf_nco/frontier.py": {
+      "canonical_sha256": "141b315e8f8a5251a7f5e7655e96c394c57453a73f0d118fce0e87736e0fb7f4",
+      "restored_sha256": "141b315e8f8a5251a7f5e7655e96c394c57453a73f0d118fce0e87736e0fb7f4",
+      "exact_bytes": true
+    }
+  }
+}

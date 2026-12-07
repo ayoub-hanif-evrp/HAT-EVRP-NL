@@ -1,0 +1,11 @@
+# V4 progress
+
+| Stage | Status | Evidence |
+|---|---|---|
+| 1 | COMPLETE | Scope frozen at `37af730a47c4e20be4113caf80cecfa796005bb2`. [Problem and gap](v4_problem_and_gap.md) · [Data and calibration](v4_stage1_report.md) |
+| 2 | RUNNING | Independent time-window pricing, coverage and fleet correctness checks. |
+| 3 | NOT_RUN | Matched trainable DC-RF, N-S and N-E experiment follows mathematical validation. |
+| 4 | NOT_RUN | Confirmation inputs remain locked. |
+| 5 | NOT_RUN | Scientific closeout follows the actual learning decision. |
+
+The V4 specification SHA-256 is `83f3a6a5bf0399391c9933ec8a6cbe6825ff989f6bd5e4394ebdc3238d1e298f`. The observed start matched `6f29f0f7f10d7e17474cebd4cf1115e41b5d78ae`. The one original owner change was the untracked specification. The laboratory machine has an RTX A2000 12 GB. The available Python 3.12 Torch installation initially reported the CPU wheel. Pinned Goeke files were loaded without generating any locked performance outcomes. [Recovery index](v4_archive.md)

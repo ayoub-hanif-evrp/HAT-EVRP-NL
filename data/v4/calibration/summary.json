@@ -1,0 +1,13 @@
+{
+  "split": "calibration",
+  "counts": {
+    "WITNESSED": 144,
+    "unresolved_draw": 22
+  },
+  "wall_s": 2.2373210999940056,
+  "protocol_sha256": "c8b6e9ad65d51ce202cd5923b79d65ab9cf805a0247211f93be3c44bc9af82e7",
+  "outputs": {
+    "draws.jsonl": "1f60d0fe57b5ebdc614359c47d4a8c8212b04cdc18fe61bea520645b22fac7c6",
+    "instances.jsonl": "48df7a0b46f034e9f790a121258a1d3d86011a1fb103d677c624fcba3671330f"
+  }
+}

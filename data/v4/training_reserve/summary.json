@@ -1,0 +1,12 @@
+{
+  "split": "training_reserve",
+  "counts": {
+    "WITNESSED": 3
+  },
+  "wall_s": 0.05571399998734705,
+  "protocol_sha256": "afcb0626ebb881cc220a65d4e394fda498c0cc53a388bec82d5ff870861f9e80",
+  "outputs": {
+    "draws.jsonl": "4f6220c54067bbb93730b3d8b2a5b85863b3ec3b911fcd6831057fea57550811",
+    "instances.jsonl": "47089abf539382b5768f38c6e66a5f83dcd315655adbc8f1982a8226e0e5e835"
+  }
+}

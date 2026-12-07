@@ -1,0 +1,17 @@
+# V4 Stage 1 data and calibration
+
+The initial scope, eligibility rule, model, cohort sizes and resource constraints were frozen at `37af730a47c4e20be4113caf80cecfa796005bb2`. The reserve namespaces were frozen at `2dcafce497c3a95c956652cf23142f974f67db82` after eligibility counts and before any locked performance run. All sampled designs remain recorded and the eight exhausted initial configurations have separate unconditioned physical inputs with unknown feasibility. The core contains 602 witnessed training candidates, 180 witnessed validation instances and 307 witnessed confirmation instances. The confirmation sample includes the registered high-exposure, tight-window and tight-fleet population. Seed and geometry identities were audited against the relevant V3 manifests, and none of these new cohorts is drawn from the old studies. [Design audit](../results/v4/stage1/design_audit.json) · [Unconditioned fallback inputs](../data/v4/unresolved_draws.jsonl)
+
+The independent capped constructor returned 125 feasible covers among all 144 witness-feasible calibration inputs. The remaining 19 are unresolved under this initializer. No cover or objective came from a generating schedule. Mean fractions here are per solved instance. They are conditional on observed coverage. [Exposure CSV](../results/v4/stage1/exposure.csv) · [Exposure figure](../results/v4/stage1/exposure.pdf)
+
+| Calibration cohort | Complete covers | Mean charged routes | Mean objective share from charging | Direct route orders exceeding initial battery |
+|---|---:|---:|---:|---:|
+| No charge | 11 / 12 | 0% | 0% | 0 |
+| Ordinary | 64 / 72 | 3.0% | 0.09% | 6 |
+| High | 50 / 60 | 27.8% | 1.21% | 89 |
+
+The higher exposure is operationally visible in battery infeasibility of actual customer orders. It falls below the illustrative charge-duration and charged-route shares. The controlled design keeps the plausible battery sizes and the frozen coverage and objective criteria. The prefix probe saw two extra station-assisted deadline fits from alternate attained resources in the solved high group. The count samples four positions per cover with only direct and one-station trials, so it neither measures all deadline effects nor estimates learning performance. Establishing mathematical correctness and training the actual matched policies are the next research stages. [Detailed metrics](../results/v4/stage1/exposure_summary.json)
+
+Goeke source files, provenance and license are indexed. The 56 source families generated 168 locked derived descriptors spanning sizes 25/50/100. No published compatible objective is assumed. Geography beyond this source is deferred for the pilot. Windows and fleet assumptions, source transformations and the narrower claim relative to prior work are stated in the problem contract. The original V3 numerical suite passed all 18 tests during Stage 1, and detached evidence recovery matched the raw journals byte for byte. [Benchmark summary](../data/v4/benchmark/summary.json) · [Archive index](v4_archive.md)
+
+Reproduce generation with `python -m experiments.v4_stage1 generate --split calibration --output replay/calibration`, followed by `python -m experiments.v4_stage1 calibrate --manifest replay/calibration/instances.jsonl --shards 4 --shard 0 --output replay/calibration_0`, with shards 1–3 in separate directories. The measured summary used `python -m experiments.v4_calibration_summary` with Matplotlib. Fresh source files are identified and checksummed in `data/v4/goeke_source/`.

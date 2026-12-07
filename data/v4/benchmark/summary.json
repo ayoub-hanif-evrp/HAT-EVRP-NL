@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "n25": 56,
+    "n50": 56,
+    "n100": 56
+  },
+  "license": "CC BY-NC 3.0",
+  "source_doi": "10.17632/h3mrm5dhxw.1",
+  "mirror": "ac2fc7d9c388424475e2f79d32f0a65b5d7bcdf3",
+  "wall_s": 1.462305599998217,
+  "protocol_sha256": "c8b6e9ad65d51ce202cd5923b79d65ab9cf805a0247211f93be3c44bc9af82e7",
+  "outputs": {
+    "instances.jsonl": "2369b37b629148084ca54b05d8957ec015f4743319f4c60b3ff542119ceabcb2"
+  }
+}

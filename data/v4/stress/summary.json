@@ -1,0 +1,12 @@
+{
+  "split": "stress",
+  "counts": {
+    "UNKNOWN": 27
+  },
+  "wall_s": 0.26328929999726824,
+  "protocol_sha256": "c8b6e9ad65d51ce202cd5923b79d65ab9cf805a0247211f93be3c44bc9af82e7",
+  "outputs": {
+    "draws.jsonl": "4735742fabb4e658a390875a952137f24a31c842f0a4a653e09b0c08888fe416",
+    "instances.jsonl": "6d08903cc1451f046edc12276195ff9a2c3b175888c536506d12fbf8ca4e137d"
+  }
+}

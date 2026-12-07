@@ -1,6 +1,8 @@
 # RF-NCO research project
 
-RF-NCO studies whether an exact continuous battery–time frontier could improve customer selection for static capacitated electric vehicle routing with nonlinear charging. The implemented engine propagates continuous open states, reconstructs a closed route and verifies its charging schedule. The corrected developmental diagnostic saved **0.545%** against its strongest scalar rule on 32 high-exposure 80-customer instances (95% interval −0.297% to 1.479%). The 1% gate and its alternative regret criterion were missed. Training and locked confirmation were skipped under the [master specification](prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md). [Development report](paper/development_report.md) · [Progress ledger](docs/PROGRESS.md)
+V4 studies whether learned customer-specific queries of a continuous battery–time frontier help electric vehicle routing under hard time windows and a limited fleet. The active study is defined by the [V4 specification](prompts/RF_NCO_V4_RESEARCH_EXECUTION_PROMPT.md), [problem contract](docs/v4_problem_and_gap.md) and [progress ledger](docs/v4_progress.md).
+
+The preceding V3 nonlearning study is recoverable at `6f29f0f7f10d7e17474cebd4cf1115e41b5d78ae`. [V3 development report](paper/development_report.md) · [Recovery index](docs/v4_archive.md)
 
 ## Run the verification
 

@@ -1,0 +1,15 @@
+{
+  "split": "scaling",
+  "counts": {
+    "WITNESSED": 59,
+    "unresolved_draw": 30,
+    "unsupported_colocation": 1,
+    "unresolved_instance": 1
+  },
+  "wall_s": 8.569474399992032,
+  "protocol_sha256": "c8b6e9ad65d51ce202cd5923b79d65ab9cf805a0247211f93be3c44bc9af82e7",
+  "outputs": {
+    "draws.jsonl": "e446a102cbab2f7dc12ab93642144e51db2f76d8c7c4c2d11cc537fcd0ebb725",
+    "instances.jsonl": "a515024764a647f812faf75a1254abb7aa6d4b76018191b876398c26d7350342"
+  }
+}
