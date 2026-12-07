@@ -36,6 +36,17 @@ def cohort(split, device, conf):
     return selected
 
 
+def validation_cohort(device, conf, *, reserve=False):
+    selected = cohort("validation", device, conf)
+    if not reserve:
+        return selected
+    if device != "cpu":
+        raise ValueError("The held-back development subset is defined for the CPU pilot")
+    included = {r["id"] for r in selected}
+    sizes = conf["cpu_fallback"]["sizes"]
+    return [r for r in cohort("validation", "gpu", conf) if r["id"] not in included and r["size"] in sizes]
+
+
 def solve_teacher(i, row, conf, *, wall=None):
     start=perf_counter()
     policy=conf["teacher"]

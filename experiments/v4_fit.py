@@ -117,10 +117,10 @@ def loss_case(model, arrays, device, continuation):
     return loss, (logits[:n_warm].argmax(dim=1)==target[:n_warm].argmax(dim=1)).float().mean().item()
 
 
-def evaluate_case(instance, model, mode, conf, width):
+def evaluate_case(instance, model, mode, conf, width, *, deadline_load_bound=False):
     search = conf["decoding"]
     result, _ = decode(instance, model, mode, width=width, expansion_cap=search["expansion_cap"],
-                       wall_s=search["wall_s"][str(len(instance.customers))])
+                       wall_s=search["wall_s"][str(len(instance.customers))], deadline_load_bound=deadline_load_bound)
     return dict(id=instance.name, sha256=instance.fingerprint(), width=width, **result)
 
 

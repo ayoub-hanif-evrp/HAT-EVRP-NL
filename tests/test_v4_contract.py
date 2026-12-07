@@ -68,8 +68,10 @@ class TemporalFleetTests(unittest.TestCase):
         self.assertEqual(env.transition(root,1,deadline=perf_counter()-1).status,Status.TIMEOUT)
         first=env.transition(root,1).state
         self.assertFalse(env.actions(first))
+        self.assertFalse(env.deadline_load_allows_completion(first))
         self.assertEqual(env.transition(first,CLOSE).status,Status.PROVEN_INFEASIBLE)
         second=env.transition(root,2).state
+        self.assertTrue(env.deadline_load_allows_completion(second))
         both=env.transition(second,1).state
         self.assertTrue(env.transition(both,CLOSE).state.terminal)
         with self.assertRaisesRegex(InvalidPlan,"Fleet limit"):
@@ -77,6 +79,19 @@ class TemporalFleetTests(unittest.TestCase):
         with self.assertRaisesRegex(InvalidPlan,"Interior depot"):
             validate_route(i,(Stop(0),Stop(1),Stop(0),Stop(2),Stop(0)))
         self.assertEqual(FrontierEngine(replace(i,payload_kg=2)).solve((1,)).status,Status.PROVEN_INFEASIBLE)
+
+    def test_deadline_load_requires_enough_capacity_on_later_routes(self):
+        i = Instance.from_points("v4-residual-load", (Node(Kind.DEPOT,0,0),
+            Node(Kind.CUSTOMER,1,0,1,.3,window_h=(0,.5)),
+            Node(Kind.CUSTOMER,2,0,6,window_h=(0,.3)),
+            Node(Kind.CUSTOMER,3,0,6,window_h=(0,.35))),
+            physics=Euclidean(10,1),battery_kwh=12,payload_kg=10,horizon_h=1.5,fleet_limit=2)
+        env = Environment(i)
+        root = env.initial()
+        impossible = env.transition(root,1).state
+        self.assertFalse(env.deadline_load_allows_completion(impossible))
+        promising = env.transition(root,2).state
+        self.assertTrue(env.deadline_load_allows_completion(promising))
 
 
 if __name__=="__main__":

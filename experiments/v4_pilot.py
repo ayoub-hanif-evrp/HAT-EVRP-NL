@@ -2,15 +2,17 @@
 
 from argparse import ArgumentParser
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 import random
+from zipfile import ZipFile
 
 import torch
 
 from experiments.v4_continuations import candidates, label, teachers
 from experiments.v4_fit import evaluate_case, model_from, replay
-from experiments.v4_stage1 import FOUNDATION, PROTOCOL, new, read, write
-from experiments.v4_teacher import LEARNING, cohort, solve_teacher
+from experiments.v4_stage1 import FOUNDATION, PROTOCOL, ROOT, new, read, write
+from experiments.v4_teacher import LEARNING, cohort, solve_teacher, validation_cohort
 from rf_nco.charging import Status
 from rf_nco.decode import decode, encode
 from rf_nco.environment import Environment
@@ -20,12 +22,27 @@ from rf_nco.v4_data import restore
 
 def models(root, phase, conf, design, device, all_seeds=True):
     output = {}
+    manifest_path = root/"checkpoint_manifest.json"
+    manifest = read(manifest_path) if manifest_path.is_file() else {"checkpoints": []}
+    entries = {record["entry"]: record for record in manifest["checkpoints"]}
     for arm in MODES:
         for index in range(len(conf["seeds"]) if all_seeds else 1):
             path = root/f"{phase}_{arm}_{index}/best.pt"
             if not path.with_name("fit.json").exists():
                 raise ValueError(f"Incomplete fit: {path}")
-            output[arm, conf["seeds"][index]] = model_from(path, design, device), sha256(path.read_bytes()).hexdigest()
+            name = path.relative_to(root).as_posix()
+            if path.is_file():
+                data = path.read_bytes()
+                checksum = read(path.with_name("fit.json"))["checkpoint_sha256"]
+            elif name in entries:
+                with ZipFile(root/"inference_weights.zip") as bundle:
+                    data = bundle.read(name)
+                checksum = entries[name]["sha256"]
+            else:
+                raise FileNotFoundError(path)
+            if sha256(data).hexdigest() != checksum:
+                raise ValueError(f"Checkpoint bytes do not match the fit or release manifest: {name}")
+            output[arm, conf["seeds"][index]] = model_from(BytesIO(data), design, device), checksum
     return output
 
 
@@ -76,9 +93,12 @@ def compare(args, conf, protocol, foundation, design, device):
     source = teachers(args.root, "validation")
     variants = [(mode, seed, width) for mode, seed in fitted for width in conf["decoding"]["widths"]]
     configuration = sha256(LEARNING.read_bytes()).hexdigest()
+    correction = ROOT/"configs/v4_decoder_correction.json"
+    enabled = args.correction and read(correction)["deadline_load_bound"]
+    correction_sha = sha256(correction.read_bytes()).hexdigest() if enabled else None
     args.output.mkdir(parents=True, exist_ok=False)
     with new(args.output, "outcomes.jsonl") as journal, new(args.output, "actions.jsonl") as diagnostic:
-        for index, row in enumerate(cohort("validation", args.scope, conf)):
+        for index, row in enumerate(validation_cohort(args.scope, conf, reserve=args.reserve)):
             if index % args.shards != args.shard:
                 continue
             instance = restore(row, protocol, foundation)
@@ -94,10 +114,10 @@ def compare(args, conf, protocol, foundation, design, device):
                     checksum = None
                 else:
                     model, checksum = fitted[mode, seed]
-                    out = evaluate_case(instance, model, mode, conf, width)
+                    out = evaluate_case(instance, model, mode, conf, width, deadline_load_bound=enabled)
                 write(journal, dict(method=mode, seed=seed, size=row["size"], primary=row["primary"], windows=row["windows"],
                                     fleet=row["fleet"], energy=row["energy"], K=row["fleet_limit"], budget_s=wall,
-                                    model_sha256=checksum, protocol_sha256=configuration, **out))
+                                    model_sha256=checksum, protocol_sha256=configuration, correction_sha256=correction_sha, **out))
                 journal.flush()
             known = source[instance.name]
             if known["status"] == Status.FEASIBLE.value:
@@ -115,6 +135,8 @@ def main():
     arg.add_argument("--root", type=Path, required=True)
     arg.add_argument("--output", type=Path, required=True)
     arg.add_argument("--phase", default="continuation")
+    arg.add_argument("--correction", action="store_true")
+    arg.add_argument("--reserve", action="store_true")
     arg.add_argument("--shard", type=int, default=0)
     arg.add_argument("--shards", type=int, default=1)
     args = arg.parse_args()

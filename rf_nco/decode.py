@@ -17,7 +17,7 @@ def encode(model, features, device):
 
 
 @torch.inference_mode()
-def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0):
+def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0, deadline_load_bound=False):
     started = perf_counter()
     deadline = started + wall_s
     env = Environment(instance)
@@ -72,6 +72,9 @@ def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0
                     continue
                 nxt = step.state
                 best_cover = max(best_cover, len(instance.customers)-len(nxt.unserved))
+                if deadline_load_bound and not env.deadline_load_allows_completion(nxt):
+                    counters["deadline_load_pruned"] += 1
+                    continue
                 if nxt.terminal:
                     found = perf_counter()
                     if found > deadline:

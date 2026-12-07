@@ -8,8 +8,9 @@ from statistics import mean, median
 
 import numpy as np
 
+from experiments.v4_continuations import replay
 from experiments.v4_stage1 import FOUNDATION, PROTOCOL, new, read, rows, write
-from experiments.v4_teacher import LEARNING, cohort
+from experiments.v4_teacher import LEARNING, cohort, validation_cohort
 from rf_nco.policy import MODES
 from rf_nco.v4_data import restore
 from rf_nco.validate import TIME_TOL_H, Stop, validate_solution
@@ -63,6 +64,7 @@ def compare(by_id, population, candidate, reference, width, conf, seed_values=No
     # An exact upper incidence bound when all observed clusters show zero coverage contrast.
     unseen = 1-.05**(1/n_case) if trivial_cover else None
     return dict(cases=n_case, pairs=n, common=n_common, rf_covers=n_first, reference_covers=n_second,
+                common_instances=int(np.count_nonzero(column[:, 2])),
                 coverage_difference=difference, coverage_ci=ci(grouped[:, 0]/n_case),
                 no_observed_coverage_difference_95_upper_incidence=unseen,
                 objective_saving=mean(savings) if savings else None, objective_ci=objective_ci,
@@ -121,13 +123,14 @@ def action_summary(probes):
 
 def tables(args):
     conf = read(LEARNING)
-    expected = {r["id"]: r for r in cohort("validation", args.scope, conf)}
+    expected = {r["id"]: r for r in validation_cohort(args.scope, conf, reserve=args.reserve)}
     protocol, foundation = read(PROTOCOL), read(FOUNDATION)
     instances = {key: restore(row, protocol, foundation) for key, row in expected.items()}
     eligible = {r["id"] for r in cohort("training", args.scope, conf)}
     by_id = defaultdict(dict)
     probes = []
     checked = Counter()
+    audited_prefixes = Counter()
     for shard in sorted(args.root.glob(f"{args.prefix}*")):
         if not (shard/"complete").is_file():
             raise ValueError(f"Incomplete evaluation shard: {shard}")
@@ -147,14 +150,20 @@ def tables(args):
                     raise ValueError((r["id"], key, "Invalid terminal classification"))
                 if r["method"] != "Classical" and not 0 <= r["first_feasible_s"] <= r["budget_s"]:
                     raise ValueError((r["id"], key, "Incumbent found outside deadline"))
+                if args.audit_bound:
+                    env, trajectory = replay(instances[r["id"]], result["orders"])
+                    for state, _, _ in trajectory:
+                        if not env.deadline_load_allows_completion(state):
+                            raise ValueError((r["id"], key, "Bound rejected a known complete route prefix"))
+                    audited_prefixes[r["method"]] += len(trajectory)
                 checked[r["method"]] += 1
             by_id[r["id"]][key] = r
     if set(by_id) != set(expected):
         raise ValueError("Missing validation instances")
     pops = {"all": list(expected), "primary": [key for key, r in expected.items() if r["primary"]]}
     probes_by_size = conf["checkpoint"]["validation_probe_per_size"]
-    selected = {key for size in {r["size"] for r in expected.values()}
-                for key in [key for key, r in expected.items() if r["size"] == size][:probes_by_size]}
+    selected = set() if args.reserve else {key for size in {r["size"] for r in expected.values()}
+                                           for key in [key for key, r in expected.items() if r["size"] == size][:probes_by_size]}
     pops["outside_checkpoint_probe"] = [key for key in expected if key not in selected]
     pops["primary_outside_checkpoint_probe"] = [key for key in pops["primary"] if key not in selected]
     for dimension in ("size", "energy", "windows", "fleet"):
@@ -190,8 +199,11 @@ def tables(args):
             writer.writeheader()
             writer.writerows(table)
     with new(args.output, "analysis.jsonl") as f:
-        write(f, dict(action_diagnostics=action_summary(probes), label_diagnostics=labels(args.root, eligible),
-                      independently_revalidated=dict(checked), paired=strata, methods=summary))
+        result = dict(action_diagnostics=action_summary(probes), label_diagnostics=labels(args.root, eligible),
+                      independently_revalidated=dict(checked), paired=strata, methods=summary)
+        if args.audit_bound:
+            result["audited_accepted_plan_prefixes"] = dict(audited_prefixes)
+        write(f, result)
 
 
 def main():
@@ -199,6 +211,8 @@ def main():
     args.add_argument("--scope", choices=("gpu", "cpu"), required=True)
     args.add_argument("--root", type=Path, required=True)
     args.add_argument("--prefix", default="comparison_")
+    args.add_argument("--reserve", action="store_true")
+    args.add_argument("--audit-bound", action="store_true")
     args.add_argument("--output", type=Path, required=True)
     tables(args.parse_args())
 

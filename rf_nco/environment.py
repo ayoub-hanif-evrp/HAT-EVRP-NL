@@ -46,6 +46,25 @@ class Environment:
         return State(frozenset(i.customers), (), 0.0, self.engine.initial_frontier(), i.payload_kg,
                      i.fleet_limit or len(i.customers))
 
+    def deadline_load_allows_completion(self, state):
+        """Check a necessary capacity bound on customers forced onto later vehicles."""
+        if not state.frontier.order or not state.unserved:
+            return True
+        i = self.i
+        elapsed = state.frontier.minimum_time(0.0)
+        direct = i.travel_h[state.frontier.order[-1]]
+        outside = []
+        for j in state.unserved:
+            node = i.nodes[j]
+            a, b = node.window_h or (0.0, i.horizon_h)
+            start = max(a, elapsed+direct[j])
+            if (node.demand_kg > state.cap_kg+1e-9 or start > b+TIME_TOL_H
+                    or start+node.service_h+i.travel_h[j][0] > i.horizon_h+TIME_TOL_H):
+                if state.vehicles_left == 1:
+                    return False
+                outside.append(node.demand_kg)
+        return fsum(outside) <= (state.vehicles_left-1)*i.payload_kg+1e-9
+
     def actions(self, state):
         if state.terminal or state.vehicles_left == 0:
             return ()
