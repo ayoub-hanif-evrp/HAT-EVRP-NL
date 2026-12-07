@@ -1,0 +1,62 @@
+{
+  "inference_archive": "results/v4/stage3/inference_weights.zip",
+  "inference_sha256": "ac5234233090721614bc87c006fae6c810ca9ef0405bd841cd3b813a348d8658",
+  "local_training_archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+  "local_training_sha256": "d9a056a1e7ed6bc2eb0a8f112ea7e57245f1f6d9261f53faaff47aa17c556876",
+  "checkpoints": [
+    {
+      "entry": "continuation_DC-RF_0/best.pt",
+      "sha256": "3609cfce597b0cf0c3a7e869191fe3acb09989223561976caf86368326db5a17",
+      "original_sha256": "842171f0480f9c85e32c5095b758bada56c4bfc4d59f8b10a14ff654e7349530",
+      "epoch": 24
+    },
+    {
+      "entry": "continuation_DC-RF_1/best.pt",
+      "sha256": "addfd2029b06fd93eabe7d6e384fe449b78ac766a39363f9f8f586faf27f3aff",
+      "original_sha256": "6d872d845fb5e764b2d996bdf684744c554ff7bac22e4b2f95e7e7d6d06648f5",
+      "epoch": 16
+    },
+    {
+      "entry": "continuation_DC-RF_2/best.pt",
+      "sha256": "e0c2bee0355380b4fcb8950b84829f019c3d622fefbba82bdd4d412d2d9bd945",
+      "original_sha256": "9d69de1bdc5506da5f5f6abdd67e89da0530d7c0fe91e5bf39d799b54f66b7ae",
+      "epoch": 32
+    },
+    {
+      "entry": "continuation_N-E_0/best.pt",
+      "sha256": "a561ce6f79ba896d7d78cc3514dc289ac31694f9bc396f7c0daa4b6fdd523b5d",
+      "original_sha256": "babe1cc0bfb9a041497b6c06e06712124421c6b35317c506c52408db73235089",
+      "epoch": 16
+    },
+    {
+      "entry": "continuation_N-E_1/best.pt",
+      "sha256": "e546bc34536edad06fb9d8cba97b827d2e57bafab63f969e1a561472aaeb3d15",
+      "original_sha256": "6aab9cd29abd6cd682a79b1f85f2204d41dd0f0e21c50d5bb542958be1cb921c",
+      "epoch": 16
+    },
+    {
+      "entry": "continuation_N-E_2/best.pt",
+      "sha256": "b5843a8177c898f2144b12e19d597ac4882395e8c5af8fa5ac258aa00faafd2e",
+      "original_sha256": "9914465decbc9d7ca45f7eb42197e838858f4338e98339dbab98a83a9e97ee69",
+      "epoch": 24
+    },
+    {
+      "entry": "continuation_N-S_0/best.pt",
+      "sha256": "6b19c5ece0469d04a705bf2d6479d6fd64dbb32c29029cd829af31d8ac38fe6e",
+      "original_sha256": "605355f8f24cce93aa632aafce9e38945bbee73c4552dd0d1eef209709b4b85c",
+      "epoch": 16
+    },
+    {
+      "entry": "continuation_N-S_1/best.pt",
+      "sha256": "481adec5d34671bedcd4ff707d7c41d4f18cb9b3671e0462cd8fca6a417a4844",
+      "original_sha256": "356acbc87cde252fd4a8ee22d06126f9d5e39e89f3fbf66429a3c040197707f0",
+      "epoch": 16
+    },
+    {
+      "entry": "continuation_N-S_2/best.pt",
+      "sha256": "ecc7cc66be7cb668c17159514f7277f39bef782b54c0bdabd94e6dba2273b1cd",
+      "original_sha256": "ad4de3014b858d3e2f0c3a11d07eb22e1570de9468dd8f25c81a72a1fd679777",
+      "epoch": 24
+    }
+  ]
+}

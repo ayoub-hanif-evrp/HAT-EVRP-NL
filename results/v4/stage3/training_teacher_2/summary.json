@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "FEASIBLE": 73,
+    "UNKNOWN": 2
+  },
+  "wall_s": 214.83658420000575,
+  "protocol_sha256": "3fca6fcc3dc94ee9f207e116426e457343a4fb708f677e8b80cf7d7f9e650e61",
+  "shard": 2,
+  "device_scope": "gpu"
+}

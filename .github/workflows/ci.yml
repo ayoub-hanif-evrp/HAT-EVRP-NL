@@ -41,3 +41,4 @@ jobs:
           python -m pip install -r configs/v3/requirements-learning-cpu.txt
           python -m pip check
           rf-nco smoke --learning-dependency
+          python -m unittest discover -s tests -p test_v4_policy.py -q
