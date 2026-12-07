@@ -8,9 +8,11 @@ from statistics import mean, median
 
 import numpy as np
 
-from experiments.v4_stage1 import new, read, rows, write
+from experiments.v4_stage1 import FOUNDATION, PROTOCOL, new, read, rows, write
 from experiments.v4_teacher import LEARNING, cohort
 from rf_nco.policy import MODES
+from rf_nco.v4_data import restore
+from rf_nco.validate import TIME_TOL_H, Stop, validate_solution
 
 
 def ci(values):
@@ -120,9 +122,12 @@ def action_summary(probes):
 def tables(args):
     conf = read(LEARNING)
     expected = {r["id"]: r for r in cohort("validation", args.scope, conf)}
+    protocol, foundation = read(PROTOCOL), read(FOUNDATION)
+    instances = {key: restore(row, protocol, foundation) for key, row in expected.items()}
     eligible = {r["id"] for r in cohort("training", args.scope, conf)}
     by_id = defaultdict(dict)
     probes = []
+    checked = Counter()
     for shard in sorted(args.root.glob(f"{args.prefix}*")):
         if not (shard/"complete").is_file():
             raise ValueError(f"Incomplete evaluation shard: {shard}")
@@ -131,6 +136,18 @@ def tables(args):
             key = r["method"], r["seed"], r.get("width")
             if key in by_id[r["id"]] or expected[r["id"]]["sha256"] != r["sha256"]:
                 raise ValueError((r["id"], key, "Duplicate row or incorrect instance"))
+            if r["result"] is not None:
+                result = r["result"]
+                plan = [[Stop(**stop) for stop in route] for route in result["routes"]]
+                value = validate_solution(instances[r["id"]], plan)
+                for component in ("objective_h", "travel_h", "service_h", "charge_h", "wait_h"):
+                    if abs(getattr(value, component)-result[component]) > TIME_TOL_H:
+                        raise ValueError((r["id"], key, component, "Invalid objective decomposition"))
+                if len(plan) != result["vehicles"] or r["status"] != "FEASIBLE":
+                    raise ValueError((r["id"], key, "Invalid terminal classification"))
+                if r["method"] != "Classical" and not 0 <= r["first_feasible_s"] <= r["budget_s"]:
+                    raise ValueError((r["id"], key, "Incumbent found outside deadline"))
+                checked[r["method"]] += 1
             by_id[r["id"]][key] = r
     if set(by_id) != set(expected):
         raise ValueError("Missing validation instances")
@@ -174,7 +191,7 @@ def tables(args):
             writer.writerows(table)
     with new(args.output, "analysis.jsonl") as f:
         write(f, dict(action_diagnostics=action_summary(probes), label_diagnostics=labels(args.root, eligible),
-                      paired=strata, methods=summary))
+                      independently_revalidated=dict(checked), paired=strata, methods=summary))
 
 
 def main():

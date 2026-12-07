@@ -1,0 +1,92 @@
+population,method,width,cases,observations,covers,wall_s,first_feasible_s,mean_common_h,median_failed_served,failures
+all,N-S,1,90,270,163,0.16693474998464808,0.28234779997728765,27.818030609969295,0.95,"{'no live successor': 23, 'no legal cheap action': 84}"
+all,N-S,4,90,270,213,0.40323260001605377,0.42499249998945743,27.239958539457582,0.95,"{'no legal cheap action': 46, 'no live successor': 8, 'wall limit': 3}"
+all,N-E,1,90,270,155,0.17107479998958297,0.270222899998771,27.496098097086087,0.95,"{'no legal cheap action': 97, 'no live successor': 18}"
+all,N-E,4,90,270,208,0.4473390000057407,0.41103540001495276,26.79136463273449,0.95,"{'no legal cheap action': 46, 'no live successor': 10, 'wall limit': 6}"
+all,DC-RF,1,90,270,167,0.18646679999073967,0.2796127999899909,26.2294832546059,0.95,"{'no legal cheap action': 82, 'no live successor': 21}"
+all,DC-RF,4,90,270,209,0.46533045000978746,0.4390354999923147,26.243497674047696,0.95,"{'no legal cheap action': 49, 'wall limit': 4, 'no live successor': 8}"
+all,Classical,,90,90,85,0.17189769999822602,0.0030036999960429966,23.981793510629533,0.0,{'Capped insertion did not construct a cover': 5}
+primary,N-S,1,8,24,5,0.2993788500025403,0.07134749999386258,29.467041251562673,0.9,"{'no live successor': 7, 'no legal cheap action': 12}"
+primary,N-S,4,8,24,6,0.7527676500030793,0.2164731499942718,27.60080892246484,0.92,"{'no legal cheap action': 12, 'no live successor': 4, 'wall limit': 2}"
+primary,N-E,1,8,24,3,0.3253761999949347,0.07377669998095371,28.860170660165753,0.9,"{'no live successor': 7, 'no legal cheap action': 14}"
+primary,N-E,4,8,24,5,0.680161650001537,0.15357930000755005,26.266340727033473,0.9,"{'no legal cheap action': 10, 'no live successor': 4, 'wall limit': 5}"
+primary,DC-RF,1,8,24,4,0.30294099998718593,0.09447054998599924,27.118183393079555,0.9,"{'no live successor': 8, 'no legal cheap action': 12}"
+primary,DC-RF,4,8,24,5,0.7528268000169192,0.22411599999759346,26.098507839034223,0.94,"{'no legal cheap action': 13, 'wall limit': 2, 'no live successor': 4}"
+primary,Classical,,8,8,7,0.2672399500006577,0.011577800003578886,29.775149280632746,0.0,{'Capped insertion did not construct a cover': 1}
+outside_checkpoint_probe,N-S,1,78,234,140,0.16693474998464808,0.27663599999505095,27.24842053278277,0.95,"{'no legal cheap action': 76, 'no live successor': 18}"
+outside_checkpoint_probe,N-S,4,78,234,181,0.40092125000956,0.3989456999988761,26.71094716959975,0.95,"{'no legal cheap action': 42, 'no live successor': 8, 'wall limit': 3}"
+outside_checkpoint_probe,N-E,1,78,234,130,0.17107479998958297,0.26719679999223445,26.92111851946089,0.95,"{'no legal cheap action': 88, 'no live successor': 16}"
+outside_checkpoint_probe,N-E,4,78,234,176,0.4473390000057407,0.38763205001305323,26.12758411250453,0.95,"{'no legal cheap action': 42, 'no live successor': 10, 'wall limit': 6}"
+outside_checkpoint_probe,DC-RF,1,78,234,143,0.18646679999073967,0.2771047000132967,25.67461718886033,0.95,"{'no legal cheap action': 71, 'no live successor': 20}"
+outside_checkpoint_probe,DC-RF,4,78,234,177,0.46533045000978746,0.4320006999769248,25.59518863667267,0.95,"{'no legal cheap action': 45, 'wall limit': 4, 'no live successor': 8}"
+outside_checkpoint_probe,Classical,,78,78,73,0.17189769999822602,0.0035204000014346093,23.70023662445391,0.0,{'Capped insertion did not construct a cover': 5}
+primary_outside_checkpoint_probe,N-S,1,8,24,5,0.2993788500025403,0.07134749999386258,29.467041251562673,0.9,"{'no live successor': 7, 'no legal cheap action': 12}"
+primary_outside_checkpoint_probe,N-S,4,8,24,6,0.7527676500030793,0.2164731499942718,27.60080892246484,0.92,"{'no legal cheap action': 12, 'no live successor': 4, 'wall limit': 2}"
+primary_outside_checkpoint_probe,N-E,1,8,24,3,0.3253761999949347,0.07377669998095371,28.860170660165753,0.9,"{'no live successor': 7, 'no legal cheap action': 14}"
+primary_outside_checkpoint_probe,N-E,4,8,24,5,0.680161650001537,0.15357930000755005,26.266340727033473,0.9,"{'no legal cheap action': 10, 'no live successor': 4, 'wall limit': 5}"
+primary_outside_checkpoint_probe,DC-RF,1,8,24,4,0.30294099998718593,0.09447054998599924,27.118183393079555,0.9,"{'no live successor': 8, 'no legal cheap action': 12}"
+primary_outside_checkpoint_probe,DC-RF,4,8,24,5,0.7528268000169192,0.22411599999759346,26.098507839034223,0.94,"{'no legal cheap action': 13, 'wall limit': 2, 'no live successor': 4}"
+primary_outside_checkpoint_probe,Classical,,8,8,7,0.2672399500006577,0.011577800003578886,29.775149280632746,0.0,{'Capped insertion did not construct a cover': 1}
+size_20,N-S,1,45,135,68,0.0847426000109408,0.0926879500184441,23.074017371563052,0.95,"{'no live successor': 18, 'no legal cheap action': 49}"
+size_20,N-S,4,45,135,105,0.21209230000386015,0.21513739999500103,22.31635873659541,0.95,"{'no legal cheap action': 23, 'no live successor': 7}"
+size_20,N-E,1,45,135,67,0.08503109999583103,0.08575410000048578,23.069307167852244,0.95,"{'no legal cheap action': 56, 'no live successor': 12}"
+size_20,N-E,4,45,135,105,0.20780200001900084,0.2127201000112109,22.277392304248202,0.95,"{'no legal cheap action': 25, 'no live successor': 5}"
+size_20,DC-RF,1,45,135,77,0.09790960000827909,0.09525690000737086,22.323175445557055,0.95,"{'no legal cheap action': 42, 'no live successor': 16}"
+size_20,DC-RF,4,45,135,106,0.2405758000095375,0.23638585000298917,21.905989589537473,0.95,"{'no legal cheap action': 25, 'no live successor': 4}"
+size_20,Classical,,45,45,41,0.04858209998928942,0.003923500014934689,20.000505941731905,0.0,{'Capped insertion did not construct a cover': 4}
+size_50,N-S,1,45,135,95,0.4642740999988746,0.40197739997529425,31.21374534903903,0.95,"{'no legal cheap action': 35, 'no live successor': 5}"
+size_50,N-S,4,45,135,108,1.1534590999945067,1.0892190000013215,32.02679168112914,0.96,"{'no legal cheap action': 23, 'wall limit': 3, 'no live successor': 1}"
+size_50,N-E,1,45,135,88,0.4575614999921527,0.3986336499947356,30.866495736389126,0.94,"{'no legal cheap action': 41, 'no live successor': 6}"
+size_50,N-E,4,45,135,103,1.2019742999982554,1.2005825999949593,31.39298690934672,0.96,"{'no legal cheap action': 21, 'wall limit': 6, 'no live successor': 5}"
+size_50,DC-RF,1,45,135,90,0.4759817000012845,0.430394549985067,29.571546602347684,0.96,"{'no legal cheap action': 40, 'no live successor': 5}"
+size_50,DC-RF,4,45,135,103,1.2110465000150725,1.1933066000055987,30.707340945485402,0.97,"{'no legal cheap action': 24, 'wall limit': 4, 'no live successor': 4}"
+size_50,Classical,,45,45,44,1.233902100007981,0.002592049990198575,27.69162965437505,0.0,{'Capped insertion did not construct a cover': 1}
+energy_high,N-S,1,38,114,55,0.20861805000458844,0.2794313000049442,34.09621946188543,0.92,"{'no live successor': 17, 'no legal cheap action': 42}"
+energy_high,N-S,4,38,114,75,0.43080690001079347,0.2946931000042241,34.446376112063774,0.95,"{'no legal cheap action': 29, 'no live successor': 7, 'wall limit': 3}"
+energy_high,N-E,1,38,114,51,0.2085640000004787,0.11787610000465065,33.7680826453605,0.94,"{'no legal cheap action': 48, 'no live successor': 15}"
+energy_high,N-E,4,38,114,69,0.5211497499985853,0.288050100003602,33.827425910102114,0.95,"{'no legal cheap action': 30, 'no live successor': 10, 'wall limit': 5}"
+energy_high,DC-RF,1,38,114,51,0.20889339999121148,0.13420130001031794,32.30751169182501,0.95,"{'no live successor': 20, 'no legal cheap action': 43}"
+energy_high,DC-RF,4,38,114,68,0.48549289999937173,0.32021414999326225,33.14918036696171,0.95,"{'no legal cheap action': 35, 'wall limit': 3, 'no live successor': 8}"
+energy_high,Classical,,38,38,35,0.29324824998911936,0.01847109998925589,30.183002838725525,0.0,{'Capped insertion did not construct a cover': 3}
+energy_no_charge,N-S,1,6,18,12,0.16811754999798723,0.22343410001485609,14.730584444125615,0.95,{'no legal cheap action': 6}
+energy_no_charge,N-S,4,6,18,17,0.3605762000079267,0.3579445999930613,14.013041652267477,0.98,{'no legal cheap action': 1}
+energy_no_charge,N-E,1,6,18,12,0.15735655000025872,0.20394029999442864,14.195139147561045,0.95,{'no legal cheap action': 6}
+energy_no_charge,N-E,4,6,18,17,0.4424993499997072,0.3953273000079207,13.899534415307704,0.98,{'no legal cheap action': 1}
+energy_no_charge,DC-RF,1,6,18,12,0.17419420000805985,0.22898855000676122,13.75259996932585,0.95,{'no legal cheap action': 6}
+energy_no_charge,DC-RF,4,6,18,16,0.4209736500051804,0.36095684999600053,13.308380254344126,0.95,{'no legal cheap action': 2}
+energy_no_charge,Classical,,6,6,5,0.026542949985014275,0.0010323000024072826,11.024735095072462,0.0,{'Capped insertion did not construct a cover': 1}
+energy_ordinary,N-S,1,46,138,96,0.16693474998464808,0.28782819998741616,25.857082350956137,0.95,"{'no live successor': 6, 'no legal cheap action': 36}"
+energy_ordinary,N-S,4,46,138,121,0.41464524999901187,0.5679794999887235,24.63149795381103,0.95,"{'no legal cheap action': 16, 'no live successor': 1}"
+energy_ordinary,N-E,1,46,138,92,0.17107479998958297,0.2743765499908477,25.754144786567664,0.95,"{'no legal cheap action': 43, 'no live successor': 3}"
+energy_ordinary,N-E,4,46,138,122,0.4473390000057407,0.518244950013468,24.60835549796309,0.95,"{'no legal cheap action': 15, 'wall limit': 1}"
+energy_ordinary,DC-RF,1,46,138,104,0.18646679999073967,0.29496430001745466,24.68855199619422,0.95,"{'no legal cheap action': 33, 'no live successor': 1}"
+energy_ordinary,DC-RF,4,46,138,125,0.48437555000418797,0.5447044000029564,24.14250131882453,0.95,"{'no legal cheap action': 12, 'wall limit': 1}"
+energy_ordinary,Classical,,46,46,45,0.2911321500141639,0.002163600001949817,20.598303857172326,0.0,{'Capped insertion did not construct a cover': 1}
+windows_tight,N-S,1,42,126,52,0.15685744999791496,0.2852841999847442,27.501375690228535,0.95,"{'no legal cheap action': 65, 'no live successor': 9}"
+windows_tight,N-S,4,42,126,80,0.31800564999866765,0.39146854999125935,27.21830723516241,0.95,"{'no legal cheap action': 37, 'no live successor': 7, 'wall limit': 2}"
+windows_tight,N-E,1,42,126,43,0.16434654998010956,0.24356530001387,26.530362023377972,0.95,"{'no legal cheap action': 73, 'no live successor': 10}"
+windows_tight,N-E,4,42,126,76,0.3376723499823129,0.2931272000132594,26.639885055186884,0.95,"{'no legal cheap action': 37, 'no live successor': 7, 'wall limit': 6}"
+windows_tight,DC-RF,1,42,126,54,0.18646679999073967,0.21611519998987205,25.685737231261975,0.95,"{'no legal cheap action': 61, 'no live successor': 11}"
+windows_tight,DC-RF,4,42,126,78,0.4428466500103241,0.3084215499839047,26.194187109367054,0.95,"{'no legal cheap action': 39, 'wall limit': 2, 'no live successor': 7}"
+windows_tight,Classical,,42,42,39,0.14588940000976436,0.0026956000074278563,25.86890335106813,0.0,{'Capped insertion did not construct a cover': 3}
+windows_wide,N-S,1,48,144,111,0.17689254999277182,0.2794313000049442,27.966373455253255,0.9,"{'no live successor': 14, 'no legal cheap action': 19}"
+windows_wide,N-S,4,48,144,133,0.4582708000089042,0.5122193999995943,27.25298188038701,0.95,"{'no legal cheap action': 9, 'wall limit': 1, 'no live successor': 1}"
+windows_wide,N-E,1,48,144,112,0.1924303499981761,0.27362590000848286,27.86687176824188,0.95,"{'no legal cheap action': 24, 'no live successor': 8}"
+windows_wide,N-E,4,48,144,132,0.48112295000464655,0.5541907500155503,26.87858014708008,0.95,"{'no legal cheap action': 9, 'no live successor': 3}"
+windows_wide,DC-RF,1,48,144,113,0.1883318500185851,0.2924042999802623,26.48932648700034,0.95,"{'no legal cheap action': 21, 'no live successor': 10}"
+windows_wide,DC-RF,4,48,144,131,0.498888199988869,0.5444733999902382,26.272858162941514,0.95,"{'no legal cheap action': 10, 'wall limit': 2, 'no live successor': 1}"
+windows_wide,Classical,,48,48,46,0.45210489998862613,0.0032148500031325966,22.381852558953334,0.0,{'Capped insertion did not construct a cover': 2}
+fleet_loose,N-S,1,46,138,95,0.1744734499952756,0.2693571999843698,29.85378182976232,0.95,"{'no live successor': 6, 'no legal cheap action': 37}"
+fleet_loose,N-S,4,46,138,117,0.4340370499994606,0.5122193999995943,29.712289875854356,0.95,"{'no legal cheap action': 17, 'wall limit': 1, 'no live successor': 3}"
+fleet_loose,N-E,1,46,138,93,0.17107479998958297,0.26417069998569787,29.46035480715803,0.95,"{'no legal cheap action': 41, 'no live successor': 4}"
+fleet_loose,N-E,4,46,138,113,0.4044622000074014,0.5981853999837767,29.691224391310506,0.95,"{'no legal cheap action': 21, 'wall limit': 1, 'no live successor': 3}"
+fleet_loose,DC-RF,1,46,138,99,0.17572640000435058,0.2744198000000324,28.523203690587806,0.95,"{'no legal cheap action': 35, 'no live successor': 4}"
+fleet_loose,DC-RF,4,46,138,114,0.48437555000418797,0.5605897000059485,28.90433646177011,0.95,"{'no legal cheap action': 20, 'no live successor': 3, 'wall limit': 1}"
+fleet_loose,Classical,,46,46,44,0.3177591999992728,0.0032148500031325966,25.708009059025173,0.0,{'Capped insertion did not construct a cover': 2}
+fleet_tight,N-S,1,44,132,68,0.16679410000506323,0.30074964999221265,24.973966405846692,0.92,"{'no live successor': 17, 'no legal cheap action': 47}"
+fleet_tight,N-S,4,44,132,96,0.38330890001088846,0.3631619500083616,24.226804723224014,0.95,"{'no legal cheap action': 29, 'no live successor': 5, 'wall limit': 2}"
+fleet_tight,N-E,1,44,132,62,0.16665315000864211,0.2788281499961158,24.54971303197817,0.92,"{'no legal cheap action': 56, 'no live successor': 14}"
+fleet_tight,N-E,4,44,132,95,0.4801642499951413,0.34537530000670813,23.342057762007226,0.95,"{'no legal cheap action': 25, 'no live successor': 7, 'wall limit': 5}"
+fleet_tight,DC-RF,1,44,132,68,0.19288410000444856,0.2981128999963403,22.890096149279298,0.94,"{'no legal cheap action': 47, 'no live successor': 17}"
+fleet_tight,DC-RF,4,44,132,95,0.4551375500013819,0.37675080000190064,23.050491128780802,0.95,"{'no legal cheap action': 29, 'wall limit': 3, 'no live successor': 5}"
+fleet_tight,Classical,,44,44,41,0.13712465000571683,0.002409799984889105,22.129269507473236,0.0,{'Capped insertion did not construct a cover': 3}

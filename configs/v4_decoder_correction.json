@@ -1,0 +1,10 @@
+{
+  "version": "v4-pilot-remaining-deadline-load-1",
+  "trigger": "Initial primary full-cover and objective gate missed. Median failed DC-RF beam-4 primary case served 94 percent of customers. Thirteen of nineteen misses ended with no cheap legal action and four with no live exact successor.",
+  "hypothesis": "A necessary lower bound on the payload of customers whose service-start windows already exclude the current open route can remove prefixes that cannot be completed within the remaining fleet.",
+  "deadline_load_bound": true,
+  "main_scope": "Same frozen 90-case CPU validation, eight prespecified primary cases, all nine deployment checkpoints and both beam widths",
+  "additional_scope": "Remaining 30 registered 20/50-customer validation cases, no learned runs used for either checkpoint selection or the initial pilot",
+  "comparison": "Unchanged gate margins, three matched seeds, wall budgets, beam widths, action expansion cap, models, solver and validated objective. The additional cohort is a sensitivity check, separate from the initial paired population.",
+  "limit": "One common decoder correction. No locked performance access for this comparison."
+}
