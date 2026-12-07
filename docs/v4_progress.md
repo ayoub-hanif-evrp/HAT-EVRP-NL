@@ -3,8 +3,8 @@
 | Stage | Status | Evidence |
 |---|---|---|
 | 1 | COMPLETE | Scope frozen at `37af730a47c4e20be4113caf80cecfa796005bb2`. [Problem and gap](v4_problem_and_gap.md) · [Data and calibration](v4_stage1_report.md) |
-| 2 | RUNNING | Independent time-window pricing, coverage and fleet correctness checks. |
-| 3 | NOT_RUN | Matched trainable DC-RF, N-S and N-E experiment follows mathematical validation. |
+| 2 | COMPLETE | [Time-window pricing, proof and profile](v4_stage2_report.md). Numerical boundary defect fixed and rerun. |
+| 3 | RUNNING | Matched DC-RF, N-S and N-E pilot with the [frozen learning protocol](../configs/v4_learning.json). |
 | 4 | NOT_RUN | Confirmation inputs remain locked. |
 | 5 | NOT_RUN | Scientific closeout follows the actual learning decision. |
 

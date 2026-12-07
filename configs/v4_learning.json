@@ -1,0 +1,16 @@
+{
+  "version": "dc-rf-train-pilot-1",
+  "models": ["N-S", "N-E", "DC-RF"],
+  "seeds": [841210011, 841210043, 841210089],
+  "gpu_design": {"train_instances": 600, "validation_instances": 180, "sizes": [20, 50, 100], "width": 128, "heads": 4, "layers": 3, "ff_width": 256},
+  "cpu_fallback": {"train_instances": 240, "validation_instances": 90, "sizes": [20, 50], "width": 64, "heads": 4, "layers": 3, "ff_width": 128},
+  "teacher": {"wall_s": {"20": 1.5, "50": 3.5, "100": 6.0}, "starts": 6, "move_evals": 160, "warm_states_per_case": 24},
+  "label": {"training_states_per_case": 2, "alternatives": 5, "wall_s": {"20": 0.25, "50": 0.40, "100": 0.65}, "restarts": 2, "temperature": 0.035, "objective_scale_floor_h": 0.5, "larger_budget_rows": 24, "aggregate_cases": 90},
+  "optimizer": {"adamw_lr": 0.0002, "weight_decay": 0.0001, "gradient_clip": 1.0, "warm_epochs": 24, "continuation_epochs": 8, "cases_per_batch": 4, "cases_per_epoch": 96, "validation_every_epochs": 8},
+  "observation": {"tokens": 12, "station_options": 3, "same_candidate_feature_formula": true},
+  "decoding": {"widths": [1, 4], "expansion_cap": 6, "wall_s": {"20": 1.25, "50": 2.75, "100": 5.0}, "state_rank": "Unnormalized cumulative log-probability at synchronized total action depth"},
+  "checkpoint": {"validation_probe_per_size": 6, "rule": "highest complete-cover rate at common main beam, then lowest mean objective among those cases, then earlier epoch"},
+  "gate": {"primary": "high energy, tight fleet, tight windows", "compare_both_scalar": true, "target_obj_saving": 0.01, "coverage_tolerance": 0.02, "target_coverage_gain": 0.05, "max_coverage_branch_obj_loss": 0.01, "bootstrap_replicates": 10000},
+  "improvement_budget": {"planned_shared_aggregation_rounds": 1, "additional_bounded_diagnostic_correction": 1},
+  "validation_discipline": "Only V4 development and validation outcomes select any pilot changes. Checkpoint comparisons use common budgets. Keep locked data unopened and unavailable to model selection."
+}

@@ -153,7 +153,9 @@ class FrontierEngine:
         self.cache_capacity = cache_capacity
         self._cache = OrderedDict()
         self._closed = OrderedDict()
-        self._horizon = instance.horizon_h + TIME_TOL_H
+        # Keep clipped TW endpoint witnesses a rounding margin inside the independent validator.
+        self._clock_slack = TIME_TOL_H - (1e-11 if any(n.window_h is not None for n in instance.nodes) else 0.0)
+        self._horizon = instance.horizon_h + self._clock_slack
         self._station_arcs = tuple(tuple(s for s in instance.stations if s != i
                                          and instance.energy_kwh[i][s] <= instance.battery_kwh
                                          and instance.travel_h[i][s] <= self._horizon)
@@ -196,6 +198,16 @@ class FrontierEngine:
     def close(self, frontier, *, deadline=None):
         if not self._belongs(frontier) or not frontier.order:
             return FixedOrderResult(Status.ERROR, reason="Closing requires a nonempty compatible prefix")
+        if deadline is not None and perf_counter() >= deadline:
+            return FixedOrderResult(Status.TIMEOUT, reason="Closure deadline")
+        if frontier.order in self._closed:
+            self._closed.move_to_end(frontier.order)
+            return self._closed[frontier.order]
+        result = self._close(frontier, deadline)
+        self._remember_closed(frontier.order, result)
+        return result
+
+    def _close(self, frontier, deadline):
         pieces, _, timed_out = self._gap(frontier, 0, deadline)
         if timed_out:
             return FixedOrderResult(Status.TIMEOUT, reason="Station relaxation deadline")
@@ -223,11 +235,15 @@ class FrontierEngine:
             self._closed.move_to_end(order)
             return self._closed[order]
         result = self._solve(order, deadline)
+        self._remember_closed(order, result)
+        return result
+
+    def _remember_closed(self, order, result):
         if self.cache_capacity and result.status in (Status.FEASIBLE, Status.PROVEN_INFEASIBLE):
             self._closed[order] = result
+            self._closed.move_to_end(order)
             if len(self._closed) > self.cache_capacity:
                 self._closed.popitem(last=False)
-        return result
 
     def lower_bound(self, order):
         """Earliest direct schedule, ignoring battery and retaining hard windows."""
@@ -253,8 +269,12 @@ class FrontierEngine:
         direct = (0, *order, 0)
         if fsum(i.energy_kwh[a][b] for a, b in zip(direct, direct[1:])) <= i.battery_kwh:
             stops = tuple(Stop(j) for j in direct)
-            check = validate_route(i, stops, order=order)
-            return FixedOrderResult(Status.FEASIBLE, stops, check.duration_h)
+            try:
+                check = validate_route(i, stops, order=order)
+            except InvalidPlan:
+                pass
+            else:
+                return FixedOrderResult(Status.FEASIBLE, stops, check.duration_h)
         frontier = self.initial_frontier()
         for customer in order:
             appended = self.extend(frontier, customer, deadline=deadline)
@@ -276,7 +296,7 @@ class FrontierEngine:
 
         node = instance.nodes[target]
         opening, latest = node.window_h if node.window_h is not None else (0.0, self._horizon)
-        arrival_bound = min(latest + TIME_TOL_H, self._horizon - node.service_h)
+        arrival_bound = min(latest + self._clock_slack, self._horizon - node.service_h)
 
         def travel(pieces, a, b, horizon=None):
             energy, time = instance.energy_kwh[a][b], instance.travel_h[a][b]

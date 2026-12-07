@@ -1,0 +1,13 @@
+{
+  "attempt": "varied_open_0",
+  "failure": "The first station-rich open verification reached the independent service-start tolerance at an upper endpoint. Float64 reconstruction delivered a few ulps beyond that same validator threshold.",
+  "examples": [
+    {"id": "v4-charging-reference-4", "energy_kwh": 3.6000009999999993, "frontier_h": 0.8100001, "window_end_h": 0.81},
+    {"id": "v4-charging-reference-12", "energy_kwh": 3.100000999999999, "frontier_h": 0.7600001, "window_end_h": 0.76},
+    {"id": "v4-charging-reference-44", "energy_kwh": 3.1666675000000004, "frontier_h": 0.8100001, "window_end_h": 0.81},
+    {"id": "v4-charging-reference-52", "energy_kwh": 3.1666675000000004, "frontier_h": 0.8100001, "window_end_h": 0.81},
+    {"id": "v4-charging-reference-84", "energy_kwh": 3.1666675000000004, "frontier_h": 0.8100001, "window_end_h": 0.81},
+    {"id": "v4-charging-reference-100", "energy_kwh": 3.100000999999999, "frontier_h": 0.7600001, "window_end_h": 0.76}
+  ],
+  "correction": "Reserve 1e-11 hours inside the original 1e-7 hour validation tolerance when propagating windowed clock bounds. The independent validator and physical constraints stay fixed. Retest all stations and closed orders."
+}

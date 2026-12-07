@@ -1,0 +1,8 @@
+{
+  "counts": {
+    "FEASIBLE": 22,
+    "TIMEOUT": 6,
+    "PROVEN_INFEASIBLE": 2
+  },
+  "wall_s": 62.545693099993514
+}

@@ -1,0 +1,28 @@
+{
+  "cases": 40,
+  "teacher_status": {
+    "FEASIBLE": 37,
+    "UNKNOWN": 3
+  },
+  "prefixes": 111,
+  "candidate_checks": 1073,
+  "action_outcomes": {
+    "FEASIBLE/UNKNOWN": 264,
+    "FEASIBLE/FEASIBLE": 794,
+    "PROVEN_INFEASIBLE/NONE": 10,
+    "FEASIBLE/TIMEOUT": 5
+  },
+  "frontier_trial_feasible_beyond_S": 1,
+  "frontier_trial_feasible_beyond_E": 1,
+  "common_labeled_shortlist_states": 89,
+  "outside_shortlist_improved": 20,
+  "mean_best_outside_gain_h": 0.25606496852818694,
+  "average_regret_h": {
+    "S": 0.6270980227244937,
+    "E": 0.6270980227244937,
+    "F": 0.6270980227244937
+  },
+  "average_S_relative_regret": 0.019134876786134694,
+  "station_rich_LP_cells": 942,
+  "interpretation": "Full candidate coverage refers to necessary-mask-eligible actions. The larger-case continuation is bounded and produces upper bounds only."
+}
