@@ -8,8 +8,10 @@
     "tiny": {"seed": 840000000, "sizes": [3, 4, 5, 6, 7, 8, 9], "count": 60},
     "calibration": {"seed": 840100000, "sizes": [20, 50, 100], "count": 144},
     "training": {"seed": 840200000, "sizes": [20, 50, 100], "count": 600},
+    "training_reserve": {"seed": 840210000, "sizes": [20, 50, 100], "count": 3},
     "validation": {"seed": 840300000, "sizes": [20, 50, 100], "count": 180},
     "confirmation": {"seed": 840400000, "sizes": [20, 50, 100], "count": 300, "primary_count": 108, "locked": true},
+    "confirmation_reserve": {"seed": 840410000, "sizes": [20, 50, 100], "count": 12, "primary_count": 6, "locked": true},
     "scaling": {"seed": 840500000, "sizes": [150, 200], "count": 60, "locked": true},
     "stress": {"seed": 840600000, "sizes": [20, 50, 100], "count": 27}
   },
@@ -37,5 +39,6 @@
   },
   "calibration": {"wall_s": {"20": 1.0, "50": 2.5, "100": 5.0}, "prefixes_per_instance": 4, "relative_soc_delta": 0.05},
   "stage3": {"objective_saving": 0.01, "coverage_improvement": 0.05, "coverage_tolerance": 0.02, "objective_loss_tolerance": 0.01, "bootstrap_replicates": 10000},
+  "reserve_policy": "Publish the independently seeded reserve with the original cohort, retaining all original unresolved proposals. The reserve was added after construction eligibility counts and before any training or locked solve.",
   "identification": "Only calibration and training/design partitions may produce tuning outcomes. All related benchmark projections share their source group. Generating certificates are not training targets or decoder inputs."
 }
