@@ -6,7 +6,7 @@
   "per_candidate_wall_s": 3.0,
   "independent_tiny_cases": 24,
   "ambiguous_join_guard_h": 0.0000004,
-  "gates": {"minimum_resolved_shared_cases": 300, "bold_oracle_disagreements": 0, "objective_error_tolerance_h": 0.0000001},
+  "gates": {"minimum_resolved_shared_cases": 300, "max_certified_oracle_disagreements": 0, "objective_error_tolerance_h": 0.0000001},
   "final_objective": "Exact duration and vehicle cost from full forward repricing",
   "recovery": "Within the join guard, return UNKNOWN and price forward. Do not treat a timeout or ambiguous join as a proof."
 }

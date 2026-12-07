@@ -288,27 +288,29 @@ class FrontierEngine:
         if abs(checked.duration_h - elapsed) > TIME_TOL_H or checked.departure_kwh[-1] + ENERGY_TOL_KWH < threshold:
             raise InvalidPlan("Open witness disagrees with its time or SOC")
 
-    def _gap(self, frontier, target, deadline):
+    def _gap(self, frontier, target, deadline, *, arrival_only=False):
         instance = self.instance
         source = frontier.order[-1] if frontier.order else 0
         if deadline is not None and perf_counter() >= deadline:
             return (), FrontierCounters(), True
 
         node = instance.nodes[target]
-        opening, latest = node.window_h if node.window_h is not None else (0.0, self._horizon)
-        arrival_bound = min(latest + self._clock_slack, self._horizon - node.service_h)
+        target_window = None if arrival_only else node.window_h
+        target_service = 0.0 if arrival_only else node.service_h
+        opening, latest = target_window if target_window is not None else (0.0, self._horizon)
+        arrival_bound = min(latest + self._clock_slack, self._horizon - target_service)
 
         def travel(pieces, a, b, horizon=None):
             energy, time = instance.energy_kwh[a][b], instance.travel_h[a][b]
-            if b == target and node.window_h is not None:
-                return _service(_travel(pieces, energy, time, b, arrival_bound), opening, node.service_h)
-            return _travel(pieces, energy, time + instance.nodes[b].service_h,
+            if b == target and target_window is not None:
+                return _service(_travel(pieces, energy, time, b, arrival_bound), opening, target_service)
+            return _travel(pieces, energy, time + (target_service if b == target else instance.nodes[b].service_h),
                            b, self._horizon if horizon is None else horizon)
 
         result = travel(frontier.pieces, source, target)
         relaxations, updates, peak = 1, 0, len(result)
         arrival = frontier.minimum_time(0.0) + instance.travel_h[source][target]
-        earliest = max(opening, arrival) + node.service_h
+        earliest = max(opening, arrival) + target_service
         if arrival > arrival_bound or earliest > self._horizon:
             return (), FrontierCounters(relaxations, updates, peak), False
         if target == 0 and result and _pwl.at(result, 0.0).at(0.0) == earliest:

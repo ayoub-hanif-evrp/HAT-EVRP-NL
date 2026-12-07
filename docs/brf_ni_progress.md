@@ -3,8 +3,8 @@
 | Stage | Status | Evidence |
 |---|---|---|
 | 1. Construction diagnosis | COMPLETE | 36/46 primary cheapest insertion covers versus 26/46 with matched route tails. [Diagnosis and raw evidence](brf_ni_stage1_report.md) |
-| 2. Bidirectional resource compatibility | RUNNING | Verify suffix compatibility against full forward repricing. |
-| 3. Learned insertion | NOT RUN | Requires the independent mathematical audit. |
+| 2. Bidirectional resource compatibility | COMPLETE | 614 definitive comparisons agreed with forward pricing, with two boundary fallbacks and 40 independent LP checks. [Derivation and profile](brf_ni_stage2_report.md) |
+| 3. Learned insertion | RUNNING | Prepare matched reconstruction supervision and new development-only validation. |
 | 4. Competitive optimization | NOT RUN | Requires trained end-to-end construction. |
 | 5. Confirmation and manuscript | NOT RUN | Requires competitive development evidence. |
 
