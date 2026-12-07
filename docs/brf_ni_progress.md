@@ -1,0 +1,11 @@
+# BRF-NI research progress
+
+| Stage | Status | Evidence |
+|---|---|---|
+| 1. Construction diagnosis | RUNNING | Frozen matched design in `configs/brf_ni_stage1.json`. |
+| 2. Bidirectional resource compatibility | NOT RUN | Runs after the structural diagnosis. |
+| 3. Learned insertion | NOT RUN | Requires the independent mathematical audit. |
+| 4. Competitive optimization | NOT RUN | Requires trained end-to-end construction. |
+| 5. Confirmation and manuscript | NOT RUN | Requires competitive development evidence. |
+
+The study starts at V4 `435a4b499be50d42fce984925870db3030786129`. The historical code, results and checkpoints remain the frozen comparator. The route physics and scoring continue to use V4's hard service-start windows, directed metric arcs, nonlinear partial charging, fleet cap and independent validator.

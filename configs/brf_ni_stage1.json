@@ -1,0 +1,13 @@
+{
+  "baseline_commit": "435a4b499be50d42fce984925870db3030786129",
+  "objective": "V4 exact elapsed route time plus the fixed vehicle cost",
+  "development": {"seed": 850110000, "sizes": [20, 50], "count": 120, "primary_count": 48},
+  "budget_s": {"20": 1.25, "50": 2.75},
+  "starts": 3,
+  "search_spaces": ["append", "route_tails", "insertion"],
+  "decision_rules": ["cheapest", "regret"],
+  "regret": "Subtract the best exact placement cost from the best placement on another route. Prioritize a sole feasible route, then greatest regret, lowest best cost, and smallest customer ID. Cheapest uses the same common V4 deadline/distance customer orders for each restart.",
+  "gate": {"primary_coverage_gain_pp": 10, "max_primary_objective_excess_percent": 3, "minimum_primary_common_covers": 8, "independent_validation_percent": 100, "bootstrap_replicates": 10000},
+  "diagnosis": {"historical_failed_rows_per_size": 9, "beam_width": 4, "expansion_cap": 6, "historical_teacher_budget_multiplier": 4, "trace_watch_depth_before_end": 2},
+  "discipline": "Fresh witnessed development and stratified historical development failures only. Preserve V4 bytes. A structural gate permits mathematical work, not expensive training. Independent locked data, new physical strata and learner tuning remain outside Stage 1."
+}
