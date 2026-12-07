@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "AGREE": 798,
+    "INDEPENDENT_INFEASIBLE": 89,
+    "UNRESOLVED": 118
+  },
+  "max_difference_h": 1.7763568394002505e-15,
+  "wall_per_method_s": 0.5,
+  "elapsed_s": 30.414306700025918
+}

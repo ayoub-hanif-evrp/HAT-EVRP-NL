@@ -5,7 +5,7 @@ The controlling file is [the RF-NCO v3 specification](../prompts/RF_NCO_V3_CODIN
 | Stage | Status | Revision or evidence | Next gate |
 |---|---|---|---|
 | 1 | PASSED | Local tag `rf-nco-v3-stage-01` and [Stage 1 report](stage_01_report.md) | Local gate passed, remote CI verification remains open |
-| 2 | NOT_STARTED | — | Stage 1 acceptance |
+| 2 | RUNNING | [Resource-function proof](frontier_math.md), open and closed correctness records | Engineering and headroom gate G2 |
 | 3 | NOT_STARTED | — | Stage 2 correctness and headroom |
 | 4 | NOT_STARTED | — | Stage 3 preregistered development decision |
 | 5 | NOT_STARTED | — | Confirmation or documented no-go |
@@ -25,3 +25,12 @@ The controlling file is [the RF-NCO v3 specification](../prompts/RF_NCO_V3_CODIN
 | Clean the active branch | [Removal manifest](../results/v3/stage1/removals.csv) | Removed 1,648 byte-indexed, committed baseline paths after recovery and scope checks |
 | Verify installation and regressions | [Experiment records](../results/v3/stage1/run_manifest.json) | Windows clean install, dependencies, 13 test methods, wheel and CPU smoke passed. Mounted temporary-directory ACL issue resolved for the test. Linux dependency resolution passed, GitHub run remains open |
 | Review mathematical and neural antecedents | [Methods matrix](literature_matrix.md), [research gap](research_gap.md) | Closest methods support a precise empirical contrast. The open-frontier effect and computational tractability remain to be tested |
+
+## Stage 2
+
+| Task | Evidence | Observation |
+|---|---|---|
+| Analytic examples and initial verification | `tests/test_frontier.py`, `results/v3/stage2/open_attempt_01` | The earlier closure-optimal witness lacks direct SOC for the valuable next customer. Two initial unit assertions over-specified tied witnesses. The 240-case rational audit identified one finite/infinite boundary roundoff at the clipped horizon |
+| Corrected open verification | `results/v3/stage2/open_attempt_02` | 4,510 threshold comparisons agree and one lies in the declared energy boundary band. All queried attainable states are independently simulated |
+| Closed-order comparison | `results/v3/stage2/closed_attempt_01` and `closed_attempt_02` | 1,005 candidate orders. Initial implementation had 118 unresolved classifications. After a two-envelope sweep and independent geometric/charging bounds, 824 objectives agree within `1.8e-15 h`, 126 infeasibilities have an analytical bound, and 55 have independent continuous enumeration certificates |
+| Tiny optimum reference | `results/v3/stage2/tiny` | All 36 held-out-from-training tiny controls were solved to optimality and their reconstructed objectives matched independent subset-DP values |

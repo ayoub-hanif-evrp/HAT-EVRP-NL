@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "AGREE": 824,
+    "INDEPENDENT_INFEASIBLE": 55,
+    "INDEPENDENT_INFEASIBLE_LOWER_BOUND": 126
+  },
+  "max_difference_h": 1.7763568394002505e-15,
+  "wall_per_method_s": 0.5,
+  "elapsed_s": 8.745535499998368
+}

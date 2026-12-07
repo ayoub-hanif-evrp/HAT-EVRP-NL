@@ -46,10 +46,12 @@ class SolutionCheck:
     literature_h: float | None
 
 
-def validate_route(instance: Instance, stops, *, order=None):
+def _simulate(instance, stops, order, *, closed):
     stops = tuple(stops)
-    if len(stops) < 3 or stops[0].node != 0 or stops[-1].node != 0:
+    if closed and (len(stops) < 3 or stops[0].node != 0 or stops[-1].node != 0):
         raise InvalidPlan("A nonempty route must start and end at depot 0")
+    if not closed and (len(stops) < 2 or stops[0].node != 0):
+        raise InvalidPlan("A nonempty prefix must start at depot 0")
     soc = instance.battery_kwh
     travel, service, charging, departures, customers = [], [], [], [], []
     for i, stop in enumerate(stops):
@@ -57,8 +59,10 @@ def validate_route(instance: Instance, stops, *, order=None):
         if type(node) is not int or not 0 <= node < len(instance.nodes):
             raise InvalidPlan(f"Unknown node {node}")
         point = instance.nodes[node]
-        if point.kind == Kind.DEPOT and i not in (0, len(stops) - 1):
+        if point.kind == Kind.DEPOT and i != 0 and not (closed and i == len(stops) - 1):
             raise InvalidPlan("Interior depot visit")
+        if not closed and i == len(stops) - 1 and point.kind != Kind.CUSTOMER:
+            raise InvalidPlan("An open prefix must end at its last customer")
         quantity = stop.charge_kwh
         if not isfinite(quantity) or quantity < 0 or (quantity != 0 and point.kind != Kind.STATION):
             raise InvalidPlan("Charging must be nonnegative, finite, and at a station")
@@ -91,6 +95,14 @@ def validate_route(instance: Instance, stops, *, order=None):
     if checked.duration_h > instance.horizon_h + TIME_TOL_H:
         raise InvalidPlan("Route horizon exceeded")
     return checked
+
+
+def validate_route(instance: Instance, stops, *, order=None):
+    return _simulate(instance, stops, order, closed=True)
+
+
+def validate_prefix(instance: Instance, stops, *, order=None):
+    return _simulate(instance, stops, order, closed=False)
 
 
 def validate_solution(instance: Instance, routes):

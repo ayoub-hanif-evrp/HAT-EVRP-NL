@@ -1,0 +1,165 @@
+{
+  "instances": 18,
+  "trial_count": 2740,
+  "trial_outcomes": {
+    "FEASIBLE": 2349,
+    "PROVEN_INFEASIBLE": 391
+  },
+  "median_trial_s": 0.0005500999977812171,
+  "p95_trial_s": 0.014689550010371023,
+  "n80_construction_median_s": 1.49579299998004,
+  "n80_construction_p95_s": 3.282763725052064,
+  "max_pieces": 22,
+  "memory_profile_instance": "v3-development-80-high-833122000",
+  "untraced_live_bytes": 142896,
+  "traced_peak_bytes": 444737,
+  "memory_trial_timed_out": false,
+  "memory_elapsed_s": 5.522948099998757,
+  "timing_scope": "Candidate trials include open-state validation and closing. Matched legacy timing is charged separately. Construction time subtracts legacy calls and still includes warm-cache probes.",
+  "functions": [
+    {
+      "function": "trial_engine",
+      "calls": 1,
+      "cumulative_s": 3.4767680000000003,
+      "exclusive_s": 0.0021132
+    },
+    {
+      "function": "_gap",
+      "calls": 486,
+      "cumulative_s": 3.4351604,
+      "exclusive_s": 0.022900200000000002
+    },
+    {
+      "function": "extend",
+      "calls": 264,
+      "cumulative_s": 3.368729,
+      "exclusive_s": 0.0036145
+    },
+    {
+      "function": "overlay",
+      "calls": 35755,
+      "cumulative_s": 2.5869332000000003,
+      "exclusive_s": 0.8705797000000001
+    },
+    {
+      "function": "relax",
+      "calls": 3276,
+      "cumulative_s": 2.3456083000000003,
+      "exclusive_s": 0.06229730000000001
+    },
+    {
+      "function": "_charge",
+      "calls": 2995,
+      "cumulative_s": 0.6764818,
+      "exclusive_s": 0.0954408
+    },
+    {
+      "function": "append",
+      "calls": 194863,
+      "cumulative_s": 0.4993945,
+      "exclusive_s": 0.2937711
+    },
+    {
+      "function": "travel",
+      "calls": 33246,
+      "cumulative_s": 0.49731200000000003,
+      "exclusive_s": 0.018389700000000002
+    },
+    {
+      "function": "_travel",
+      "calls": 33246,
+      "cumulative_s": 0.4789223,
+      "exclusive_s": 0.22263840000000001
+    },
+    {
+      "function": "<built-in method builtins.min>",
+      "calls": 682092,
+      "cumulative_s": 0.47485930000000004,
+      "exclusive_s": 0.2710975
+    },
+    {
+      "function": "at",
+      "calls": 1918537,
+      "cumulative_s": 0.2611318,
+      "exclusive_s": 0.2611318
+    },
+    {
+      "function": "<lambda>",
+      "calls": 527167,
+      "cumulative_s": 0.20252520000000002,
+      "exclusive_s": 0.1346485
+    },
+    {
+      "function": "<method 'get' of 'dict' objects>",
+      "calls": 1069033,
+      "cumulative_s": 0.1728722,
+      "exclusive_s": 0.1728722
+    },
+    {
+      "function": "<method 'extend' of 'list' objects>",
+      "calls": 22861,
+      "cumulative_s": 0.15004530000000002,
+      "exclusive_s": 0.013000500000000002
+    },
+    {
+      "function": "__init__",
+      "calls": 203415,
+      "cumulative_s": 0.14871900000000002,
+      "exclusive_s": 0.14871900000000002
+    },
+    {
+      "function": "<genexpr>",
+      "calls": 22861,
+      "cumulative_s": 0.13704480000000002,
+      "exclusive_s": 0.07744920000000001
+    },
+    {
+      "function": "<method 'append' of 'list' objects>",
+      "calls": 855475,
+      "cumulative_s": 0.11709530000000001,
+      "exclusive_s": 0.11709530000000001
+    },
+    {
+      "function": "time_at",
+      "calls": 71430,
+      "cumulative_s": 0.1080384,
+      "exclusive_s": 0.06932450000000001
+    },
+    {
+      "function": "close",
+      "calls": 246,
+      "cumulative_s": 0.10138370000000001,
+      "exclusive_s": 0.0014814000000000001
+    },
+    {
+      "function": "<genexpr>",
+      "calls": 41912,
+      "cumulative_s": 0.07595360000000001,
+      "exclusive_s": 0.012812100000000002
+    },
+    {
+      "function": "__init__",
+      "calls": 142588,
+      "cumulative_s": 0.07245510000000001,
+      "exclusive_s": 0.07245510000000001
+    },
+    {
+      "function": "<method 'setdefault' of 'dict' objects>",
+      "calls": 399626,
+      "cumulative_s": 0.0667658,
+      "exclusive_s": 0.0667658
+    },
+    {
+      "function": "<built-in method builtins.sorted>",
+      "calls": 159648,
+      "cumulative_s": 0.0637834,
+      "exclusive_s": 0.063304
+    },
+    {
+      "function": "<built-in method builtins.len>",
+      "calls": 579889,
+      "cumulative_s": 0.06330140000000001,
+      "exclusive_s": 0.06330140000000001
+    }
+  ]
+}
