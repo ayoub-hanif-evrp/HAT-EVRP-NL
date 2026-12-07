@@ -1,0 +1,53 @@
+> python -m pip install --no-build-isolation --no-deps .
+Processing c:\users\ayoub\onedrive - emsi\bureau\phd_work\hat-evrp-nl
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: rf-nco
+  Building wheel for rf-nco (pyproject.toml): started
+  Building wheel for rf-nco (pyproject.toml): finished with status 'done'
+  Created wheel for rf-nco: filename=rf_nco-0.1.0-py3-none-any.whl size=36745 sha256=36b751a56d890b51e26c3c9ef0cecd37f4e2a2fc82dd3054542d710050d3ce24
+  Stored in directory: c:\users\ayoub\appdata\local\pip\cache\wheels\70\29\81\584eb7cfd50461a95c30798586e9ba37369417c22019c09d13
+Successfully built rf-nco
+Installing collected packages: rf-nco
+  Attempting uninstall: rf-nco
+    Found existing installation: rf-nco 0.1.0
+    Uninstalling rf-nco-0.1.0:
+      Successfully uninstalled rf-nco-0.1.0
+Successfully installed rf-nco-0.1.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: <checkout>\.venv\Scripts\python.exe -m pip install --upgrade pip
+exit 0
+> python -m pip check
+No broken requirements found.
+exit 0
+> python -m compileall -q rf_nco experiments tests
+exit 0
+> python -m unittest discover -s tests -v
+test_checker_rejects_bad_soc_charge_and_coverage (test_cevrp_contract.CevrpContractTests.test_checker_rejects_bad_soc_charge_and_coverage) ... ok
+test_co_location_is_rejected_and_remaining_inputs_are_immutable (test_cevrp_contract.CevrpContractTests.test_co_location_is_rejected_and_remaining_inputs_are_immutable) ... ok
+test_directed_metric_checks_customer_intermediaries (test_cevrp_contract.CevrpContractTests.test_directed_metric_checks_customer_intermediaries) ... ok
+test_partial_charge_with_repeat_and_exact_component_recomposition (test_cevrp_contract.CevrpContractTests.test_partial_charge_with_repeat_and_exact_component_recomposition) ... ok
+test_payload_independent_of_physical_arc_values (test_cevrp_contract.CevrpContractTests.test_payload_independent_of_physical_arc_values) ... ok
+test_pwl_knots_and_invalid_curves (test_cevrp_contract.CevrpContractTests.test_pwl_knots_and_invalid_curves) ... ok
+test_scientific_variants_preserve_units_and_references (test_cevrp_contract.CevrpContractTests.test_scientific_variants_preserve_units_and_references) ... ok
+test_complete_no_charge_control_has_single_attainable_state_per_prefix (test_frontier.FrontierTests.test_complete_no_charge_control_has_single_attainable_state_per_prefix) ... ok
+test_control_and_cache_isolation (test_frontier.FrontierTests.test_control_and_cache_isolation) ... ok
+test_direct_closure_witness_can_hide_better_continuation (test_frontier.FrontierTests.test_direct_closure_witness_can_hide_better_continuation) ... ok
+test_envelope_crossing_tie_gap_and_isolated_point (test_frontier.FrontierTests.test_envelope_crossing_tie_gap_and_isolated_point) ... ok
+test_real_witness_and_closed_optimum (test_frontier.FrontierTests.test_real_witness_and_closed_optimum) ... ok
+test_bounded_reference_stress (test_legacy_oracle.StageOneOracleTests.test_bounded_reference_stress) ... ok
+test_continuous_reference (test_legacy_oracle.StageOneOracleTests.test_continuous_reference) ... ok
+test_dimacs_export_requires_metadata_and_preserves_existing_file (test_legacy_oracle.StageOneOracleTests.test_dimacs_export_requires_metadata_and_preserves_existing_file) ... ok
+test_failures_are_not_cached (test_legacy_oracle.StageOneOracleTests.test_failures_are_not_cached) ... ok
+test_fast_path_and_fingerprints (test_legacy_oracle.StageOneOracleTests.test_fast_path_and_fingerprints) ... ok
+test_invalid_physics (test_legacy_oracle.StageOneOracleTests.test_invalid_physics) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.160s
+
+OK
+exit 0
+> python -c from pathlib import Path; from rf_nco import frontier; assert 'site-packages' in Path(frontier.__file__).parts; from rf_nco.cli import smoke_instance; from rf_nco.frontier import FrontierEngine; i=smoke_instance(); engine=FrontierEngine(i); f=engine.initial_frontier(); f=engine.extend(f,1).frontier; f=engine.extend(f,2).frontier; result=engine.close(f); assert result.status.value=='FEASIBLE'; print('Installed frontier closed duration',result.duration_h)
+Installed frontier closed duration 1.3833333333333333
+exit 0

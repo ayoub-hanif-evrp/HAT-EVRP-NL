@@ -1,0 +1,32 @@
+{
+  "namespace": 835100000,
+  "counts": {
+    "20-no_charge": 16,
+    "20-low": 16,
+    "20-high": 16,
+    "40-no_charge": 16,
+    "40-low": 16,
+    "40-high": 16,
+    "80-no_charge": 16,
+    "80-low": 16,
+    "80-high": 32
+  },
+  "generation": {
+    "counts": {
+      "frontier_diagnostic": {
+        "WITNESSED": 160,
+        "rejected_draws": 3
+      }
+    },
+    "parent_geometries": 160,
+    "distinct_instances": 160,
+    "sensitivity_instances": 0,
+    "distinct_base_seeds": 160
+  },
+  "sha256": {
+    "draws.jsonl": "257f7984bd8675fb504bdb9e4e492860f49da5c95e6ece5d2e3c62eda4a29401",
+    "sensitivity.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "synthetic.jsonl": "9cdac805d4ec7015409e4390eef59e1cb943ad6592d505d3db9d0637292bf554"
+  },
+  "purpose": "Single predeclared correction for unsafe removal of high-SOC alternatives from a no-charge control frontier"
+}

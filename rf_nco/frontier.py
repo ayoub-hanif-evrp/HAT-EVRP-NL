@@ -138,7 +138,6 @@ class FrontierEngine:
         self.cache_capacity = cache_capacity
         self._cache = OrderedDict()
         self._horizon = instance.horizon_h + TIME_TOL_H
-        self._no_charge = instance.charging_unnecessary_under_horizon()
         self._station_arcs = tuple(tuple(s for s in instance.stations if s != i
                                          and instance.energy_kwh[i][s] <= instance.battery_kwh
                                          and instance.travel_h[i][s] <= self._horizon)
@@ -213,8 +212,6 @@ class FrontierEngine:
 
         result = travel(frontier.pieces, source, target)
         relaxations, updates, peak = 1, 0, len(result)
-        if self._no_charge:
-            return result, FrontierCounters(relaxations, updates, peak), False
         earliest = frontier.minimum_time(0.0) + instance.travel_h[source][target] + instance.nodes[target].service_h
         if earliest > self._horizon:
             return (), FrontierCounters(relaxations, updates, peak), False

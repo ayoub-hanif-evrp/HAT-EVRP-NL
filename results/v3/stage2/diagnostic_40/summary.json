@@ -1,0 +1,115 @@
+{
+  "instances": 40,
+  "cells": {
+    "40-no_charge": {
+      "cases": 16,
+      "states": 96,
+      "comparisons": {
+        "S": {
+          "mean_relative_objective_saving": 0.0,
+          "relative_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_saving_h": 0.0,
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "E": {
+          "mean_relative_objective_saving": 0.0,
+          "relative_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_saving_h": 0.0,
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "40-low": {
+      "cases": 16,
+      "states": 96,
+      "comparisons": {
+        "S": {
+          "mean_relative_objective_saving": -7.245627034647252e-05,
+          "relative_95_ci": [
+            -0.003931050965132462,
+            0.0035628222147584734
+          ],
+          "mean_saving_h": -0.0038816034893798257,
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "E": {
+          "mean_relative_objective_saving": 0.002899831882292153,
+          "relative_95_ci": [
+            -0.0025955573201992127,
+            0.009736488993177667
+          ],
+          "mean_saving_h": 0.06721230840807513,
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "20-high": {
+      "cases": 8,
+      "states": 48,
+      "comparisons": {
+        "S": {
+          "mean_relative_objective_saving": 0.0023695212555222786,
+          "relative_95_ci": [
+            0.0,
+            0.007108563766566836
+          ],
+          "mean_saving_h": 0.045042063182669345,
+          "material_regret_instance_fraction": 0.25,
+          "material_fraction_95_ci": [
+            0.0,
+            0.625
+          ]
+        },
+        "E": {
+          "mean_relative_objective_saving": 0.0023695212555222786,
+          "relative_95_ci": [
+            0.0,
+            0.007108563766566836
+          ],
+          "mean_saving_h": 0.045042063182669345,
+          "material_regret_instance_fraction": 0.25,
+          "material_fraction_95_ci": [
+            0.0,
+            0.625
+          ]
+        }
+      }
+    }
+  },
+  "scalar_near_matches": {},
+  "common_mask_statuses": {
+    "FEASIBLE": 759,
+    "PROVEN_INFEASIBLE": 90
+  },
+  "candidate_sampling": {
+    "sampled_uniform_feasible": 178,
+    "sampled_uniform_strictly_best": 11
+  },
+  "coverage": {
+    "S": 40,
+    "E": 40,
+    "F": 40
+  }
+}

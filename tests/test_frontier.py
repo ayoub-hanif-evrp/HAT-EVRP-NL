@@ -78,14 +78,59 @@ class FrontierTests(unittest.TestCase):
         root = engine.initial_frontier()
         first = engine.extend(root, 1)
         self.assertEqual(first.status, Status.FEASIBLE)
-        self.assertEqual(first.counters.station_updates, 0)
-        self.assertEqual(len(first.frontier.pieces), 1)
-        self.assertEqual(first.frontier.minimum_time(4.1), inf)
+        self.assertGreater(first.counters.station_updates, 0)
+        self.assertGreater(len(first.frontier.pieces), 1)
+        self.assertAlmostEqual(first.frontier.minimum_time(4.1), 0.41, delta=1e-12)
+        self.assertAlmostEqual(first.frontier.minimum_time(4.1),
+                               solve(i, (1,), threshold=4.1, exact_rational=True).duration_h, delta=1e-12)
         self.assertEqual(engine.close(first.frontier).status, Status.PROVEN_INFEASIBLE)
         self.assertTrue(engine.extend(root, 1).counters.cache_hit)
         self.assertEqual(engine.extend(root, 2, deadline=perf_counter()-1).status, Status.TIMEOUT)
         other = FrontierEngine(valuable_extension())
         self.assertEqual(other.extend(root, 2).status, Status.ERROR)
+
+    def test_direct_closure_witness_can_hide_better_continuation(self):
+        original = valuable_extension()
+        points = tuple(replace(node, x_km=x) for node, x in zip(original.nodes, (0, 6, 13, 3, 14), strict=True))
+        i = Instance.from_points("closure-cost-versus-continuation", points, physics=original.euclidean,
+                                 battery_kwh=12, payload_kg=100, horizon_h=2.3)
+        engine = FrontierEngine(i)
+        prefix = engine.extend(engine.initial_frontier(), 1).frontier
+        close_first = engine.close(prefix)
+        self.assertAlmostEqual(close_first.duration_h, 0.6, delta=1e-12)
+        first_check = validate_route(i, close_first.stops)
+        serviced = next(j for j, stop in enumerate(close_first.stops) if stop.node == 1)
+        self.assertAlmostEqual(first_check.departure_kwh[serviced], 6, delta=1e-12)
+        extended = engine.extend(prefix, 2).frontier
+        close_both = engine.close(extended)
+        self.assertEqual(close_both.status, Status.FEASIBLE)
+        self.assertAlmostEqual(close_both.duration_h, solve(i, (1, 2), close=True, exact_rational=True).duration_h,
+                               delta=1e-12)
+        both_check = validate_route(i, close_both.stops)
+        serviced = next(j for j, stop in enumerate(close_both.stops) if stop.node == 1)
+        self.assertGreater(both_check.departure_kwh[serviced], 6)
+
+    def test_no_charge_optimal_closure_preserves_open_charging_alternatives(self):
+        i = Instance.from_points(
+            "complete-control", (Node(Kind.DEPOT, 0, 0), Node(Kind.CUSTOMER, 2, 0, 1), Node(Kind.CUSTOMER, 3, 0, 1),
+                                 Node(Kind.STATION, 1, 0, curve=Curve((0, 6, 12), (0, 0.2, 0.8)))),
+            physics=Euclidean(20, 1), battery_kwh=12, payload_kg=10, horizon_h=0.5,
+        )
+        self.assertTrue(i.charging_unnecessary_under_horizon())
+        engine = FrontierEngine(i)
+        frontier = engine.initial_frontier()
+        for node in i.customers:
+            frontier = engine.extend(frontier, node).frontier
+            _, physical_soc = frontier.witness(0)
+            target = physical_soc + 0.1
+            expected = solve(i, frontier.order, threshold=target, exact_rational=True)
+            self.assertGreater(frontier.minimum_time(target), frontier.minimum_time(0))
+            self.assertAlmostEqual(frontier.minimum_time(target), expected.duration_h, delta=1e-12)
+        closed = engine.close(frontier)
+        self.assertEqual(closed.status, Status.FEASIBLE)
+        self.assertEqual(validate_route(i, closed.stops).charge_h, 0)
+        self.assertAlmostEqual(closed.duration_h, solve(i, (1, 2), close=True, exact_rational=True).duration_h,
+                               delta=1e-12)
 
 
 if __name__ == "__main__":

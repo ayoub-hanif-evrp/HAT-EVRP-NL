@@ -1,0 +1,165 @@
+{
+  "instances": 18,
+  "trial_count": 2740,
+  "trial_outcomes": {
+    "FEASIBLE": 2349,
+    "PROVEN_INFEASIBLE": 391
+  },
+  "median_trial_s": 0.0027654500008793548,
+  "p95_trial_s": 0.026626165010384284,
+  "n80_construction_median_s": 2.3553961000143318,
+  "n80_construction_p95_s": 5.988175825215876,
+  "max_pieces": 22,
+  "memory_profile_instance": "v3-development-80-high-833122000",
+  "untraced_live_bytes": 120016,
+  "traced_peak_bytes": 424457,
+  "memory_trial_timed_out": false,
+  "memory_elapsed_s": 8.676279199979035,
+  "timing_scope": "Candidate trials include open-state validation and closing. Matched legacy timing is charged separately. Construction time subtracts legacy calls and still includes warm-cache probes.",
+  "functions": [
+    {
+      "function": "trial_engine",
+      "calls": 1,
+      "cumulative_s": 5.1665476,
+      "exclusive_s": 0.0034472
+    },
+    {
+      "function": "_gap",
+      "calls": 486,
+      "cumulative_s": 5.1001651,
+      "exclusive_s": 0.0343146
+    },
+    {
+      "function": "extend",
+      "calls": 264,
+      "cumulative_s": 4.992272300000001,
+      "exclusive_s": 0.006726
+    },
+    {
+      "function": "overlay",
+      "calls": 35755,
+      "cumulative_s": 3.8214676,
+      "exclusive_s": 1.2566531
+    },
+    {
+      "function": "relax",
+      "calls": 3276,
+      "cumulative_s": 3.4852877,
+      "exclusive_s": 0.09251490000000001
+    },
+    {
+      "function": "_charge",
+      "calls": 2995,
+      "cumulative_s": 0.9981064000000001,
+      "exclusive_s": 0.1428053
+    },
+    {
+      "function": "travel",
+      "calls": 33246,
+      "cumulative_s": 0.7548113000000001,
+      "exclusive_s": 0.0294289
+    },
+    {
+      "function": "append",
+      "calls": 194863,
+      "cumulative_s": 0.7303446,
+      "exclusive_s": 0.42307490000000003
+    },
+    {
+      "function": "_travel",
+      "calls": 33246,
+      "cumulative_s": 0.7253824000000001,
+      "exclusive_s": 0.3277389
+    },
+    {
+      "function": "<built-in method builtins.min>",
+      "calls": 682092,
+      "cumulative_s": 0.7024175,
+      "exclusive_s": 0.40729930000000003
+    },
+    {
+      "function": "at",
+      "calls": 1918537,
+      "cumulative_s": 0.39537170000000005,
+      "exclusive_s": 0.39537170000000005
+    },
+    {
+      "function": "<lambda>",
+      "calls": 527167,
+      "cumulative_s": 0.2932194,
+      "exclusive_s": 0.19006420000000002
+    },
+    {
+      "function": "<method 'get' of 'dict' objects>",
+      "calls": 1069033,
+      "cumulative_s": 0.2676657,
+      "exclusive_s": 0.2676657
+    },
+    {
+      "function": "__init__",
+      "calls": 203415,
+      "cumulative_s": 0.23393930000000002,
+      "exclusive_s": 0.23393930000000002
+    },
+    {
+      "function": "<method 'extend' of 'list' objects>",
+      "calls": 22861,
+      "cumulative_s": 0.2242298,
+      "exclusive_s": 0.0204066
+    },
+    {
+      "function": "<genexpr>",
+      "calls": 22861,
+      "cumulative_s": 0.2038232,
+      "exclusive_s": 0.1128814
+    },
+    {
+      "function": "<method 'append' of 'list' objects>",
+      "calls": 855475,
+      "cumulative_s": 0.17940260000000002,
+      "exclusive_s": 0.17940260000000002
+    },
+    {
+      "function": "close",
+      "calls": 246,
+      "cumulative_s": 0.1657093,
+      "exclusive_s": 0.0022266
+    },
+    {
+      "function": "time_at",
+      "calls": 71430,
+      "cumulative_s": 0.1581394,
+      "exclusive_s": 0.1013021
+    },
+    {
+      "function": "__init__",
+      "calls": 142588,
+      "cumulative_s": 0.11403790000000001,
+      "exclusive_s": 0.11403790000000001
+    },
+    {
+      "function": "<genexpr>",
+      "calls": 41912,
+      "cumulative_s": 0.1130453,
+      "exclusive_s": 0.0185267
+    },
+    {
+      "function": "<built-in method builtins.sorted>",
+      "calls": 159648,
+      "cumulative_s": 0.10194940000000001,
+      "exclusive_s": 0.1011916
+    },
+    {
+      "function": "<method 'setdefault' of 'dict' objects>",
+      "calls": 399626,
+      "cumulative_s": 0.10129490000000001,
+      "exclusive_s": 0.10129490000000001
+    },
+    {
+      "function": "restrict",
+      "calls": 34924,
+      "cumulative_s": 0.09451860000000001,
+      "exclusive_s": 0.039401900000000004
+    }
+  ]
+}

@@ -369,10 +369,12 @@ def summarize(rows, policy):
                 reduction = np.array([mean((s["regrets_h"][method]-s["regrets_h"]["F"])/r["teacher"]["objective_h"]
                                            for s in r["states"]) if r["states"] else 0.0 for r in group])
                 lower, upper = np.quantile(delta[samples].mean(axis=1), (0.025, 0.975))
+                hours_low, hours_high = np.quantile((x-f_obj)[samples].mean(axis=1), (0.025, 0.975))
                 material = reduction >= policy["headroom"]["min_relative_reference_regret_reduction"]
                 fraction_low, fraction_high = np.quantile(material[samples].mean(axis=1), (0.025, 0.975))
                 pairs[method] = dict(mean_relative_objective_saving=float(delta.mean()), relative_95_ci=[float(lower), float(upper)],
-                                     mean_saving_h=float((x-f_obj).mean()), material_regret_instance_fraction=float(material.mean()),
+                                     mean_saving_h=float((x-f_obj).mean()), saving_h_95_ci=[float(hours_low), float(hours_high)],
+                                     material_regret_instance_fraction=float(material.mean()),
                                      material_fraction_95_ci=[float(fraction_low), float(fraction_high)])
             strata[f"{size}-{regime}"] = dict(cases=len(group), states=sum(len(r["states"]) for r in group),
                                              comparisons=pairs)
@@ -409,13 +411,14 @@ def summarize(rows, policy):
 def main():
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("--output", type=Path, required=True)
+    cli.add_argument("--manifest", type=Path, default=ROOT / "data/manifests/synthetic.jsonl")
     cli.add_argument("--skip", type=int, default=0)
     cli.add_argument("--take", type=int, default=160)
     args = cli.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     data = read(CONFIG)
     policy = read(PROTOCOL)
-    inputs = (r for r in records(ROOT / "data/manifests/synthetic.jsonl") if r["split"] == policy["data_role"])
+    inputs = (r for r in records(args.manifest) if r["split"] == policy["data_role"])
     results = []
     with open_output(args.output, "diagnostic.jsonl") as stream:
         for row in islice(inputs, args.skip, args.skip+args.take):
