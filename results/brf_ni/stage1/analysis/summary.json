@@ -1,0 +1,1194 @@
+{
+  "cohorts": {
+    "all": {
+      "cases": 118,
+      "methods": {
+        "append_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 117,
+            "FEASIBLE": 1
+          },
+          "median_wall_s": 0.0008192999957827851,
+          "median_exact_calls": 25.0,
+          "mean_objective_h": 20.0053927324823,
+          "charging_share": 0.0019106185845624015,
+          "charged_routes": 1
+        },
+        "append_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 118
+          },
+          "median_wall_s": 0.02318990000640042,
+          "median_exact_calls": 274.0,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "insertion_cheapest": {
+          "statuses": {
+            "FEASIBLE": 100,
+            "NO_PLACEMENT": 18
+          },
+          "median_wall_s": 0.026704149990109727,
+          "median_exact_calls": 125.0,
+          "mean_objective_h": 27.68710531603748,
+          "charging_share": 0.01298059601035498,
+          "charged_routes": 129
+        },
+        "insertion_regret": {
+          "statuses": {
+            "FEASIBLE": 84,
+            "NO_PLACEMENT": 32,
+            "TIMEOUT": 2
+          },
+          "median_wall_s": 0.05784259999927599,
+          "median_exact_calls": 417.0,
+          "mean_objective_h": 25.795254585095822,
+          "charging_share": 0.011528543144485037,
+          "charged_routes": 93
+        },
+        "route_tails_cheapest": {
+          "statuses": {
+            "FEASIBLE": 81,
+            "NO_PLACEMENT": 37
+          },
+          "median_wall_s": 0.008629899995867163,
+          "median_exact_calls": 80.0,
+          "mean_objective_h": 29.00777367683857,
+          "charging_share": 0.015067389922659756,
+          "charged_routes": 116
+        },
+        "route_tails_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 87,
+            "FEASIBLE": 31
+          },
+          "median_wall_s": 0.03744094999274239,
+          "median_exact_calls": 363.5,
+          "mean_objective_h": 28.896484019244483,
+          "charging_share": 0.0046078824223698125,
+          "charged_routes": 17
+        },
+        "v4_classical_search": {
+          "statuses": {
+            "FEASIBLE": 105,
+            "UNKNOWN": 13
+          },
+          "median_wall_s": 0.08839739998802543,
+          "median_exact_calls": 196.0,
+          "mean_objective_h": 25.73883988807033,
+          "charging_share": 0.009918045457173149,
+          "charged_routes": 99
+        }
+      },
+      "comparisons": [
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "append_cheapest",
+          "coverage_gain_pp": 83.89830508474576,
+          "coverage_ci_pp": [
+            77.11864406779661,
+            90.67796610169492
+          ],
+          "common": 1,
+          "objective_excess_pct": -25.590213718390984,
+          "objective_ci_pct": [
+            -25.590213718390984,
+            -25.590213718390984
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "route_tails_cheapest",
+          "coverage_gain_pp": 16.101694915254235,
+          "coverage_ci_pp": [
+            9.322033898305085,
+            23.728813559322035
+          ],
+          "common": 79,
+          "objective_excess_pct": -6.401081755698732,
+          "objective_ci_pct": [
+            -7.645508089692008,
+            -5.240459089058004
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "append_regret",
+          "coverage_gain_pp": 71.1864406779661,
+          "coverage_ci_pp": [
+            62.71186440677966,
+            79.66101694915254
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "route_tails_regret",
+          "coverage_gain_pp": 44.91525423728814,
+          "coverage_ci_pp": [
+            35.59322033898305,
+            54.23728813559322
+          ],
+          "common": 30,
+          "objective_excess_pct": -7.504897241856236,
+          "objective_ci_pct": [
+            -10.567442357813281,
+            -4.386170448990587
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -4.23728813559322,
+          "coverage_ci_pp": [
+            -9.322033898305085,
+            0.847457627118644
+          ],
+          "common": 98,
+          "objective_excess_pct": 9.825858622874494,
+          "objective_ci_pct": [
+            7.991527322479632,
+            11.702408337951617
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -17.796610169491526,
+          "coverage_ci_pp": [
+            -26.27118644067797,
+            -9.322033898305085
+          ],
+          "common": 79,
+          "objective_excess_pct": 8.180168171838936,
+          "objective_ci_pct": [
+            6.494534449027006,
+            9.944444585443309
+          ]
+        }
+      ]
+    },
+    "primary": {
+      "cases": 46,
+      "methods": {
+        "append_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 46
+          },
+          "median_wall_s": 0.0008024999988265336,
+          "median_exact_calls": 17.5,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "append_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 46
+          },
+          "median_wall_s": 0.062100799987092614,
+          "median_exact_calls": 282.5,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "insertion_cheapest": {
+          "statuses": {
+            "FEASIBLE": 36,
+            "NO_PLACEMENT": 10
+          },
+          "median_wall_s": 0.03879144998791162,
+          "median_exact_calls": 107.5,
+          "mean_objective_h": 29.486103278776287,
+          "charging_share": 0.018603886287018694,
+          "charged_routes": 67
+        },
+        "insertion_regret": {
+          "statuses": {
+            "FEASIBLE": 25,
+            "NO_PLACEMENT": 20,
+            "TIMEOUT": 1
+          },
+          "median_wall_s": 0.21738654999353457,
+          "median_exact_calls": 453.0,
+          "mean_objective_h": 26.591876609880345,
+          "charging_share": 0.022369538373468483,
+          "charged_routes": 46
+        },
+        "route_tails_cheapest": {
+          "statuses": {
+            "FEASIBLE": 26,
+            "NO_PLACEMENT": 20
+          },
+          "median_wall_s": 0.008146749998559244,
+          "median_exact_calls": 58.5,
+          "mean_objective_h": 31.22238476293687,
+          "charging_share": 0.027901211596673935,
+          "charged_routes": 59
+        },
+        "route_tails_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 40,
+            "FEASIBLE": 6
+          },
+          "median_wall_s": 0.14613634999841452,
+          "median_exact_calls": 363.5,
+          "mean_objective_h": 21.571898076024194,
+          "charging_share": 0.014230947968774223,
+          "charged_routes": 5
+        },
+        "v4_classical_search": {
+          "statuses": {
+            "FEASIBLE": 38,
+            "UNKNOWN": 8
+          },
+          "median_wall_s": 0.07601814999361522,
+          "median_exact_calls": 185.5,
+          "mean_objective_h": 28.4767771366412,
+          "charging_share": 0.015906545036281333,
+          "charged_routes": 57
+        }
+      },
+      "comparisons": [
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "append_cheapest",
+          "coverage_gain_pp": 78.26086956521739,
+          "coverage_ci_pp": [
+            65.21739130434783,
+            89.13043478260869
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "route_tails_cheapest",
+          "coverage_gain_pp": 21.73913043478261,
+          "coverage_ci_pp": [
+            8.695652173913043,
+            34.78260869565217
+          ],
+          "common": 25,
+          "objective_excess_pct": -7.413225456191298,
+          "objective_ci_pct": [
+            -9.806675940211974,
+            -5.308206673042194
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "append_regret",
+          "coverage_gain_pp": 54.347826086956516,
+          "coverage_ci_pp": [
+            39.130434782608695,
+            69.56521739130434
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "route_tails_regret",
+          "coverage_gain_pp": 41.30434782608695,
+          "coverage_ci_pp": [
+            26.08695652173913,
+            56.52173913043478
+          ],
+          "common": 5,
+          "objective_excess_pct": -7.21007500722735,
+          "objective_ci_pct": [
+            -11.597578459695884,
+            -3.207337922387028
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -4.3478260869565215,
+          "coverage_ci_pp": [
+            -13.043478260869565,
+            4.3478260869565215
+          ],
+          "common": 35,
+          "objective_excess_pct": 2.8112565224309054,
+          "objective_ci_pct": [
+            1.775042803651097,
+            4.007758414380059
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -28.26086956521739,
+          "coverage_ci_pp": [
+            -43.47826086956522,
+            -10.869565217391305
+          ],
+          "common": 22,
+          "objective_excess_pct": 3.5590466337742286,
+          "objective_ci_pct": [
+            1.7616866687366286,
+            5.507022960307325
+          ]
+        }
+      ]
+    },
+    "primary_20": {
+      "cases": 22,
+      "methods": {
+        "append_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 22
+          },
+          "median_wall_s": 0.00031415000557899475,
+          "median_exact_calls": 10.0,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "append_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 22
+          },
+          "median_wall_s": 0.012683900000411086,
+          "median_exact_calls": 100.5,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "insertion_cheapest": {
+          "statuses": {
+            "FEASIBLE": 20,
+            "NO_PLACEMENT": 2
+          },
+          "median_wall_s": 0.011168850003741682,
+          "median_exact_calls": 75.5,
+          "mean_objective_h": 17.9076677999522,
+          "charging_share": 0.03202820467683928,
+          "charged_routes": 29
+        },
+        "insertion_regret": {
+          "statuses": {
+            "FEASIBLE": 17,
+            "NO_PLACEMENT": 5
+          },
+          "median_wall_s": 0.028241250009159558,
+          "median_exact_calls": 163.5,
+          "mean_objective_h": 18.83282298109978,
+          "charging_share": 0.037615845251751434,
+          "charged_routes": 29
+        },
+        "route_tails_cheapest": {
+          "statuses": {
+            "FEASIBLE": 15,
+            "NO_PLACEMENT": 7
+          },
+          "median_wall_s": 0.005421199995907955,
+          "median_exact_calls": 35.5,
+          "mean_objective_h": 20.24089944593796,
+          "charging_share": 0.043519980882853755,
+          "charged_routes": 30
+        },
+        "route_tails_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 17,
+            "FEASIBLE": 5
+          },
+          "median_wall_s": 0.02103279999573715,
+          "median_exact_calls": 153.5,
+          "mean_objective_h": 17.077032035832598,
+          "charging_share": 0.015906988037034556,
+          "charged_routes": 3
+        },
+        "v4_classical_search": {
+          "statuses": {
+            "FEASIBLE": 20,
+            "UNKNOWN": 2
+          },
+          "median_wall_s": 0.02839954999217298,
+          "median_exact_calls": 122.0,
+          "mean_objective_h": 17.51353890616743,
+          "charging_share": 0.03088944278702717,
+          "charged_routes": 28
+        }
+      },
+      "comparisons": [
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "append_cheapest",
+          "coverage_gain_pp": 90.9090909090909,
+          "coverage_ci_pp": [
+            77.27272727272727,
+            100.0
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "route_tails_cheapest",
+          "coverage_gain_pp": 22.727272727272727,
+          "coverage_ci_pp": [
+            9.090909090909092,
+            40.909090909090914
+          ],
+          "common": 15,
+          "objective_excess_pct": -8.541935809231665,
+          "objective_ci_pct": [
+            -12.04613445246362,
+            -5.4487487403960895
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "append_regret",
+          "coverage_gain_pp": 77.27272727272727,
+          "coverage_ci_pp": [
+            59.09090909090909,
+            90.9090909090909
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "route_tails_regret",
+          "coverage_gain_pp": 54.54545454545454,
+          "coverage_ci_pp": [
+            27.27272727272727,
+            77.27272727272727
+          ],
+          "common": 4,
+          "objective_excess_pct": -7.68381081779692,
+          "objective_ci_pct": [
+            -13.91563704294586,
+            -1.1674977638761352
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": 0,
+          "coverage_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "common": 20,
+          "objective_excess_pct": 2.065992028383806,
+          "objective_ci_pct": [
+            0.8196987671683078,
+            3.7165003879218306
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -13.636363636363635,
+          "coverage_ci_pp": [
+            -31.818181818181817,
+            4.545454545454546
+          ],
+          "common": 16,
+          "objective_excess_pct": 1.893662565696192,
+          "objective_ci_pct": [
+            0.24720193160962148,
+            3.962478750468011
+          ]
+        }
+      ]
+    },
+    "primary_50": {
+      "cases": 24,
+      "methods": {
+        "append_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 24
+          },
+          "median_wall_s": 0.002014100013184361,
+          "median_exact_calls": 29.0,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "append_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 24
+          },
+          "median_wall_s": 0.2523096000077203,
+          "median_exact_calls": 377.0,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "insertion_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 8,
+            "FEASIBLE": 16
+          },
+          "median_wall_s": 0.19872334999672603,
+          "median_exact_calls": 215.0,
+          "mean_objective_h": 43.95914762730639,
+          "charging_share": 0.011768044171634772,
+          "charged_routes": 38
+        },
+        "insertion_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 15,
+            "FEASIBLE": 8,
+            "TIMEOUT": 1
+          },
+          "median_wall_s": 0.7869023499952164,
+          "median_exact_calls": 712.0,
+          "mean_objective_h": 43.079865571039036,
+          "charging_share": 0.008206231133765417,
+          "charged_routes": 17
+        },
+        "route_tails_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 13,
+            "FEASIBLE": 11
+          },
+          "median_wall_s": 0.03959519999625627,
+          "median_exact_calls": 107.0,
+          "mean_objective_h": 46.197137467935384,
+          "charging_share": 0.01856952542268173,
+          "charged_routes": 29
+        },
+        "route_tails_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 23,
+            "FEASIBLE": 1
+          },
+          "median_wall_s": 0.6812435000028927,
+          "median_exact_calls": 592.0,
+          "mean_objective_h": 44.04622827698218,
+          "charging_share": 0.010981885443030326,
+          "charged_routes": 2
+        },
+        "v4_classical_search": {
+          "statuses": {
+            "FEASIBLE": 18,
+            "UNKNOWN": 6
+          },
+          "median_wall_s": 0.5827871000074083,
+          "median_exact_calls": 279.5,
+          "mean_objective_h": 40.658152948278726,
+          "charging_share": 0.008735547512976902,
+          "charged_routes": 29
+        }
+      },
+      "comparisons": [
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "append_cheapest",
+          "coverage_gain_pp": 66.66666666666666,
+          "coverage_ci_pp": [
+            45.83333333333333,
+            83.33333333333334
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "route_tails_cheapest",
+          "coverage_gain_pp": 20.833333333333336,
+          "coverage_ci_pp": [
+            0.0,
+            41.66666666666667
+          ],
+          "common": 10,
+          "objective_excess_pct": -5.720159926630748,
+          "objective_ci_pct": [
+            -8.21916712352047,
+            -3.16103645350514
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "append_regret",
+          "coverage_gain_pp": 33.33333333333333,
+          "coverage_ci_pp": [
+            16.666666666666664,
+            54.166666666666664
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "route_tails_regret",
+          "coverage_gain_pp": 29.166666666666668,
+          "coverage_ci_pp": [
+            12.5,
+            45.83333333333333
+          ],
+          "common": 1,
+          "objective_excess_pct": -5.315131764949066,
+          "objective_ci_pct": [
+            -5.315131764949066,
+            -5.315131764949066
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -8.333333333333332,
+          "coverage_ci_pp": [
+            -25.0,
+            8.333333333333332
+          ],
+          "common": 15,
+          "objective_excess_pct": 3.804942514493705,
+          "objective_ci_pct": [
+            2.2661263630056827,
+            5.4551725980022185
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -41.66666666666667,
+          "coverage_ci_pp": [
+            -66.66666666666666,
+            -16.666666666666664
+          ],
+          "common": 6,
+          "objective_excess_pct": 8.00007081531566,
+          "objective_ci_pct": [
+            5.285889840684552,
+            10.718919959261434
+          ]
+        }
+      ]
+    },
+    "ordinary": {
+      "cases": 36,
+      "methods": {
+        "append_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 35,
+            "FEASIBLE": 1
+          },
+          "median_wall_s": 0.0006405499880202115,
+          "median_exact_calls": 27.5,
+          "mean_objective_h": 20.0053927324823,
+          "charging_share": 0.0019106185845624015,
+          "charged_routes": 1
+        },
+        "append_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 36
+          },
+          "median_wall_s": 0.011051050008973107,
+          "median_exact_calls": 275.5,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "insertion_cheapest": {
+          "statuses": {
+            "FEASIBLE": 33,
+            "NO_PLACEMENT": 3
+          },
+          "median_wall_s": 0.015771699996548705,
+          "median_exact_calls": 122.5,
+          "mean_objective_h": 24.467580863472612,
+          "charging_share": 0.0012253764905389842,
+          "charged_routes": 9
+        },
+        "insertion_regret": {
+          "statuses": {
+            "FEASIBLE": 29,
+            "NO_PLACEMENT": 7
+          },
+          "median_wall_s": 0.03192084998590872,
+          "median_exact_calls": 416.5,
+          "mean_objective_h": 22.783372366779474,
+          "charging_share": 0.0010900756045484604,
+          "charged_routes": 3
+        },
+        "route_tails_cheapest": {
+          "statuses": {
+            "FEASIBLE": 29,
+            "NO_PLACEMENT": 7
+          },
+          "median_wall_s": 0.00549004998174496,
+          "median_exact_calls": 105.0,
+          "mean_objective_h": 25.03365241652099,
+          "charging_share": 0.0022246619662980977,
+          "charged_routes": 12
+        },
+        "route_tails_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 25,
+            "FEASIBLE": 11
+          },
+          "median_wall_s": 0.023390600021230057,
+          "median_exact_calls": 353.5,
+          "mean_objective_h": 29.954607797722968,
+          "charging_share": 0.0,
+          "charged_routes": 0
+        },
+        "v4_classical_search": {
+          "statuses": {
+            "FEASIBLE": 34,
+            "UNKNOWN": 2
+          },
+          "median_wall_s": 0.04953269998077303,
+          "median_exact_calls": 148.5,
+          "mean_objective_h": 21.64312740563057,
+          "charging_share": 0.0012102711119156002,
+          "charged_routes": 5
+        }
+      },
+      "comparisons": [
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "append_cheapest",
+          "coverage_gain_pp": 88.88888888888889,
+          "coverage_ci_pp": [
+            77.77777777777779,
+            97.22222222222221
+          ],
+          "common": 1,
+          "objective_excess_pct": -25.590213718390984,
+          "objective_ci_pct": [
+            -25.590213718390984,
+            -25.590213718390984
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "route_tails_cheapest",
+          "coverage_gain_pp": 11.11111111111111,
+          "coverage_ci_pp": [
+            0.0,
+            25.0
+          ],
+          "common": 28,
+          "objective_excess_pct": -5.170114356049353,
+          "objective_ci_pct": [
+            -7.127081262542614,
+            -3.3425547279274825
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "append_regret",
+          "coverage_gain_pp": 80.55555555555556,
+          "coverage_ci_pp": [
+            66.66666666666666,
+            91.66666666666666
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "route_tails_regret",
+          "coverage_gain_pp": 50.0,
+          "coverage_ci_pp": [
+            33.33333333333333,
+            66.66666666666666
+          ],
+          "common": 11,
+          "objective_excess_pct": -7.599774383471427,
+          "objective_ci_pct": [
+            -12.141605579920487,
+            -2.436976748406989
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -2.7777777777777777,
+          "coverage_ci_pp": [
+            -11.11111111111111,
+            5.555555555555555
+          ],
+          "common": 32,
+          "objective_excess_pct": 12.215299413766704,
+          "objective_ci_pct": [
+            8.79915193598458,
+            15.794232925939726
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -13.88888888888889,
+          "coverage_ci_pp": [
+            -27.77777777777778,
+            0.0
+          ],
+          "common": 28,
+          "objective_excess_pct": 9.25355739955028,
+          "objective_ci_pct": [
+            6.154632762978765,
+            12.634917019532407
+          ]
+        }
+      ]
+    },
+    "high": {
+      "cases": 76,
+      "methods": {
+        "append_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 76
+          },
+          "median_wall_s": 0.0009298500081058592,
+          "median_exact_calls": 23.0,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "append_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 76
+          },
+          "median_wall_s": 0.039619749994017184,
+          "median_exact_calls": 274.0,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "insertion_cheapest": {
+          "statuses": {
+            "FEASIBLE": 61,
+            "NO_PLACEMENT": 15
+          },
+          "median_wall_s": 0.046665149988257326,
+          "median_exact_calls": 129.5,
+          "mean_objective_h": 30.67413623179462,
+          "charging_share": 0.018678686446495882,
+          "charged_routes": 120
+        },
+        "insertion_regret": {
+          "statuses": {
+            "FEASIBLE": 50,
+            "NO_PLACEMENT": 24,
+            "TIMEOUT": 2
+          },
+          "median_wall_s": 0.1418649999977788,
+          "median_exact_calls": 417.0,
+          "mean_objective_h": 28.651455811425667,
+          "charging_share": 0.016934449027717558,
+          "charged_routes": 90
+        },
+        "route_tails_cheapest": {
+          "statuses": {
+            "FEASIBLE": 47,
+            "NO_PLACEMENT": 29
+          },
+          "median_wall_s": 0.01392850000411272,
+          "median_exact_calls": 76.0,
+          "mean_objective_h": 32.77586445965354,
+          "charging_share": 0.02193345616532593,
+          "charged_routes": 104
+        },
+        "route_tails_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 60,
+            "FEASIBLE": 16
+          },
+          "median_wall_s": 0.10510250000515953,
+          "median_exact_calls": 363.5,
+          "mean_objective_h": 31.67857805043867,
+          "charging_share": 0.008143712325142568,
+          "charged_routes": 17
+        },
+        "v4_classical_search": {
+          "statuses": {
+            "FEASIBLE": 65,
+            "UNKNOWN": 11
+          },
+          "median_wall_s": 0.12926605000393465,
+          "median_exact_calls": 215.0,
+          "mean_objective_h": 29.12104705494745,
+          "charging_share": 0.0136901753091861,
+          "charged_routes": 94
+        }
+      },
+      "comparisons": [
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "append_cheapest",
+          "coverage_gain_pp": 80.26315789473685,
+          "coverage_ci_pp": [
+            71.05263157894737,
+            89.47368421052632
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "route_tails_cheapest",
+          "coverage_gain_pp": 18.421052631578945,
+          "coverage_ci_pp": [
+            9.210526315789473,
+            27.631578947368425
+          ],
+          "common": 46,
+          "objective_excess_pct": -7.2537258793391235,
+          "objective_ci_pct": [
+            -8.898351816993967,
+            -5.678332877777517
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "append_regret",
+          "coverage_gain_pp": 65.78947368421053,
+          "coverage_ci_pp": [
+            55.26315789473685,
+            76.31578947368422
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "route_tails_regret",
+          "coverage_gain_pp": 44.73684210526316,
+          "coverage_ci_pp": [
+            32.89473684210527,
+            56.57894736842105
+          ],
+          "common": 15,
+          "objective_excess_pct": -7.411372221568729,
+          "objective_ci_pct": [
+            -10.776744570501183,
+            -3.8270796428488287
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -5.263157894736842,
+          "coverage_ci_pp": [
+            -11.842105263157894,
+            0.0
+          ],
+          "common": 60,
+          "objective_excess_pct": 7.401232102015104,
+          "objective_ci_pct": [
+            5.487767866468126,
+            9.386080477063908
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -19.736842105263158,
+          "coverage_ci_pp": [
+            -31.57894736842105,
+            -7.894736842105263
+          ],
+          "common": 46,
+          "objective_excess_pct": 7.057547726211397,
+          "objective_ci_pct": [
+            5.060836863053702,
+            9.149202091351695
+          ]
+        }
+      ]
+    },
+    "no_charge": {
+      "cases": 6,
+      "methods": {
+        "append_cheapest": {
+          "statuses": {
+            "NO_PLACEMENT": 6
+          },
+          "median_wall_s": 0.0007431499980157241,
+          "median_exact_calls": 31.5,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "append_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 6
+          },
+          "median_wall_s": 0.009556649994920008,
+          "median_exact_calls": 378.0,
+          "mean_objective_h": null,
+          "charging_share": null,
+          "charged_routes": 0
+        },
+        "insertion_cheapest": {
+          "statuses": {
+            "FEASIBLE": 6
+          },
+          "median_wall_s": 0.006275599997024983,
+          "median_exact_calls": 175.0,
+          "mean_objective_h": 15.026342161613346,
+          "charging_share": 0.0,
+          "charged_routes": 0
+        },
+        "insertion_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 1,
+            "FEASIBLE": 5
+          },
+          "median_wall_s": 0.02552799999830313,
+          "median_exact_calls": 532.0,
+          "mean_objective_h": 14.702159188032192,
+          "charging_share": 0.0,
+          "charged_routes": 0
+        },
+        "route_tails_cheapest": {
+          "statuses": {
+            "FEASIBLE": 5,
+            "NO_PLACEMENT": 1
+          },
+          "median_wall_s": 0.003576600007363595,
+          "median_exact_calls": 183.0,
+          "mean_objective_h": 16.63762362821981,
+          "charging_share": 0.0,
+          "charged_routes": 0
+        },
+        "route_tails_regret": {
+          "statuses": {
+            "NO_PLACEMENT": 2,
+            "FEASIBLE": 4
+          },
+          "median_wall_s": 0.02107119999709539,
+          "median_exact_calls": 533.5,
+          "mean_objective_h": 14.858267503651884,
+          "charging_share": 0.0,
+          "charged_routes": 0
+        },
+        "v4_classical_search": {
+          "statuses": {
+            "FEASIBLE": 6
+          },
+          "median_wall_s": 0.4831459499982884,
+          "median_exact_calls": 230.5,
+          "mean_objective_h": 12.307299647393528,
+          "charging_share": 0.0,
+          "charged_routes": 0
+        }
+      },
+      "comparisons": [
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "append_cheapest",
+          "coverage_gain_pp": 100,
+          "coverage_ci_pp": [
+            100.0,
+            100.0
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "route_tails_cheapest",
+          "coverage_gain_pp": 16.666666666666664,
+          "coverage_ci_pp": [
+            0.0,
+            50.0
+          ],
+          "common": 5,
+          "objective_excess_pct": -5.450173256243632,
+          "objective_ci_pct": [
+            -10.285253941669904,
+            -0.973830467971859
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "append_regret",
+          "coverage_gain_pp": 83.33333333333334,
+          "coverage_ci_pp": [
+            50.0,
+            100.0
+          ],
+          "common": 0,
+          "objective_excess_pct": null,
+          "objective_ci_pct": null
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "route_tails_regret",
+          "coverage_gain_pp": 16.666666666666664,
+          "coverage_ci_pp": [
+            0.0,
+            50.0
+          ],
+          "common": 4,
+          "objective_excess_pct": -7.594703928492599,
+          "objective_ci_pct": [
+            -23.325817594628006,
+            4.722446221410185
+          ]
+        },
+        {
+          "candidate": "insertion_cheapest",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": 0,
+          "coverage_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "common": 6,
+          "objective_excess_pct": 21.32843961337663,
+          "objective_ci_pct": [
+            11.208898340011508,
+            30.004092616044716
+          ]
+        },
+        {
+          "candidate": "insertion_regret",
+          "baseline": "v4_classical_search",
+          "coverage_gain_pp": -16.666666666666664,
+          "coverage_ci_pp": [
+            -50.0,
+            0.0
+          ],
+          "common": 5,
+          "objective_excess_pct": 12.497296596428779,
+          "objective_ci_pct": [
+            5.9304932432815605,
+            18.806749112011317
+          ]
+        }
+      ]
+    }
+  },
+  "diagnostic": {
+    "cases": 18,
+    "forced_teacher_complete": 18,
+    "replay_failed": 14,
+    "census_complete": 14,
+    "replay_timeout": 1,
+    "rescue_complete": 4,
+    "leaf_has_exact_survivor": 1,
+    "residual_placements_evaluated": 83,
+    "capacity_rejected": 0,
+    "deadline_rejected": 18,
+    "return_rejected": 1,
+    "append_rejected": 75,
+    "append_rejected_insertable": 74,
+    "all_tails_rejected_insertable": 1,
+    "replay_complete": 4
+  },
+  "verified_complete": 402
+}

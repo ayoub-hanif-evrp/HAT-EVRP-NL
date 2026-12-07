@@ -2,8 +2,8 @@
 
 | Stage | Status | Evidence |
 |---|---|---|
-| 1. Construction diagnosis | RUNNING | Frozen matched design in `configs/brf_ni_stage1.json`. |
-| 2. Bidirectional resource compatibility | NOT RUN | Runs after the structural diagnosis. |
+| 1. Construction diagnosis | COMPLETE | 36/46 primary cheapest insertion covers versus 26/46 with matched route tails. [Diagnosis and raw evidence](brf_ni_stage1_report.md) |
+| 2. Bidirectional resource compatibility | RUNNING | Verify suffix compatibility against full forward repricing. |
 | 3. Learned insertion | NOT RUN | Requires the independent mathematical audit. |
 | 4. Competitive optimization | NOT RUN | Requires trained end-to-end construction. |
 | 5. Confirmation and manuscript | NOT RUN | Requires competitive development evidence. |

@@ -17,7 +17,8 @@ def encode(model, features, device):
 
 
 @torch.inference_mode()
-def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0, deadline_load_bound=False):
+def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0, deadline_load_bound=False,
+           observer=None):
     started = perf_counter()
     deadline = started + wall_s
     env = Environment(instance)
@@ -39,6 +40,8 @@ def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0
         active = [(score, state, actions) for score, state, actions in states if actions]
         counters["no_cheap_actions"] += len(states)-len(active)
         if not active:
+            if observer is not None:
+                observer(depth, states, (), [])
             reason = "no legal cheap action"
             break
         clock = perf_counter()
@@ -53,6 +56,7 @@ def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0
         counters["states_scored"] += len(active)
         counters["actions_masked"] += sum(len(instance.customers)+1-len(actions) for _, _, actions in active)
         successors = {}
+        events = [] if observer is not None else None
         for order, (logp, state, actions) in enumerate(active):
             # The slice limits attempts, including failed exact transitions.
             ranked = sorted(actions, key=lambda action: (-logits[order, action], action))[:expansion_cap]
@@ -69,12 +73,18 @@ def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0
                 if step.status == Status.ERROR:
                     raise RuntimeError(step.reason)
                 if step.status != Status.FEASIBLE:
+                    if events is not None:
+                        events.append((state, action, step.status.value, step.reason))
                     continue
                 nxt = step.state
                 best_cover = max(best_cover, len(instance.customers)-len(nxt.unserved))
                 if deadline_load_bound and not env.deadline_load_allows_completion(nxt):
                     counters["deadline_load_pruned"] += 1
+                    if events is not None:
+                        events.append((state, action, "DEADLINE_LOAD_BOUND", "Excluded payload exceeds later fleet capacity"))
                     continue
+                if events is not None:
+                    events.append((state, action, "FEASIBLE", ""))
                 if nxt.terminal:
                     found = perf_counter()
                     if found > deadline:
@@ -88,9 +98,13 @@ def decode(instance, model, mode, *, width, expansion_cap, wall_s, keep_states=0
                 if key not in successors or score > successors[key][0]:
                     successors[key] = score, nxt
         if not successors:
+            if observer is not None:
+                observer(depth, states, (), events)
             reason = "wall limit" if perf_counter() >= deadline else "no live successor"
             break
         beam = sorted(successors.values(), key=lambda branch: -branch[0])[:width]
+        if observer is not None:
+            observer(depth, states, beam, events)
         counters["peak_beam"] = max(counters["peak_beam"], len(beam))
     result = None
     if best is not None:
