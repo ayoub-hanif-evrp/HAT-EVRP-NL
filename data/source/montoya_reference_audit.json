@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "matched_wang_rows": 119,
+    "legacy_agreement": 60,
+    "n10": 20,
+    "n20": 20,
+    "n40": 20,
+    "later_improvements": 32,
+    "n80": 20,
+    "n160": 20,
+    "n320": 20
+  },
+  "legacy_rows": 60,
+  "legacy_mismatches": [],
+  "source_rows_sha256": "98ce3414c13979f0f859ee55953c6d7487ff3b8d1eace55c33e0d75f8d9d2400",
+  "wang_exclusion": "C2 prints tc2c160s24ct4, which is absent from the official files. The Wang value for official tc2c160s24ct1 remains NA.",
+  "note": "These historical reference results do not establish global optima or an up-to-date best-known set."
+}

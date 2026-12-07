@@ -1,0 +1,50 @@
+{
+  "commit": "e4f06883c0ecc3558b1ad4e8c0d501324acdf4db",
+  "tag": "hat-evrp-nl-v2-frozen-e4f0688",
+  "restored": {
+    "results/raw/bc_rl_full_v1/runs/H2_seed42/bc_best.pt": {
+      "bytes": 3209114,
+      "sha256": "b87dadfe54aac91411e83330478038a190826244ee69e0bfb32a24ccd01cd1ff"
+    },
+    "results/v2/stage3/final_gate.json": {
+      "bytes": 296424,
+      "sha256": "a110acebf1e879458a7316dc9ef7c533f761c519e341391b76d83d0b8a2f701a"
+    },
+    "dataset/montoya-et-al-2017/tc0c10s2cf1.xml": {
+      "bytes": 3500,
+      "sha256": "20f3719b096ff0bb02b855b8b3c318dd808e5233a1a2d82e76c8dde7bda25cc7"
+    },
+    "paper_draft.md": {
+      "bytes": 13598,
+      "sha256": "c73c28f0ef4d98d19a4ddeb75ea6ccd4ec77723c548f1e34c2f4c03ffa6fc6fb"
+    }
+  },
+  "bundle": {
+    "bytes": 813221696,
+    "sha256": "f6f8c24b1ad70f29c919c31710cf44caaa5284897d6035e968202fe2919fd9d4"
+  },
+  "owner_specification": {
+    "bytes": 91485,
+    "sha256": "746747a91d0bb54a80b01f9ffffc87e93ec296972fbcac9b47cced36c90e0ef7"
+  },
+  "inventory": {
+    "paths": 1771,
+    "tracked_git_bytes": 1105917594,
+    "bytes_by_top_level": {
+      ".github": 396,
+      "(root)": 332670,
+      "checkpoints": 217835874,
+      "configs": 11977,
+      "dataset": 2764414,
+      "docs": 2993173,
+      "evrp_v2": 43611,
+      "prompts": 74782,
+      "results": 880704390,
+      "scripts": 960372,
+      "search": 16300,
+      "tests": 179635
+    },
+    "files_over_10_mib": 1,
+    "manifest_sha256": "369842436e5d70aae95492eb4e4f383dafe0aa6ff36201e191e1d9c42b1659ea"
+  }
+}

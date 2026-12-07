@@ -1,0 +1,31 @@
+{
+  "protocol": "rf-nco-v3-development",
+  "problem": "static capacitated EV routing with load-independent energy and continuous convex PWL cumulative charging time",
+  "stage2_gate": {
+    "data_role": "frontier_diagnostic",
+    "learning_allowed": false,
+    "primary_population": "80 customers, high ex ante charging exposure",
+    "objective_saving_mean": 0.01,
+    "relative_reference_regret_reduction": 0.005,
+    "minimum_instance_fraction": 0.20,
+    "coverage_must_not_decrease": true,
+    "bootstrap_draws": 10000,
+    "default_engine_median_s": 5,
+    "default_engine_p95_s": 15,
+    "default_frontier_memory_gib": 1,
+    "bounded_corrections": 1
+  },
+  "stage3_gate": {
+    "primary_population": "40 and 80 customers, high ex ante charging exposure",
+    "minimum_covered": 0.99,
+    "minimum_objective_saving_over_each_scalar": 0.01,
+    "scalar_runtime_ratio_max": 1.25,
+    "c1_equal_time_objective_loss_max": 0.02,
+    "c1_restricted_time_saving_alternative": 0.20,
+    "no_charge_relative_loss_max": 0.01,
+    "bounded_corrections": 1
+  },
+  "budgets": "Stage 2 engineering limits adjusted only after initial profiling and before reserved diagnostic; model and comparator budgets frozen before Stage 3 outcomes",
+  "original_reference": "Montoya travel plus charging hours, zero demands, zero vehicle penalty",
+  "primary_reference": "full hours plus 0.5 h per nonempty vehicle route"
+}

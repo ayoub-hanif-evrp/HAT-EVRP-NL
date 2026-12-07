@@ -1,0 +1,30 @@
+{
+  "protocol": "rf-nco-v3-stage1-data",
+  "vehicle_cost_h": 0.5,
+  "vehicle_cost_sensitivity_h": [0, 0.5, 1],
+  "max_conditioning_draws": 12,
+  "regimes": {
+    "no_charge": {"span_to_range": [0.18, 0.29], "depot_offset": 0.08, "stations_per_customer": [0.06, 0.12]},
+    "low": {"span_to_range": [0.40, 0.58], "depot_offset": 0.13, "stations_per_customer": [0.09, 0.16]},
+    "high": {"span_to_range": [0.62, 0.79], "depot_offset": 0.16, "stations_per_customer": [0.12, 0.19]}
+  },
+  "profiles": {
+    "urban": {"battery_kwh": [43, 50], "kwh_per_km": [0.185, 0.215], "speed_kmph": [37, 43], "payload_kg": [590, 740], "max_kw": [60, 82], "knots": [0, 0.16, 0.53, 0.81, 0.93, 1], "power_fractions": [0.94, 0.80, 0.59, 0.39, 0.22]},
+    "regional": {"battery_kwh": [49, 60], "kwh_per_km": [0.22, 0.275], "speed_kmph": [44, 51], "payload_kg": [650, 910], "max_kw": [68, 100], "knots": [0, 0.23, 0.59, 0.77, 0.91, 1], "power_fractions": [0.92, 0.84, 0.63, 0.44, 0.20]},
+    "held_out": {"battery_kwh": [48, 62], "kwh_per_km": [0.20, 0.27], "speed_kmph": [42, 53], "payload_kg": [540, 890], "max_kw": [68, 97], "knots": [0, 0.09, 0.36, 0.66, 0.86, 0.97, 1], "power_fractions": [0.98, 0.93, 0.82, 0.54, 0.32, 0.14]}
+  },
+  "splits": {
+    "train": {"namespace": 833000000, "sizes": [20, 40, 80], "per_cell": 240, "locked": false, "profiles": ["urban", "regional"]},
+    "development": {"namespace": 833100000, "sizes": [20, 40, 80], "per_cell": 16, "high80": 32, "locked": false, "profiles": ["urban", "regional"]},
+    "frontier_diagnostic": {"namespace": 833200000, "sizes": [20, 40, 80], "per_cell": 16, "high80": 32, "locked": false, "profiles": ["urban", "regional"]},
+    "confirmation": {"namespace": 833300000, "sizes": [20, 40, 80], "per_cell": 32, "high80": 64, "locked": true, "profiles": ["urban", "regional"]},
+    "scaling": {"namespace": 833400000, "sizes": [160, 320], "per_cell": 10, "locked": true, "profiles": ["urban", "regional"]},
+    "physics_shift": {"namespace": 833500000, "sizes": [40, 80], "per_cell": 10, "locked": true, "profiles": ["held_out"]},
+    "stress": {"namespace": 833600000, "sizes": [20, 40, 80], "per_cell": 12, "locked": false, "profiles": ["urban", "regional"]},
+    "tiny": {"namespace": 833700000, "sizes": [3, 4, 5, 6, 7, 8], "per_cell": 2, "locked": false, "profiles": ["urban", "regional"]}
+  },
+  "external_seed_base": 833800000,
+  "montoya_demand_seed_base": 834000000,
+  "exposure_reference": {"split": "development", "first_in_each_cell": 3, "wall_per_case_s": 10},
+  "sensitivity_subset": {"split": "confirmation", "first_in_each_size_and_regime": 5}
+}

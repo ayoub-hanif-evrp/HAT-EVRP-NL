@@ -1,0 +1,12 @@
+{
+  "protocol": "rf-nco-v3-confirmation",
+  "status": "LOCKED",
+  "release_condition": "Valid Stage 3 pass and a new committed experiment protocol before opening any labels or metrics",
+  "data_protocol": "configs/v3/data.json",
+  "data_roles": ["confirmation", "scaling", "physics_shift", "external", "montoya_capacity", "montoya"],
+  "primary_contrasts": ["S1", "S2", "F0", "C1"],
+  "minimum_training_seeds": 5,
+  "resampling": "Parent instance clusters with all paired seed observations, 10000 draws and 95% intervals",
+  "multiple_comparison_family": "Holm across registered primary contrasts",
+  "required_freeze": ["code revision", "policy and checkpoint bytes", "variants", "instance descriptor hashes", "primary cases", "comparator tuning", "budgets", "hardware", "analysis script"]
+}

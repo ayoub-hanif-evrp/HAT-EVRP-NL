@@ -1,0 +1,84 @@
+{
+  "config_sha256": "0e18e237e0f6566b0448f15123af99a6b85327af6eda62a1957e6c823c41d6d2",
+  "source_sha256": {
+    "afdc-boston-0.json": "b29b1655aeb79c43fd869b0adada6bc8c301e5c9b6e5b71f95d386757702b5d3",
+    "afdc-boston-1.json": "0b54b1e133cd2be781e77c8d1468fc52373d6a48e3c530384236e201d1da1117",
+    "afdc-boston-2.json": "7f868665dd3dcfd92170b567b7a5fb7ee8c2566c03d517ed1e060303d176afe9",
+    "afdc-boston-3.json": "6c774072ab45eb72a1d9dc135a080c97b6ce0c6410cdd6a32b3cee29e6b6c645",
+    "afdc-los-angeles-0.json": "312a7e8be4ea5c59c47b14826b6e2270d94285d4389d9b069d23e883f83d910e",
+    "afdc-los-angeles-1.json": "4edac13ca85c992d73fb56448be4347c013e14902b098dfb6ee4e2f48249e91a",
+    "afdc-los-angeles-2.json": "62f61063247fc82c2fd45bc12fe7cbfd5fecd994bc08e9430118ada58ff32b17",
+    "afdc-los-angeles-3.json": "d706d3ab7be2228c73ddb8af3da30538b34894dc106d32abb21a3743d7ced4f5",
+    "census-ca-2026.txt": "5b6b6d1c6c4be364b22b583e18157dc2a338bead635f6a5cd6627ca058b446cd",
+    "census-ma-2026.txt": "85e85ec4c3cc3606a55626bf66e12498f99886a693f36f677cee4bd7f82b4e57"
+  },
+  "retrieval_date": "2026-12-04",
+  "census_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+  "afdc_url": "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/nearest/",
+  "description": "Census place representative points, synthetic depot role, sampled public CCS station locations; local planar distances and simulated service, charge curves and driving speed.",
+  "curve_calibration": {
+    "kangoo_45": {
+      "calibrated_segment_powers_w": [
+        55000.0,
+        50000.0,
+        36684.782608695656,
+        21000.0,
+        11000.0
+      ],
+      "interval_target_minutes": 40.0,
+      "interval_result_minutes": 40.0,
+      "absolute_fit_error_minutes": 0.0,
+      "fast_soc_knots": [
+        0.0,
+        0.15,
+        0.55,
+        0.8,
+        0.93,
+        1.0
+      ],
+      "fast_cumulative_time_h": [
+        0.0,
+        0.12272727272727273,
+        0.4827272727272727,
+        0.7893939393939393,
+        1.067965367965368,
+        1.3543290043290042
+      ]
+    },
+    "courier_46": {
+      "calibrated_segment_powers_w": [
+        90000.0,
+        85000.0,
+        60588.84297520662,
+        28000.0,
+        12000.0
+      ],
+      "interval_target_minutes": 26.0,
+      "interval_result_minutes": 26.0,
+      "absolute_fit_error_minutes": 0.0,
+      "fast_soc_knots": [
+        0.0,
+        0.1,
+        0.55,
+        0.8,
+        0.93,
+        1.0
+      ],
+      "fast_cumulative_time_h": [
+        0.0,
+        0.051111111111111114,
+        0.29464052287581705,
+        0.48444444444444446,
+        0.698015873015873,
+        0.9663492063492061
+      ]
+    }
+  },
+  "counts": {
+    "WITNESSED": 40
+  },
+  "territory_counts": {
+    "boston": 20,
+    "los-angeles": 20
+  }
+}

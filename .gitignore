@@ -5,4 +5,10 @@ tools/
 .venv-stage1/
 .pytest_cache/
 .stage1-scratch/
+.rf-nco-scratch/
+.venv/
+.uv-cache/
+*.egg-info/
+dist/
+build/
 
