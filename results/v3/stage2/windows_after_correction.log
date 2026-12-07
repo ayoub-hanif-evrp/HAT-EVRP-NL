@@ -1,0 +1,30 @@
+> python -m pip check
+No broken requirements found.
+exit 0
+> python -m compileall -q rf_nco experiments tests
+exit 0
+> python -m unittest discover -s tests -v
+test_checker_rejects_bad_soc_charge_and_coverage (test_cevrp_contract.CevrpContractTests.test_checker_rejects_bad_soc_charge_and_coverage) ... ok
+test_co_location_is_rejected_and_remaining_inputs_are_immutable (test_cevrp_contract.CevrpContractTests.test_co_location_is_rejected_and_remaining_inputs_are_immutable) ... ok
+test_directed_metric_checks_customer_intermediaries (test_cevrp_contract.CevrpContractTests.test_directed_metric_checks_customer_intermediaries) ... ok
+test_partial_charge_with_repeat_and_exact_component_recomposition (test_cevrp_contract.CevrpContractTests.test_partial_charge_with_repeat_and_exact_component_recomposition) ... ok
+test_payload_independent_of_physical_arc_values (test_cevrp_contract.CevrpContractTests.test_payload_independent_of_physical_arc_values) ... ok
+test_pwl_knots_and_invalid_curves (test_cevrp_contract.CevrpContractTests.test_pwl_knots_and_invalid_curves) ... ok
+test_scientific_variants_preserve_units_and_references (test_cevrp_contract.CevrpContractTests.test_scientific_variants_preserve_units_and_references) ... ok
+test_control_and_cache_isolation (test_frontier.FrontierTests.test_control_and_cache_isolation) ... ok
+test_direct_closure_witness_can_hide_better_continuation (test_frontier.FrontierTests.test_direct_closure_witness_can_hide_better_continuation) ... ok
+test_envelope_crossing_tie_gap_and_isolated_point (test_frontier.FrontierTests.test_envelope_crossing_tie_gap_and_isolated_point) ... ok
+test_no_charge_optimal_closure_preserves_open_charging_alternatives (test_frontier.FrontierTests.test_no_charge_optimal_closure_preserves_open_charging_alternatives) ... ok
+test_real_witness_and_closed_optimum (test_frontier.FrontierTests.test_real_witness_and_closed_optimum) ... ok
+test_bounded_reference_stress (test_legacy_oracle.StageOneOracleTests.test_bounded_reference_stress) ... ok
+test_continuous_reference (test_legacy_oracle.StageOneOracleTests.test_continuous_reference) ... ok
+test_dimacs_export_requires_metadata_and_preserves_existing_file (test_legacy_oracle.StageOneOracleTests.test_dimacs_export_requires_metadata_and_preserves_existing_file) ... ok
+test_failures_are_not_cached (test_legacy_oracle.StageOneOracleTests.test_failures_are_not_cached) ... ok
+test_fast_path_and_fingerprints (test_legacy_oracle.StageOneOracleTests.test_fast_path_and_fingerprints) ... ok
+test_invalid_physics (test_legacy_oracle.StageOneOracleTests.test_invalid_physics) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.132s
+
+OK
+exit 0

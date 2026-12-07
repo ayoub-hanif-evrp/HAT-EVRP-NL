@@ -1,0 +1,16 @@
+{
+  "regimes": {
+    "no_charge": {
+      "CAN_CLOSE": 969
+    },
+    "low": {
+      "CAN_CLOSE": 898,
+      "LOSES_ACTION": 15
+    },
+    "high": {
+      "CAN_CLOSE": 1156,
+      "LOSES_ACTION": 36
+    }
+  },
+  "interpretation": "A committed physical route cannot revise its prior charge decisions. These counts do not represent a restriction on the matched scalar policy."
+}

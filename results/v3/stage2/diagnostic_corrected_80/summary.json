@@ -1,0 +1,139 @@
+{
+  "instances": 40,
+  "cells": {
+    "80-no_charge": {
+      "cases": 16,
+      "states": 96,
+      "comparisons": {
+        "S": {
+          "mean_relative_objective_saving": 0.0,
+          "relative_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_saving_h": 0.0,
+          "saving_h_95_ci": [
+            0.0,
+            0.0
+          ],
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "E": {
+          "mean_relative_objective_saving": 0.0,
+          "relative_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mean_saving_h": 0.0,
+          "saving_h_95_ci": [
+            0.0,
+            0.0
+          ],
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "80-low": {
+      "cases": 8,
+      "states": 48,
+      "comparisons": {
+        "S": {
+          "mean_relative_objective_saving": -0.006493474140186958,
+          "relative_95_ci": [
+            -0.01791083912181026,
+            0.0
+          ],
+          "mean_saving_h": -0.3029979400204228,
+          "saving_h_95_ci": [
+            -0.8241564067349527,
+            0.0
+          ],
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "E": {
+          "mean_relative_objective_saving": -0.006493474140186958,
+          "relative_95_ci": [
+            -0.01791083912181026,
+            0.0
+          ],
+          "mean_saving_h": -0.3029979400204228,
+          "saving_h_95_ci": [
+            -0.8241564067349527,
+            0.0
+          ],
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "40-high": {
+      "cases": 16,
+      "states": 96,
+      "comparisons": {
+        "S": {
+          "mean_relative_objective_saving": -0.0044974360307007966,
+          "relative_95_ci": [
+            -0.02022715217066775,
+            0.006657857530697975
+          ],
+          "mean_saving_h": -0.18256139504370017,
+          "saving_h_95_ci": [
+            -0.8101862872250711,
+            0.2483129482763009
+          ],
+          "material_regret_instance_fraction": 0.0625,
+          "material_fraction_95_ci": [
+            0.0,
+            0.1875
+          ]
+        },
+        "E": {
+          "mean_relative_objective_saving": -0.00314970902729517,
+          "relative_95_ci": [
+            -0.018214845105172576,
+            0.007344000815262548
+          ],
+          "mean_saving_h": -0.14122098464142407,
+          "saving_h_95_ci": [
+            -0.7488339891975926,
+            0.27082191486050444
+          ],
+          "material_regret_instance_fraction": 0.0,
+          "material_fraction_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "scalar_near_matches": {},
+  "common_mask_statuses": {
+    "FEASIBLE": 752,
+    "PROVEN_INFEASIBLE": 83
+  },
+  "candidate_sampling": {
+    "sampled_uniform_feasible": 177,
+    "sampled_uniform_strictly_best": 15
+  },
+  "coverage": {
+    "S": 40,
+    "E": 40,
+    "F": 40
+  }
+}
