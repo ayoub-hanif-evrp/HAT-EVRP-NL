@@ -1,0 +1,18 @@
+{
+  "mode": "scalar",
+  "seed": 850350019,
+  "first_step": 2500,
+  "end_step": 5000,
+  "score": [
+    85,
+    15,
+    -28.0473430073495
+  ],
+  "best_sha256": "d112d637d3ab66b0df237bb1c5da4dd3de2818ed4a49497b2333e087ca5874c8",
+  "parameters": 54498,
+  "label_states": 5152,
+  "aggregate_states": 216,
+  "n_validation": 153,
+  "wall_s": 66.10085899999831,
+  "cpu_s": 65.1875
+}

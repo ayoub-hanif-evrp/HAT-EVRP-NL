@@ -1,0 +1,18 @@
+{
+  "mode": "bidirectional",
+  "seed": 850350019,
+  "first_step": 2500,
+  "end_step": 5000,
+  "score": [
+    80,
+    17,
+    -29.21146464228908
+  ],
+  "best_sha256": "8ec38746551874cb555e2b94f49e93da4b8a34ffa2c948548b39d49c17ba7618",
+  "parameters": 54498,
+  "label_states": 5152,
+  "aggregate_states": 216,
+  "n_validation": 153,
+  "wall_s": 104.72103230000357,
+  "cpu_s": 103.84375
+}

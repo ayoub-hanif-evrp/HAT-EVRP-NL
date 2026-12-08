@@ -1,0 +1,14 @@
+{
+  "development": {"seed": 850410000, "sizes": [20, 50], "count": 90, "primary_count": 42},
+  "budget_s": {"20": 1.25, "50": 2.75},
+  "construction_starts": 8,
+  "rank_temperature": 0.12,
+  "rank_exploration": 8,
+  "reconstruction_trials": 4,
+  "reconstruction_fraction": 0.18,
+  "reconstruction_limit": 10,
+  "classical_starts": 9,
+  "bootstrap_replicates": 10000,
+  "frozen_decision": "At least 95 percent primary coverage, at most 3 percent higher objective than matched classical search, and at least 2 percent paired gain against each scalar and forward insertion control justify full locked confirmation. All accepted solutions require independent validation.",
+  "discipline": "New development-only instances. Reuse the fixed selected Stage 3 weights. Compares one greedy construction to the same bounded learned-policy search and reconstruction. All externally matched algorithms have the same end-to-end wall allowance. No generating witnesses are used for optimization."
+}

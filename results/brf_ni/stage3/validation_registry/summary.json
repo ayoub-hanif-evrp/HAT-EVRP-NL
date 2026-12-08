@@ -1,0 +1,8 @@
+{
+  "split": "brf_ni_validation",
+  "counts": {
+    "unresolved_draw": 66,
+    "WITNESSED": 153,
+    "unresolved_instance": 3
+  }
+}

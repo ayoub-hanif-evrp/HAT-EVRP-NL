@@ -1,0 +1,18 @@
+{
+  "mode": "forward",
+  "seed": 850350019,
+  "first_step": 0,
+  "end_step": 2500,
+  "score": [
+    83,
+    14,
+    -27.87835197324753
+  ],
+  "best_sha256": "fb29da74b06fc7d9d5c427401b89aa722e6d17ab4d4d1f391a20684e03c6c72e",
+  "parameters": 54498,
+  "label_states": 5152,
+  "aggregate_states": 0,
+  "n_validation": 153,
+  "wall_s": 104.74754559999565,
+  "cpu_s": 97.859375
+}
