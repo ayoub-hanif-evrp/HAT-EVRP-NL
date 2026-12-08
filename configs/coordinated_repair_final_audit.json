@@ -1,0 +1,5 @@
+{
+  "trigger": "After route-conflict separation, the three unrestricted audits lacking an exact count shared one identical partial allocation. Resume the unique allocation once using previously proven conflict cuts.",
+  "wall_s_per_unrestricted_audit": 150,
+  "numerical_mip_bound_margin": 0.000001
+}

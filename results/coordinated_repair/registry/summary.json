@@ -1,0 +1,8 @@
+{
+  "split": "coordinated_repair",
+  "counts": {
+    "WITNESSED": 71,
+    "unresolved_draw": 33,
+    "unresolved_instance": 1
+  }
+}

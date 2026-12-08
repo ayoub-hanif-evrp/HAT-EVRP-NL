@@ -1,0 +1,7 @@
+{
+  "trigger": "23 of the 36 saved failures exhausted the reassignment counts zero through three with fixed relative order among customers that did not change routes.",
+  "maximum_reassigned": 8,
+  "seconds": {"20": 15, "50": 35},
+  "assignment_relaxation_seconds": 3,
+  "constraint": "A served customer counts as reassigned only when its final vehicle slot differs from its saved slot. Retained customers keep relative order. Also report separately certified lower bounds and feasible upper bounds without the relative-order restriction."
+}

@@ -20,3 +20,7 @@ configs/brf_ni*.json text eol=lf
 results/brf_ni/**/*.json -text
 results/brf_ni/**/*.jsonl -text
 results/brf_ni/**/*.csv -text
+configs/coordinated_repair*.json text eol=lf
+results/coordinated_repair/**/*.json -text
+results/coordinated_repair/**/*.jsonl -text
+results/coordinated_repair/**/*.csv -text

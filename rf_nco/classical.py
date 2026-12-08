@@ -84,7 +84,7 @@ class Classical:
 
         return sorted(pending, key=key)
 
-    def _improve(self, plans, max_open, deadline, eval_cap, frozen_first):
+    def _improve(self, plans, max_open, deadline, eval_cap, frozen_first, *, accept=None):
         i = self.i
         accepted = 0
         while perf_counter() < deadline and self.evaluations < eval_cap:
@@ -119,11 +119,14 @@ class Classical:
             if winner is None:
                 break
             _, move, trial = winner
-            plans = [item for index, item in enumerate(plans) if index not in move.affected] + trial
+            candidate = [item for index, item in enumerate(plans) if index not in move.affected] + trial
+            if accept is not None and not accept(candidate):
+                break
+            plans = candidate
             accepted += 1
         return plans, accepted
 
-    def solve(self, *, wall_s, seed=0, starts=3, move_evaluations=150, closed=(), prefix=()):
+    def solve(self, *, wall_s, seed=0, starts=3, move_evaluations=150, closed=(), prefix=(), accept=None):
         i = self.i
         started = perf_counter()
         deadline = started + wall_s
@@ -154,11 +157,13 @@ class Classical:
             if first is None:
                 first = perf_counter()-started
             if best is None or value < best[0]:
+                if accept is not None and not accept(plans):
+                    break
                 best = value, plans
         if best is None:
             return ClassicalResult(Status.TIMEOUT if perf_counter() >= cutoff else Status.UNKNOWN,
                                    evaluations=self.evaluations-before, reason="Capped insertion did not construct a cover")
-        plans, accepted = self._improve(best[1], slots, deadline, self.evaluations+move_evaluations, bool(prefix))
+        plans, accepted = self._improve(best[1], slots, deadline, self.evaluations+move_evaluations, bool(prefix), accept=accept)
         paths = (*closed, *(result.stops for _, result in plans))
         full = validate_solution(i, paths)
         return ClassicalResult(Status.FEASIBLE, paths, (*fixed, *(r for r, _ in plans)), full.objective_h,

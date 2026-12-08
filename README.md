@@ -1,5 +1,7 @@
 # RF-NCO research project
 
+The coordinated reassignment study certified the minimum vehicle changes for all 36 saved failures. Exact analytical repair beat the complete relocate/swap neighborhood on 15 of 64 common incumbents. The frozen learned policies failed the matched comparison. [Research report](docs/coordinated_repair_report.md)
+
 BRF-NI studies flexible neural insertion with forward and backward charging resources on the verified V4 problem. The development campaign improved on the frozen append-only policy, while the strong classical and matched neural comparisons left independent confirmation locked. [Progress](docs/brf_ni_progress.md) · [Development manuscript](paper/brf_ni_development_report.md)
 
 V4 studied whether learned customer-specific queries of a continuous battery–time frontier help electric vehicle routing under hard time windows and a limited fleet. The [V4 specification](prompts/RF_NCO_V4_RESEARCH_EXECUTION_PROMPT.md), [problem contract](docs/v4_problem_and_gap.md) and [progress ledger](docs/v4_progress.md) preserve the comparator design.

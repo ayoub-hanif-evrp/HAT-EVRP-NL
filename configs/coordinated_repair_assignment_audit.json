@@ -1,0 +1,5 @@
+{
+  "trigger": "The anchored search and capacity/pair relaxation left unrestricted reassignment counts unresolved. Check whether exact route conflicts strengthen the unrestricted lower bound and recover missing feasible upper bounds from the original registered certificates.",
+  "wall_s_per_unrestricted_audit": 35,
+  "numerical_mip_bound_margin": 0.000001
+}
