@@ -1,0 +1,10 @@
+{
+  "starting_revision": "b155665e0eee783b119e3770f3180facd9b52909",
+  "audit": {"maximum_reassigned": 3, "seconds": {"20": 12, "50": 30}, "retained_relative_order": true},
+  "development": {"seed": 850510000, "count": 72, "primary_count": 36, "sizes": [20, 50]},
+  "incumbent": {"starts": 12, "move_evals": 500, "wall_s": {"20": 3, "50": 7}},
+  "competition": {"wall_s": {"20": 1.25, "50": 2.75}, "selection_s": {"20": 0.18, "50": 0.38}, "removals": {"20": 4, "50": 5}, "neural_starts": 8, "noise_temperature": 0.12, "rank_exploration": 8, "open_unused_slots": true},
+  "published": {"sizes": [10, 20, 40], "wall_s": [1.25, 6.0], "starts": 16, "move_evals": 600, "reference": "Nafstad, Desaulniers and Stålhane (2025), electronic companion Table 14, travel plus charging hours on original Montoya instances"},
+  "analysis": {"bootstrap_trials": 10000, "minimum_neural_improvement_pct": 0.5, "neural_gate": "Bidirectional repair must improve the paired primary objective by at least 0.5 percent over analytical resource repair, with the lower 95 percent instance-bootstrap bound above zero. The primary comparison averages the three frozen checkpoints within each instance."},
+  "acceptance": "Only complete independently validated improvements returned before each method's full wall deadline may supplant its common incumbent. Report observed wall overruns. Preserve censored audits, failed incumbent generation, and all attempted repairs. No retraining or access to prior locked evaluation outcomes."
+}
