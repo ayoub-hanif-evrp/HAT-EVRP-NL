@@ -1,0 +1,16 @@
+{
+  "train_split": {"seed": 850310000, "sizes": [20, 50], "count": 1400, "primary_count": 420},
+  "validation_split": {"seed": 850330000, "sizes": [20, 50], "count": 156, "primary_count": 60},
+  "minimum_teacher_train": 1000,
+  "minimum_validation": 150,
+  "teacher": {"starts": 9, "move_evals": 320, "wall_s": {"20": 3.0, "50": 7.0}},
+  "model": {"width": 48, "heads": 4, "layers": 2, "ff_width": 96, "tokens": 5},
+  "optimization": {"steps": 5000, "max_steps": 7500, "checkpoints": [1000, 2500, 5000], "batch": 8, "learning_rate": 0.00035, "weight_decay": 0.0001, "clip": 1.0},
+  "continuation": {"states_per_instance": 4, "removed_fractions": [0.15, 0.28, 0.48, 0.75], "max_labeled_alternatives": 12, "temperature_h": 0.15, "negative_weight": 0.2, "aggregate_cases_per_policy": 50},
+  "actions": {"gaps_per_customer": 5, "prediction_menu": 144, "training_menu": 48, "attempts_per_decision": 10, "rollout_s": {"20": 1.25, "50": 2.75}},
+  "pilot_seeds": [850350003, 850350019, 850350061],
+  "final_only_seeds": [850350097, 850350123],
+  "models": ["scalar", "forward", "bidirectional"],
+  "stage4_discipline": "Evaluate all three trained controls before enabling identical-policy reconstruction. The upper training budget may be used only under prospectively recorded end-to-end validation improvement. Locked outcomes remain unavailable.",
+  "confirmation_targets": {"primary_coverage": 0.95, "max_classical_gap": 0.03, "minimum_paired_frontier_gain": 0.02, "mandatory_validity": 1.0}
+}

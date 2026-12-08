@@ -16,3 +16,6 @@ data/v4/**/* -text
 results/v4/**/*.json -text
 results/v4/**/*.jsonl -text
 results/v4/**/*.csv text eol=lf
+configs/brf_ni*.json text eol=lf
+results/brf_ni/**/*.json -text
+results/brf_ni/**/*.jsonl -text
