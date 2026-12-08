@@ -1,0 +1,10 @@
+{
+  "inference_checkpoints_verified": 9,
+  "duplicate_checkpoints_removed": 36,
+  "feature_arrays_archived": 5368,
+  "local_feature_archive": ".rf-nco-scratch/brf-ni-training-features.zip",
+  "local_feature_archive_sha256": "4f97af51ee2d29d14adcf456ca090a2e1cfe45c4e51249924019dfbe6aab20f9",
+  "local_optimizer_archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+  "local_optimizer_archive_sha256": "82db3ed0f291dfd47684ebe301785d633ab15ad4413cace2ab052254c137858f",
+  "frozen_v4_comparator": "435a4b499be50d42fce984925870db3030786129"
+}

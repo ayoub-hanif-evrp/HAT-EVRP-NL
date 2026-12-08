@@ -1,0 +1,38 @@
+{
+  "frozen_v4": "435a4b499be50d42fce984925870db3030786129",
+  "mathematical_comparisons": 616,
+  "matched_policy_fits": 9,
+  "optimizer_updates_per_fit": 5000,
+  "stage_1_validated_solutions": 402,
+  "stage_3_validated_solutions": 2135,
+  "stage_4_validated_solutions": 2624,
+  "locked_confirmation": "NOT_RUN",
+  "competitiveness_gate": {
+    "coverage": false,
+    "classical_gap": false,
+    "scalar_gain": false,
+    "forward_gain": false,
+    "validity": true
+  },
+  "tests_before_search_extension": {
+    "passed": 32
+  },
+  "tests_after_search_extension": {
+    "passed": 32,
+    "resolved_on_elevated_windows_run": "Existing XML export fixture cannot write a TemporaryDirectory under Windows sandbox ACLs."
+  },
+  "original_montoya_xml_parsed": 120,
+  "canonical_higher_cap_reproduction": "summary.json and paired.csv reproduced byte for byte",
+  "source_sha256": {
+    "configs/brf_ni_stage1.json": "e93473fb6774e4317d3f94850912b4103ae33532c563699feef66d444f5a6846",
+    "configs/brf_ni_stage2.json": "da20699f69df1addcff1436665854ad2b61fe1ccfc9e9d3305a47da64441856c",
+    "configs/brf_ni_stage3.json": "e4983b24e64d6988bedebe5c47005518e9adabc85a7b3d1e36a4714c4e3f2414",
+    "configs/brf_ni_stage4.json": "bf7167b0ddc91a29ea9cb0b6a22b9622b07d11992731c812e452f4772157844b",
+    "configs/brf_ni_stage4_cap_audit.json": "0e08b6497604e9408500a816507d7cc1f03efc4f22018d15088e3369c7f00308",
+    "configs/brf_ni_exposure.json": "16918b039687da765999306cf439091b9158f21e3716b79794b34ae9cccc8abc",
+    "rf_nco/insertion.py": "e47b4ac8dd2dcbd7b2690f5c39049d67fc359bfe737a259499c58c4644de2ac1",
+    "rf_nco/bidirectional.py": "072693cce0341ea1d8012767ee4c48ba0a2311741dbf3bffc668ba3316ddd8f6",
+    "rf_nco/insertion_policy.py": "edefc75cbd5ee5218dacf60b7ea26cdfef82f25eec964acd8f621a9967795a0b",
+    "rf_nco/reconstruct.py": "5884439bf3e335f10937eb784c3cdd08f426ddf7c8138a654c7d3b46b2ca810c"
+  }
+}

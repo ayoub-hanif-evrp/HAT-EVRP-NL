@@ -1,6 +1,8 @@
 # RF-NCO research project
 
-V4 studies whether learned customer-specific queries of a continuous battery–time frontier help electric vehicle routing under hard time windows and a limited fleet. The active study is defined by the [V4 specification](prompts/RF_NCO_V4_RESEARCH_EXECUTION_PROMPT.md), [problem contract](docs/v4_problem_and_gap.md) and [progress ledger](docs/v4_progress.md).
+BRF-NI studies flexible neural insertion with forward and backward charging resources on the verified V4 problem. The development campaign improved on the frozen append-only policy, while the strong classical and matched neural comparisons left independent confirmation locked. [Progress](docs/brf_ni_progress.md) · [Development manuscript](paper/brf_ni_development_report.md)
+
+V4 studied whether learned customer-specific queries of a continuous battery–time frontier help electric vehicle routing under hard time windows and a limited fleet. The [V4 specification](prompts/RF_NCO_V4_RESEARCH_EXECUTION_PROMPT.md), [problem contract](docs/v4_problem_and_gap.md) and [progress ledger](docs/v4_progress.md) preserve the comparator design.
 
 V4 ran all three matched neural policies through training and validation. The frozen primary gate missed, so locked confirmation stayed unopened. [V4 technical manuscript](paper/v4_development_report.md) · [Pilot report](docs/v4_stage3_report.md) · [Reproduction and closeout](docs/v4_stage5_report.md)
 

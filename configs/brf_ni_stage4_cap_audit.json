@@ -1,0 +1,6 @@
+{
+  "trigger": "On the 40 witnessed primary cases, 53 of 54 bidirectional failures consumed all eight starts and the median failed run consumed 36.7% of its wall allowance.",
+  "construction_starts": 32,
+  "unchanged": "All case fingerprints, wall budgets, paired seeds, insertion policy, selected weights, reconstruction settings, comparator budgets and scientific thresholds.",
+  "scope": "One final development budget sensitivity. Rerun the complete matched matrix, and retain the original eight-start outcomes. Choose a final search budget on development outcomes only."
+}

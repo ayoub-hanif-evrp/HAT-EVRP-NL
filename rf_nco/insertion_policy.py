@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from functools import lru_cache
-from math import fsum
+from math import fsum, log
 from time import perf_counter
 from types import SimpleNamespace
 
@@ -221,7 +221,7 @@ def view(observation,mode):
 
 
 @torch.inference_mode()
-def construct(problem, model, mode, *, wall_s, initial=(), observe=None):
+def construct(problem, model, mode, *, wall_s, initial=(), observe=None, exploration=None):
     started=perf_counter()
     deadline=started+wall_s
     i=problem.i
@@ -249,6 +249,12 @@ def construct(problem, model, mode, *, wall_s, initial=(), observe=None):
         data=view(problem.observations(plans,moves,mode),mode)
         scores=model.score(embedding,*(encode(x) for x in data),torch.ones((1,len(moves)),dtype=torch.bool,device=device))[0]
         ranked=scores.argsort(descending=True,stable=True).tolist()
+        if exploration is not None:
+            rng,temperature,count=exploration
+            head=ranked[:count]
+            measured=scores[head].tolist()
+            rank={action:value-temperature*log(-log(max(1e-12,rng.random()))) for action,value in zip(head,measured,strict=True)}
+            ranked[:len(head)]=sorted(head,key=rank.__getitem__,reverse=True)
         if observe is not None:
             observe(tuple(p.order for p in plans),tuple(moves[k].key for k in ranked[:8]))
         selected=None

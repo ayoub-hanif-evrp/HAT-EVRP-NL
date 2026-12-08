@@ -1,0 +1,10 @@
+{
+  "seed": 850450000,
+  "count": 36,
+  "sizes": [20, 50],
+  "operating_assumption": "Regional depot with an elongated delivery area. Half the existing charging sites cluster along the main corridor. Other sites retain dispersed local access. Battery, per-kilometre consumption, speeds, site technologies, customer demand, fleet limits, shift lengths and service-window slack distributions are held fixed under paired layout changes.",
+  "longitudinal_scale": 1.2,
+  "transverse_scale": 1.05,
+  "corridor_station_transverse_scale": 0.42,
+  "design_use": "Separate exposure calibration with matched geography draws. Do not select instances based on learned performance or include these cases in locked evaluation."
+}

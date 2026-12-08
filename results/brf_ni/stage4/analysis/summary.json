@@ -1,0 +1,1108 @@
+{
+  "methods": {
+    "all": {
+      "bidirectional_greedy": {
+        "trials": 264,
+        "covers": 130,
+        "status": {
+          "NO_PLACEMENT": 134,
+          "FEASIBLE": 130
+        },
+        "median_wall_s": 0.1157614500116324,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "bidirectional_search": {
+        "trials": 264,
+        "covers": 196,
+        "status": {
+          "FEASIBLE": 196,
+          "NO_PLACEMENT": 68
+        },
+        "median_wall_s": 0.7008937500067987,
+        "repair_trials": 768,
+        "repair_feasible": 674,
+        "repair_improvements": 247
+      },
+      "classical_regret": {
+        "trials": 88,
+        "covers": 63,
+        "status": {
+          "NO_PLACEMENT": 25,
+          "FEASIBLE": 63
+        },
+        "median_wall_s": 0.08565009997982997,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "classical_search": {
+        "trials": 88,
+        "covers": 81,
+        "status": {
+          "FEASIBLE": 81,
+          "UNKNOWN": 7
+        },
+        "median_wall_s": 0.16234260000055656,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_greedy": {
+        "trials": 264,
+        "covers": 129,
+        "status": {
+          "NO_PLACEMENT": 135,
+          "FEASIBLE": 129
+        },
+        "median_wall_s": 0.08598555000207853,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_search": {
+        "trials": 264,
+        "covers": 182,
+        "status": {
+          "FEASIBLE": 182,
+          "NO_PLACEMENT": 82
+        },
+        "median_wall_s": 0.588991350014112,
+        "repair_trials": 708,
+        "repair_feasible": 615,
+        "repair_improvements": 213
+      },
+      "scalar_greedy": {
+        "trials": 264,
+        "covers": 136,
+        "status": {
+          "FEASIBLE": 136,
+          "NO_PLACEMENT": 128
+        },
+        "median_wall_s": 0.043894950023968704,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "scalar_search": {
+        "trials": 264,
+        "covers": 193,
+        "status": {
+          "FEASIBLE": 193,
+          "NO_PLACEMENT": 71
+        },
+        "median_wall_s": 0.37389484999584965,
+        "repair_trials": 760,
+        "repair_feasible": 663,
+        "repair_improvements": 255
+      },
+      "v4_dc_rf": {
+        "trials": 264,
+        "covers": 162,
+        "status": {
+          "FEASIBLE": 162,
+          "NO_SOLUTION_WITHIN_BUDGET": 102
+        },
+        "median_wall_s": 0.5094070500053931,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      }
+    },
+    "primary": {
+      "bidirectional_greedy": {
+        "trials": 120,
+        "covers": 33,
+        "status": {
+          "NO_PLACEMENT": 87,
+          "FEASIBLE": 33
+        },
+        "median_wall_s": 0.12164360001042951,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "bidirectional_search": {
+        "trials": 120,
+        "covers": 66,
+        "status": {
+          "FEASIBLE": 66,
+          "NO_PLACEMENT": 54
+        },
+        "median_wall_s": 0.7555702500103507,
+        "repair_trials": 252,
+        "repair_feasible": 197,
+        "repair_improvements": 62
+      },
+      "classical_regret": {
+        "trials": 40,
+        "covers": 24,
+        "status": {
+          "NO_PLACEMENT": 16,
+          "FEASIBLE": 24
+        },
+        "median_wall_s": 0.1802297499962151,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "classical_search": {
+        "trials": 40,
+        "covers": 36,
+        "status": {
+          "FEASIBLE": 36,
+          "UNKNOWN": 4
+        },
+        "median_wall_s": 0.20787004999874625,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_greedy": {
+        "trials": 120,
+        "covers": 31,
+        "status": {
+          "NO_PLACEMENT": 89,
+          "FEASIBLE": 31
+        },
+        "median_wall_s": 0.0885883000009926,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_search": {
+        "trials": 120,
+        "covers": 57,
+        "status": {
+          "FEASIBLE": 57,
+          "NO_PLACEMENT": 63
+        },
+        "median_wall_s": 0.6233526000141865,
+        "repair_trials": 212,
+        "repair_feasible": 162,
+        "repair_improvements": 39
+      },
+      "scalar_greedy": {
+        "trials": 120,
+        "covers": 37,
+        "status": {
+          "FEASIBLE": 37,
+          "NO_PLACEMENT": 83
+        },
+        "median_wall_s": 0.048401649997686036,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "scalar_search": {
+        "trials": 120,
+        "covers": 61,
+        "status": {
+          "FEASIBLE": 61,
+          "NO_PLACEMENT": 59
+        },
+        "median_wall_s": 0.38491394999437034,
+        "repair_trials": 232,
+        "repair_feasible": 183,
+        "repair_improvements": 59
+      },
+      "v4_dc_rf": {
+        "trials": 120,
+        "covers": 43,
+        "status": {
+          "FEASIBLE": 43,
+          "NO_SOLUTION_WITHIN_BUDGET": 77
+        },
+        "median_wall_s": 0.6561501000105636,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      }
+    },
+    "ordinary": {
+      "bidirectional_greedy": {
+        "trials": 72,
+        "covers": 47,
+        "status": {
+          "NO_PLACEMENT": 25,
+          "FEASIBLE": 47
+        },
+        "median_wall_s": 0.09765049999987241,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "bidirectional_search": {
+        "trials": 72,
+        "covers": 65,
+        "status": {
+          "FEASIBLE": 65,
+          "NO_PLACEMENT": 7
+        },
+        "median_wall_s": 0.8497292499960167,
+        "repair_trials": 260,
+        "repair_feasible": 230,
+        "repair_improvements": 91
+      },
+      "classical_regret": {
+        "trials": 24,
+        "covers": 20,
+        "status": {
+          "NO_PLACEMENT": 4,
+          "FEASIBLE": 20
+        },
+        "median_wall_s": 0.06397135001316201,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "classical_search": {
+        "trials": 24,
+        "covers": 23,
+        "status": {
+          "FEASIBLE": 23,
+          "UNKNOWN": 1
+        },
+        "median_wall_s": 0.125083849998191,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_greedy": {
+        "trials": 72,
+        "covers": 45,
+        "status": {
+          "NO_PLACEMENT": 27,
+          "FEASIBLE": 45
+        },
+        "median_wall_s": 0.08432455000001937,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_search": {
+        "trials": 72,
+        "covers": 63,
+        "status": {
+          "FEASIBLE": 63,
+          "NO_PLACEMENT": 9
+        },
+        "median_wall_s": 0.6083190499921329,
+        "repair_trials": 248,
+        "repair_feasible": 221,
+        "repair_improvements": 80
+      },
+      "scalar_greedy": {
+        "trials": 72,
+        "covers": 48,
+        "status": {
+          "NO_PLACEMENT": 24,
+          "FEASIBLE": 48
+        },
+        "median_wall_s": 0.03496334998635575,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "scalar_search": {
+        "trials": 72,
+        "covers": 66,
+        "status": {
+          "FEASIBLE": 66,
+          "NO_PLACEMENT": 6
+        },
+        "median_wall_s": 0.3586827499966603,
+        "repair_trials": 264,
+        "repair_feasible": 232,
+        "repair_improvements": 92
+      },
+      "v4_dc_rf": {
+        "trials": 72,
+        "covers": 60,
+        "status": {
+          "FEASIBLE": 60,
+          "NO_SOLUTION_WITHIN_BUDGET": 12
+        },
+        "median_wall_s": 0.5259377999900607,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      }
+    },
+    "no_charge": {
+      "bidirectional_greedy": {
+        "trials": 12,
+        "covers": 12,
+        "status": {
+          "FEASIBLE": 12
+        },
+        "median_wall_s": 0.0814760499924887,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "bidirectional_search": {
+        "trials": 12,
+        "covers": 12,
+        "status": {
+          "FEASIBLE": 12
+        },
+        "median_wall_s": 0.5471966000040993,
+        "repair_trials": 48,
+        "repair_feasible": 47,
+        "repair_improvements": 9
+      },
+      "classical_regret": {
+        "trials": 4,
+        "covers": 3,
+        "status": {
+          "NO_PLACEMENT": 1,
+          "FEASIBLE": 3
+        },
+        "median_wall_s": 0.03841844999988098,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "classical_search": {
+        "trials": 4,
+        "covers": 4,
+        "status": {
+          "FEASIBLE": 4
+        },
+        "median_wall_s": 0.794773149988032,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_greedy": {
+        "trials": 12,
+        "covers": 12,
+        "status": {
+          "FEASIBLE": 12
+        },
+        "median_wall_s": 0.05682884999259841,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_search": {
+        "trials": 12,
+        "covers": 12,
+        "status": {
+          "FEASIBLE": 12
+        },
+        "median_wall_s": 0.45886650000466034,
+        "repair_trials": 48,
+        "repair_feasible": 48,
+        "repair_improvements": 11
+      },
+      "scalar_greedy": {
+        "trials": 12,
+        "covers": 12,
+        "status": {
+          "FEASIBLE": 12
+        },
+        "median_wall_s": 0.03467444999841973,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "scalar_search": {
+        "trials": 12,
+        "covers": 12,
+        "status": {
+          "FEASIBLE": 12
+        },
+        "median_wall_s": 0.30091194999113213,
+        "repair_trials": 48,
+        "repair_feasible": 47,
+        "repair_improvements": 16
+      },
+      "v4_dc_rf": {
+        "trials": 12,
+        "covers": 12,
+        "status": {
+          "FEASIBLE": 12
+        },
+        "median_wall_s": 0.3050008000136586,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      }
+    },
+    "high": {
+      "bidirectional_greedy": {
+        "trials": 180,
+        "covers": 71,
+        "status": {
+          "NO_PLACEMENT": 109,
+          "FEASIBLE": 71
+        },
+        "median_wall_s": 0.12164360001042951,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "bidirectional_search": {
+        "trials": 180,
+        "covers": 119,
+        "status": {
+          "FEASIBLE": 119,
+          "NO_PLACEMENT": 61
+        },
+        "median_wall_s": 0.7555702500103507,
+        "repair_trials": 460,
+        "repair_feasible": 397,
+        "repair_improvements": 147
+      },
+      "classical_regret": {
+        "trials": 60,
+        "covers": 40,
+        "status": {
+          "NO_PLACEMENT": 20,
+          "FEASIBLE": 40
+        },
+        "median_wall_s": 0.23494085000129417,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "classical_search": {
+        "trials": 60,
+        "covers": 54,
+        "status": {
+          "FEASIBLE": 54,
+          "UNKNOWN": 6
+        },
+        "median_wall_s": 0.18492704999516718,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_greedy": {
+        "trials": 180,
+        "covers": 72,
+        "status": {
+          "NO_PLACEMENT": 108,
+          "FEASIBLE": 72
+        },
+        "median_wall_s": 0.09077210001123603,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "forward_search": {
+        "trials": 180,
+        "covers": 107,
+        "status": {
+          "FEASIBLE": 107,
+          "NO_PLACEMENT": 73
+        },
+        "median_wall_s": 0.6233526000141865,
+        "repair_trials": 412,
+        "repair_feasible": 346,
+        "repair_improvements": 122
+      },
+      "scalar_greedy": {
+        "trials": 180,
+        "covers": 76,
+        "status": {
+          "FEASIBLE": 76,
+          "NO_PLACEMENT": 104
+        },
+        "median_wall_s": 0.04851644999871496,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      },
+      "scalar_search": {
+        "trials": 180,
+        "covers": 115,
+        "status": {
+          "FEASIBLE": 115,
+          "NO_PLACEMENT": 65
+        },
+        "median_wall_s": 0.38491394999437034,
+        "repair_trials": 448,
+        "repair_feasible": 384,
+        "repair_improvements": 147
+      },
+      "v4_dc_rf": {
+        "trials": 180,
+        "covers": 90,
+        "status": {
+          "FEASIBLE": 90,
+          "NO_SOLUTION_WITHIN_BUDGET": 90
+        },
+        "median_wall_s": 0.6561501000105636,
+        "repair_trials": 0,
+        "repair_feasible": 0,
+        "repair_improvements": 0
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "population": "all",
+      "method": "bidirectional_search",
+      "reference": "bidirectional_greedy",
+      "cases": 88,
+      "common_cases": 56,
+      "common_trials": 130,
+      "coverage_gain_pp": 25.0,
+      "coverage_ci_pp": [
+        18.939393939393938,
+        31.439393939393938
+      ],
+      "objective_excess_pct": -5.7150015836786885,
+      "objective_ci_pct": [
+        -7.057648604336358,
+        -4.413963902285646
+      ]
+    },
+    {
+      "population": "all",
+      "method": "bidirectional_search",
+      "reference": "scalar_search",
+      "cases": 88,
+      "common_cases": 65,
+      "common_trials": 176,
+      "coverage_gain_pp": 1.1363636363636365,
+      "coverage_ci_pp": [
+        -2.6515151515151514,
+        5.303030303030303
+      ],
+      "objective_excess_pct": 1.5634893947429906,
+      "objective_ci_pct": [
+        0.7652986797198983,
+        2.417139359118849
+      ]
+    },
+    {
+      "population": "all",
+      "method": "bidirectional_search",
+      "reference": "forward_search",
+      "cases": 88,
+      "common_cases": 67,
+      "common_trials": 169,
+      "coverage_gain_pp": 5.303030303030303,
+      "coverage_ci_pp": [
+        0.7575757575757577,
+        9.848484848484848
+      ],
+      "objective_excess_pct": 1.563378137763804,
+      "objective_ci_pct": [
+        0.7064273475621771,
+        2.5174307295235985
+      ]
+    },
+    {
+      "population": "all",
+      "method": "bidirectional_search",
+      "reference": "classical_regret",
+      "cases": 88,
+      "common_cases": 56,
+      "common_trials": 150,
+      "coverage_gain_pp": 2.6515151515151514,
+      "coverage_ci_pp": [
+        -8.333333333333332,
+        13.25757575757576
+      ],
+      "objective_excess_pct": 4.357116556812146,
+      "objective_ci_pct": [
+        2.5656694821793837,
+        6.132535962112294
+      ]
+    },
+    {
+      "population": "all",
+      "method": "bidirectional_search",
+      "reference": "classical_search",
+      "cases": 88,
+      "common_cases": 73,
+      "common_trials": 192,
+      "coverage_gain_pp": -17.8030303030303,
+      "coverage_ci_pp": [
+        -25.37878787878788,
+        -10.606060606060606
+      ],
+      "objective_excess_pct": 11.099155459932376,
+      "objective_ci_pct": [
+        9.278251814799576,
+        12.844570206286038
+      ]
+    },
+    {
+      "population": "all",
+      "method": "bidirectional_search",
+      "reference": "v4_dc_rf",
+      "cases": 88,
+      "common_cases": 60,
+      "common_trials": 149,
+      "coverage_gain_pp": 12.878787878787879,
+      "coverage_ci_pp": [
+        6.06060606060606,
+        19.6969696969697
+      ],
+      "objective_excess_pct": -3.0493024822499724,
+      "objective_ci_pct": [
+        -4.603839404660708,
+        -1.6243109392254003
+      ]
+    },
+    {
+      "population": "primary",
+      "method": "bidirectional_search",
+      "reference": "bidirectional_greedy",
+      "cases": 40,
+      "common_cases": 18,
+      "common_trials": 33,
+      "coverage_gain_pp": 27.500000000000004,
+      "coverage_ci_pp": [
+        18.333333333333332,
+        36.666666666666664
+      ],
+      "objective_excess_pct": -3.5140194419667616,
+      "objective_ci_pct": [
+        -5.300648622250417,
+        -2.1724143507596403
+      ]
+    },
+    {
+      "population": "primary",
+      "method": "bidirectional_search",
+      "reference": "scalar_search",
+      "cases": 40,
+      "common_cases": 21,
+      "common_trials": 51,
+      "coverage_gain_pp": 4.166666666666667,
+      "coverage_ci_pp": [
+        -3.3333333333333335,
+        11.666666666666666
+      ],
+      "objective_excess_pct": 0.30480608608010507,
+      "objective_ci_pct": [
+        -0.4234127029046,
+        1.0938917282009302
+      ]
+    },
+    {
+      "population": "primary",
+      "method": "bidirectional_search",
+      "reference": "forward_search",
+      "cases": 40,
+      "common_cases": 24,
+      "common_trials": 47,
+      "coverage_gain_pp": 7.5,
+      "coverage_ci_pp": [
+        -0.8333333333333334,
+        15.833333333333332
+      ],
+      "objective_excess_pct": 0.9287102976861407,
+      "objective_ci_pct": [
+        -0.1711274396335283,
+        2.1637542270081944
+      ]
+    },
+    {
+      "population": "primary",
+      "method": "bidirectional_search",
+      "reference": "classical_regret",
+      "cases": 40,
+      "common_cases": 19,
+      "common_trials": 44,
+      "coverage_gain_pp": -4.999999999999999,
+      "coverage_ci_pp": [
+        -22.5,
+        13.333333333333334
+      ],
+      "objective_excess_pct": 2.933704223772473,
+      "objective_ci_pct": [
+        0.8228179107910548,
+        5.382411470254148
+      ]
+    },
+    {
+      "population": "primary",
+      "method": "bidirectional_search",
+      "reference": "classical_search",
+      "cases": 40,
+      "common_cases": 28,
+      "common_trials": 63,
+      "coverage_gain_pp": -35.0,
+      "coverage_ci_pp": [
+        -48.33333333333334,
+        -20.833333333333332
+      ],
+      "objective_excess_pct": 7.319095584916085,
+      "objective_ci_pct": [
+        5.0801325203657095,
+        9.546687359054378
+      ]
+    },
+    {
+      "population": "primary",
+      "method": "bidirectional_search",
+      "reference": "v4_dc_rf",
+      "cases": 40,
+      "common_cases": 19,
+      "common_trials": 36,
+      "coverage_gain_pp": 19.166666666666664,
+      "coverage_ci_pp": [
+        7.5,
+        30.0
+      ],
+      "objective_excess_pct": -5.153200248683778,
+      "objective_ci_pct": [
+        -7.181119849364004,
+        -3.0508689832672093
+      ]
+    },
+    {
+      "population": "ordinary",
+      "method": "bidirectional_search",
+      "reference": "bidirectional_greedy",
+      "cases": 24,
+      "common_cases": 19,
+      "common_trials": 47,
+      "coverage_gain_pp": 25.0,
+      "coverage_ci_pp": [
+        12.5,
+        37.5
+      ],
+      "objective_excess_pct": -6.545703782385865,
+      "objective_ci_pct": [
+        -9.14036606130456,
+        -4.062619507751271
+      ]
+    },
+    {
+      "population": "ordinary",
+      "method": "bidirectional_search",
+      "reference": "scalar_search",
+      "cases": 24,
+      "common_cases": 22,
+      "common_trials": 62,
+      "coverage_gain_pp": -1.3888888888888888,
+      "coverage_ci_pp": [
+        -5.555555555555555,
+        2.7777777777777777
+      ],
+      "objective_excess_pct": 2.0220434193246644,
+      "objective_ci_pct": [
+        0.6739166251313927,
+        3.470206323254931
+      ]
+    },
+    {
+      "population": "ordinary",
+      "method": "bidirectional_search",
+      "reference": "forward_search",
+      "cases": 24,
+      "common_cases": 21,
+      "common_trials": 61,
+      "coverage_gain_pp": 2.7777777777777777,
+      "coverage_ci_pp": [
+        -2.7777777777777777,
+        9.722222222222221
+      ],
+      "objective_excess_pct": 1.0614890232561143,
+      "objective_ci_pct": [
+        -0.13916585603821643,
+        2.3592240154083766
+      ]
+    },
+    {
+      "population": "ordinary",
+      "method": "bidirectional_search",
+      "reference": "classical_regret",
+      "cases": 24,
+      "common_cases": 19,
+      "common_trials": 54,
+      "coverage_gain_pp": 6.944444444444445,
+      "coverage_ci_pp": [
+        -9.756944444444416,
+        25.0
+      ],
+      "objective_excess_pct": 6.0686431343675915,
+      "objective_ci_pct": [
+        3.7486650035142,
+        8.511123662515367
+      ]
+    },
+    {
+      "population": "ordinary",
+      "method": "bidirectional_search",
+      "reference": "classical_search",
+      "cases": 24,
+      "common_cases": 23,
+      "common_trials": 65,
+      "coverage_gain_pp": -5.555555555555555,
+      "coverage_ci_pp": [
+        -11.11111111111111,
+        -1.3888888888888888
+      ],
+      "objective_excess_pct": 12.595663310362712,
+      "objective_ci_pct": [
+        9.599524174919125,
+        15.440116120538319
+      ]
+    },
+    {
+      "population": "ordinary",
+      "method": "bidirectional_search",
+      "reference": "v4_dc_rf",
+      "cases": 24,
+      "common_cases": 21,
+      "common_trials": 57,
+      "coverage_gain_pp": 6.944444444444445,
+      "coverage_ci_pp": [
+        -2.7777777777777777,
+        18.055555555555554
+      ],
+      "objective_excess_pct": -3.415948644804426,
+      "objective_ci_pct": [
+        -5.634775776647021,
+        -1.3326312418235484
+      ]
+    },
+    {
+      "population": "no_charge",
+      "method": "bidirectional_search",
+      "reference": "bidirectional_greedy",
+      "cases": 4,
+      "common_cases": 4,
+      "common_trials": 12,
+      "coverage_gain_pp": 0.0,
+      "coverage_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "objective_excess_pct": -5.172312385873931,
+      "objective_ci_pct": [
+        -10.724905733377275,
+        -1.4158233043191413
+      ]
+    },
+    {
+      "population": "no_charge",
+      "method": "bidirectional_search",
+      "reference": "scalar_search",
+      "cases": 4,
+      "common_cases": 4,
+      "common_trials": 12,
+      "coverage_gain_pp": 0.0,
+      "coverage_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "objective_excess_pct": -0.8543660046614109,
+      "objective_ci_pct": [
+        -3.2992673341427246,
+        0.9305923689631607
+      ]
+    },
+    {
+      "population": "no_charge",
+      "method": "bidirectional_search",
+      "reference": "forward_search",
+      "cases": 4,
+      "common_cases": 4,
+      "common_trials": 12,
+      "coverage_gain_pp": 0.0,
+      "coverage_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "objective_excess_pct": 0.2207394083309667,
+      "objective_ci_pct": [
+        -0.772610792993239,
+        1.2140896096551723
+      ]
+    },
+    {
+      "population": "no_charge",
+      "method": "bidirectional_search",
+      "reference": "classical_regret",
+      "cases": 4,
+      "common_cases": 3,
+      "common_trials": 9,
+      "coverage_gain_pp": 25.0,
+      "coverage_ci_pp": [
+        0.0,
+        75.0
+      ],
+      "objective_excess_pct": -7.923941151532107,
+      "objective_ci_pct": [
+        -12.31939193374142,
+        -2.193681536236621
+      ]
+    },
+    {
+      "population": "no_charge",
+      "method": "bidirectional_search",
+      "reference": "classical_search",
+      "cases": 4,
+      "common_cases": 4,
+      "common_trials": 12,
+      "coverage_gain_pp": 0.0,
+      "coverage_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "objective_excess_pct": 9.241629904595516,
+      "objective_ci_pct": [
+        6.196321315977346,
+        14.052885503047591
+      ]
+    },
+    {
+      "population": "no_charge",
+      "method": "bidirectional_search",
+      "reference": "v4_dc_rf",
+      "cases": 4,
+      "common_cases": 4,
+      "common_trials": 12,
+      "coverage_gain_pp": 0.0,
+      "coverage_ci_pp": [
+        0.0,
+        0.0
+      ],
+      "objective_excess_pct": -7.390042352139086,
+      "objective_ci_pct": [
+        -16.43136922527056,
+        -0.9699922728253799
+      ]
+    },
+    {
+      "population": "high",
+      "method": "bidirectional_search",
+      "reference": "bidirectional_greedy",
+      "cases": 60,
+      "common_cases": 33,
+      "common_trials": 71,
+      "coverage_gain_pp": 26.666666666666668,
+      "coverage_ci_pp": [
+        18.888888888888893,
+        34.44444444444444
+      ],
+      "objective_excess_pct": -5.256822246135306,
+      "objective_ci_pct": [
+        -6.84719199894195,
+        -3.8181082165021953
+      ]
+    },
+    {
+      "population": "high",
+      "method": "bidirectional_search",
+      "reference": "scalar_search",
+      "cases": 60,
+      "common_cases": 39,
+      "common_trials": 102,
+      "coverage_gain_pp": 2.2222222222222223,
+      "coverage_ci_pp": [
+        -3.3333333333333335,
+        7.777777777777777
+      ],
+      "objective_excess_pct": 1.5692140542409225,
+      "objective_ci_pct": [
+        0.5901183205324663,
+        2.687669399976866
+      ]
+    },
+    {
+      "population": "high",
+      "method": "bidirectional_search",
+      "reference": "forward_search",
+      "cases": 60,
+      "common_cases": 42,
+      "common_trials": 96,
+      "coverage_gain_pp": 6.666666666666667,
+      "coverage_ci_pp": [
+        0.5555555555555556,
+        12.777777777777777
+      ],
+      "objective_excess_pct": 2.05011668711967,
+      "objective_ci_pct": [
+        0.7582807335669374,
+        3.4542225257473675
+      ]
+    },
+    {
+      "population": "high",
+      "method": "bidirectional_search",
+      "reference": "classical_regret",
+      "cases": 60,
+      "common_cases": 34,
+      "common_trials": 87,
+      "coverage_gain_pp": -0.5555555555555552,
+      "coverage_ci_pp": [
+        -13.88888888888889,
+        13.333333333333334
+      ],
+      "objective_excess_pct": 4.565243961261621,
+      "objective_ci_pct": [
+        2.494626508444676,
+        6.860507927642513
+      ]
+    },
+    {
+      "population": "high",
+      "method": "bidirectional_search",
+      "reference": "classical_search",
+      "cases": 60,
+      "common_cases": 46,
+      "common_trials": 115,
+      "coverage_gain_pp": -23.88888888888889,
+      "coverage_ci_pp": [
+        -34.444444444444436,
+        -13.888888888888888
+      ],
+      "objective_excess_pct": 10.447131950246034,
+      "objective_ci_pct": [
+        8.03153038741129,
+        12.803911803679592
+      ]
+    },
+    {
+      "population": "high",
+      "method": "bidirectional_search",
+      "reference": "v4_dc_rf",
+      "cases": 60,
+      "common_cases": 35,
+      "common_trials": 80,
+      "coverage_gain_pp": 16.11111111111111,
+      "coverage_ci_pp": [
+        7.2222222222222205,
+        25.555555555555554
+      ],
+      "objective_excess_pct": -2.1369561109465574,
+      "objective_ci_pct": [
+        -3.9800505249451845,
+        -0.29158952767704577
+      ]
+    }
+  ],
+  "gate": {
+    "coverage": false,
+    "classical_gap": false,
+    "scalar_gain": false,
+    "forward_gain": false,
+    "validity": true
+  },
+  "confirmation": false,
+  "total_trials": 2024,
+  "verified_complete": 1272,
+  "raw_sha256": {
+    "compare_0/outcomes.jsonl": "6a526811ea94fa4efd49b21d01e9da61e50968ba01216c611446886f1ead08a8",
+    "compare_1/outcomes.jsonl": "2322383f0d3fab18ed6b417d8d76b3bb63f1752af75d6cccf150afd6f88b8d64",
+    "compare_2/outcomes.jsonl": "50557a04581dd1db7c3d36bcb2becbf212e6bfea1684b3acc7fa16b2734e2f25",
+    "compare_3/outcomes.jsonl": "81419fc52b5688afe5d0eca77618c10d91e3508f1dfe939d550834aacd95642e",
+    "compare_4/outcomes.jsonl": "e51580af3dc5e0f2d433ef935f570f71678332625b56695c2f639797b6573df4",
+    "compare_5/outcomes.jsonl": "7e52e366484951895dbaae7d058828c14ec70d5ee80c2c8c6c18423a51c4053a",
+    "compare_6/outcomes.jsonl": "c9af9c0e877bb7cde861a96ab64dd13646bef560dc9344a5007cbfc05dc2c537",
+    "compare_7/outcomes.jsonl": "0aab0162605bf5db96534966a00e815589f72dba055060e31ca62b20d95695e4"
+  }
+}
