@@ -1,0 +1,10 @@
+{
+  "base_protocol": "configs/montoya_final.json",
+  "sizes": [80, 160, 320],
+  "instances_per_size": 4,
+  "salt": "montoya-large-components-v1",
+  "seeds": [15485863, 32452843],
+  "budgets_s": [1, 10, 60],
+  "arms": ["stock", "prepared", "access", "complete"],
+  "purpose": "Sensitivity on fixed reserved large instances, with identical terminal budgets and within-instance seed matching. It isolates station-graph preparation, endpoint screening, and the combined large-neighborhood and regional assembly changes. No tuning is performed on these records."
+}

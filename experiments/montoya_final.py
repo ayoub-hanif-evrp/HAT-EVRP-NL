@@ -15,6 +15,7 @@ from rf_nco.validate import TIME_TOL_H, validate_solution
 
 
 CONFIG = ROOT/'configs/montoya_final.json'
+ABLATION = ROOT/'configs/montoya_final_ablation.json'
 ARMS = {
     'prepared': dict(endpoint_access=False,regional=False),
     'access': dict(regional=False),
@@ -31,6 +32,16 @@ def settings():
     return json.loads(CONFIG.read_text(encoding='utf-8'))
 
 
+def ablation_population(registry):
+    spec=json.loads(ABLATION.read_text(encoding='utf-8'))
+    selected=[]
+    for n in spec['sizes']:
+        pool=(r for r in registry if r['split']=='evaluation' and r['size']==n)
+        order=sorted(pool,key=lambda r:sha256((spec['salt']+r['id']).encode()).digest())
+        selected.extend(order[:spec['instances_per_size']])
+    return selected,spec
+
+
 def jobs(registry, setting, args):
     ids = set(args.ids or ())
     mode = args.mode
@@ -39,6 +50,9 @@ def jobs(registry, setting, args):
         methods = args.arms or list(ARMS)
         cuts = tuple(args.budgets or ([1,10,60] if mode=='development' else [setting['single_worker_seconds']]))
         seeds = setting['development_seeds'] if mode=='development' else setting['development_seeds'][:1]
+    elif mode=='ablation':
+        chosen,spec=ablation_population(registry)
+        methods, cuts, seeds = spec['arms'],tuple(spec['budgets_s']),spec['seeds']
     elif mode=='discovery':
         chosen = [r for r in registry if r['id'] in setting['long_discovery_ids']]
         methods = ['complete']
@@ -128,7 +142,7 @@ def execute(args):
 
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('development','single','confirmation','discovery'))
+    parser.add_argument('mode',choices=('development','single','ablation','confirmation','discovery'))
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--ids',nargs='+')
     parser.add_argument('--arms',choices=ARMS,nargs='+')
