@@ -212,10 +212,12 @@ def convergence(raw, registry, output, *, sizes):
         axis.axhline(0,linewidth=.65,color='.5')
         axis.grid(True,alpha=.22)
     axes[0,0].legend(loc='upper right',fontsize=8)
+    for axis in axes[-1]:
+        axis.set_xticks([.1,1,10,60,300],labels=['0.1','1','10','60','300'])
     fig.supxlabel('Elapsed solver time (s)')
     fig.supylabel('Mean gap to pinned published upper bounds (%)')
     fig.savefig(output/'convergence.png',dpi=180)
-    fig.savefig(output/'convergence.pdf')
+    fig.savefig(output/'convergence.pdf',metadata={'CreationDate':None,'ModDate':None})
     plt.close(fig)
     return table
 

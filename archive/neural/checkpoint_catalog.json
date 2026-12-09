@@ -1,0 +1,542 @@
+{
+  "starting_revision": "19f428c009a21abae44ac1882c20d1ba6ec6a3c9",
+  "archives": {
+    ".rf-nco-scratch/brf-ni-training-checkpoints.zip": {
+      "sha256": "82db3ed0f291dfd47684ebe301785d633ab15ad4413cace2ab052254c137858f",
+      "tracked": false
+    },
+    ".rf-nco-scratch/v4-training-checkpoints.zip": {
+      "sha256": "d9a056a1e7ed6bc2eb0a8f112ea7e57245f1f6d9261f53faaff47aa17c556876",
+      "tracked": false
+    },
+    "archive/neural/results/brf_ni/stage3/inference_weights.zip": {
+      "sha256": "2ba54410f84fe83f7cd911a5303493a5f9bcdae1a777fe36bd7016a1751940e6",
+      "tracked": true
+    },
+    "archive/neural/results/v4/stage3/inference_weights.zip": {
+      "sha256": "ac5234233090721614bc87c006fae6c810ca9ef0405bd841cd3b813a348d8658",
+      "tracked": true
+    }
+  },
+  "payloads": 81,
+  "distinct_payloads": 56,
+  "members_by_sha256": {
+    "0b3b6b5d291f12be5bc121ec328c0d6ff465ec0b9baabd87bfdfbe824cf806ad": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_forward_1/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "0c93f46e792245966c74012af2ded1ecddca792b57d887defe30ac3817ade69c": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_scalar_2/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "16f9153440ef6c7accaaa7a075d26636df0baaefcf96406dd5f87d71296903a1": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_scalar_2/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_scalar_2/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "scalar_2.pt",
+        "bytes": 229723
+      }
+    ],
+    "17379865ce0d8df6adfef3d084a34bd0f8a84840b25be51ea20f98851b51e749": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_scalar_1/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "196f208c6cc5c7bad5db90de0defe3a1d12b1011abfb3a76a4553f5227dfd040": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_bidirectional_1/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "1a30bc5941c0f51b9af11004d87ff5c35daef7c3d27d03eaafe9878ba4288e27": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_forward_0/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "234d5cb3cf3de7885769888617023e4be81d949da7d992523cedb1c769244a95": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_forward_2/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "252a1934a0981c87bebeccda1d7a646ff909eb331f0aae4d74b0bd84f92933ed": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_scalar_0/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_scalar_0/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "scalar_0.pt",
+        "bytes": 229723
+      }
+    ],
+    "2656c20e460fd56ff253900816446293cc01d995aa0e9e4047f96edb7ba5ddd6": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-S_0/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "2f763df6078ece98a149405a971fe9c1ffefa4479a6b39d39db9d8c593c459ab": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_bidirectional_2/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "301b2d8fa426c9254a74ecc74b4aaef182712788af308beddbb75215f89ef863": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-E_0/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "356acbc87cde252fd4a8ee22d06126f9d5e39e89f3fbf66429a3c040197707f0": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-S_1/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_N-S_1/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "3609cfce597b0cf0c3a7e869191fe3acb09989223561976caf86368326db5a17": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_DC-RF_0/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "37a452be0c8288b19ce949f7335acd6fc8b1fb7ab6529f9d4a5d98e6ebcd91d5": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_bidirectional_1/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "481adec5d34671bedcd4ff707d7c41d4f18cb9b3671e0462cd8fca6a417a4844": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_N-S_1/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "4c033e49506e3788df68495c6f749ac04ff7bcad4e7ec927f118aa97929286bb": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_bidirectional_0/last.pt",
+        "bytes": 697209
+      }
+    ],
+    "5f58776844e4b557635c4089fe021504e9fc92e1537b7f24b8d2fd1274725e83": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_forward_0/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_forward_0/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "forward_0.pt",
+        "bytes": 229723
+      }
+    ],
+    "5fde001b8eccd6827777708faeae3a53e6eb8c4946c2a65191f02d0fd8139d20": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_forward_2/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_forward_2/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "forward_2.pt",
+        "bytes": 229723
+      }
+    ],
+    "605355f8f24cce93aa632aafce9e38945bbee73c4552dd0d1eef209709b4b85c": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-S_0/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_N-S_0/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "64c95586632f3487de90ddfe17c25a21f8442d024a434aee5da81d588c7ff1bb": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_bidirectional_0/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_bidirectional_0/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "bidirectional_0.pt",
+        "bytes": 229723
+      }
+    ],
+    "6a62a4e36bd9fcd3f718356024a287a680df995ef6e6695aa40e1192645cc890": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_DC-RF_2/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "6aab9cd29abd6cd682a79b1f85f2204d41dd0f0e21c50d5bb542958be1cb921c": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-E_1/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_N-E_1/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "6ac17d15160f869f2d73832821e7b36bf4ac89815cf88e3becf80418df39a3b0": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_scalar_0/last.pt",
+        "bytes": 697209
+      }
+    ],
+    "6b19c5ece0469d04a705bf2d6479d6fd64dbb32c29029cd829af31d8ac38fe6e": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_N-S_0/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "6b82e972b9ccae1cd2ca2c71a19f58f87227cc321f58912cccca1c4b0cf80617": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-S_1/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "6d872d845fb5e764b2d996bdf684744c554ff7bac22e4b2f95e7e7d6d06648f5": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_DC-RF_1/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_DC-RF_1/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "7c2622c0dafa7a9b73718827d09ebf13e249f37e8944c1181c09345acc0b6cad": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_DC-RF_1/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "815b84456fee5f3ba3db351e82b28807866333dafd03aace1c52de410ce7c361": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_DC-RF_0/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "842171f0480f9c85e32c5095b758bada56c4bfc4d59f8b10a14ff654e7349530": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_DC-RF_0/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_DC-RF_0/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "8ec38746551874cb555e2b94f49e93da4b8a34ffa2c948548b39d49c17ba7618": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_bidirectional_1/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_bidirectional_1/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "bidirectional_1.pt",
+        "bytes": 229723
+      }
+    ],
+    "966af31bd1fa884ed57c66fbbc2c3d627f942c2707a0dcf5633b551a21f38794": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-S_2/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "9914465decbc9d7ca45f7eb42197e838858f4338e98339dbab98a83a9e97ee69": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-E_2/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_N-E_2/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "9bccdd68cac1f3d761d52aaa2e80df99217a0dcf82528bbfb2f3111aaf16a71c": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_bidirectional_0/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "9d69de1bdc5506da5f5f6abdd67e89da0530d7c0fe91e5bf39d799b54f66b7ae": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_DC-RF_2/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "9f5ff74eb0dd43b478aac9f746fb1e187c02ea3852e871c521ce61ef8d25bd8d": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_forward_1/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "forward_1.pt",
+        "bytes": 229723
+      }
+    ],
+    "a561ce6f79ba896d7d78cc3514dc289ac31694f9bc396f7c0daa4b6fdd523b5d": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_N-E_0/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "ad37a706f052617a3f2e441f8d2eb788cc4d99c6a4a30befeeb24a923678b0bd": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_scalar_0/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "ad4de3014b858d3e2f0c3a11d07eb22e1570de9468dd8f25c81a72a1fd679777": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-S_2/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_N-S_2/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "addfd2029b06fd93eabe7d6e384fe449b78ac766a39363f9f8f586faf27f3aff": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_DC-RF_1/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "b25378d42585d1877778d0bba5ad30d83dd72e87b07ff59edafb4538ca27b89a": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_forward_1/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "b5843a8177c898f2144b12e19d597ac4882395e8c5af8fa5ac258aa00faafd2e": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_N-E_2/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "b6eaae64b73c1d83e261b099eefa27f3ca541e080b8037178aeb1acd9dd10c2f": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_DC-RF_2/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "ba93a6dfa3c3d92e3b8eaeafbc1019386c0d13046318e271e82c33f44c7cdd9c": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-E_2/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "babe1cc0bfb9a041497b6c06e06712124421c6b35317c506c52408db73235089": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-E_0/best.pt",
+        "bytes": 1866265
+      },
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "warm_N-E_0/best.pt",
+        "bytes": 1866265
+      }
+    ],
+    "c291bc8ffb092028f04ea2462f655b0f8eeace1fbc8b86a71a32ded5a1532572": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_scalar_2/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "c2abe8ad15430ade42978f98d32fe4d35b1db915a4d0ae28f0ebb8215c32503c": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_bidirectional_2/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "d112d637d3ab66b0df237bb1c5da4dd3de2818ed4a49497b2333e087ca5874c8": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_scalar_1/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_scalar_1/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "scalar_1.pt",
+        "bytes": 229723
+      }
+    ],
+    "dcb52f8beb9fb7e993d44020367174ceaf2e6762a3632c81018a0d9a1421d4eb": [
+      {
+        "archive": ".rf-nco-scratch/v4-training-checkpoints.zip",
+        "member": "continuation_N-E_1/last.pt",
+        "bytes": 619403
+      }
+    ],
+    "e0c2bee0355380b4fcb8950b84829f019c3d622fefbba82bdd4d412d2d9bd945": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_DC-RF_2/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "e546bc34536edad06fb9d8cba97b827d2e57bafab63f969e1a561472aaeb3d15": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_N-E_1/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "ecc7cc66be7cb668c17159514f7277f39bef782b54c0bdabd94e6dba2273b1cd": [
+      {
+        "archive": "archive/neural/results/v4/stage3/inference_weights.zip",
+        "member": "continuation_N-S_2/best.pt",
+        "bytes": 623008
+      }
+    ],
+    "eeb7d4ef429c058be9717d41337c92e1476b3838636e518e79be62385a7a8453": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "continuation_bidirectional_2/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_bidirectional_2/best.pt",
+        "bytes": 229723
+      },
+      {
+        "archive": "archive/neural/results/brf_ni/stage3/inference_weights.zip",
+        "member": "bidirectional_2.pt",
+        "bytes": 229723
+      }
+    ],
+    "ef33b05b3901042d0d074e23fd0078ce8e4063049eaa1fa8d8807e19021c2cfa": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_forward_0/last.pt",
+        "bytes": 697209
+      }
+    ],
+    "f1583c9f9536e61f1a71f46e78a93b665c0241ae7470687c56e4a40811696c3a": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_forward_2/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "f330b32f53501b4f5c6155327f7ce8e858822bc1964445e7c476fca2ebacdbe4": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_scalar_1/last.pt",
+        "bytes": 697273
+      }
+    ],
+    "fb29da74b06fc7d9d5c427401b89aa722e6d17ab4d4d1f391a20684e03c6c72e": [
+      {
+        "archive": ".rf-nco-scratch/brf-ni-training-checkpoints.zip",
+        "member": "warm_forward_1/best.pt",
+        "bytes": 229723
+      }
+    ]
+  }
+}

@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from dataclasses import asdict
 import json
+from math import isfinite
 from pathlib import Path
 
 from .charging import FixedOrderReference, Status
@@ -71,9 +72,12 @@ def main(argv=None):
     elif args.command == "solve-montoya":
         from .montoya_search import MontoyaSearch
 
+        if not isfinite(args.seconds) or args.seconds<=0:
+            cli.error('--seconds must be positive and finite')
         instance = parse_montoya(args.instance)
         plan = MontoyaSearch(instance,args.seed).solve((args.seconds,))
         result = dict(instance=instance.name,seed=args.seed,wall_s=plan.wall_s,objective_h=plan.objective_h,
+                      status='FEASIBLE' if plan.routes else 'NO_VALIDATED_COVER',
                       history=plan.history,effort=plan.effort,
                       routes=[[asdict(stop) for stop in route.stops] for route in plan.routes])
     else:
