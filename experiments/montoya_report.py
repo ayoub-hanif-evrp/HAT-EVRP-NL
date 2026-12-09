@@ -57,7 +57,7 @@ def check(registry, raw, settings, *, incomplete):
         if 'error' in r:
             for budget in budgets:
                 rows.append(dict(id=r['id'],seed=r['seed'],method=r['method'],size=r['size'],split=r['split'],
-                                 budget_s=budget,status='ERROR',error=r['error'],objective_h=None))
+                                 budget_s=budget,trajectory_limit_s=budgets[-1],status='ERROR',error=r['error'],objective_h=None))
             continue
         if row['id'] not in instances:
             path=DATA/f'{row["id"]}.xml'
@@ -77,13 +77,17 @@ def check(registry, raw, settings, *, incomplete):
             effort=c['effort']
             native=c['best_h']
             record=dict(id=r['id'],seed=r['seed'],method=r['method'],size=r['size'],split=r['split'],budget_s=c['budget_s'],
-                        status=c['status'],objective_h=native,time_to_best_s=c['time_to_best_s'],
+                        trajectory_limit_s=budgets[-1],status=c['status'],objective_h=native,time_to_best_s=c['time_to_best_s'],
                         pinned_upper_h=row['pinned_upper_h'],published_dual_h=row['published_dual_h'],
                         published_closed_at_precision=row['published_closed_at_precision'],
                         exact_charging_calls=effort.get('oracle_solver_executions',0)+effort.get('continuous_calls',0),
                         continuous_joins=effort.get('continuous_joins',0),direct_exact_prices=effort.get('direct_prices',0),
                         bound_calls=effort.get('gap_bounds',0),route_cache_hits=effort.get('pricing_hits',0),
-                        final_overrun_ms=r['overrun_s']*1000,first_cover_s=history[0][0] if history else None)
+                        search_move_candidates=effort.get('local_candidates',0),search_improving_moves=effort.get('local_moves',0),
+                        split_starts=effort.get('splits',0),ruin_starts=effort.get('ruins',0),
+                        assembly_calls=effort.get('assemblies',0),assembly_improvements=effort.get('assembly_improvements',0),
+                        xml_startup_s=r['startup_xml_s'],final_wall_s=r['wall_s'],final_overrun_ms=r['overrun_s']*1000,
+                        first_cover_s=history[0][0] if history else None)
             if native is not None:
                 if known_incumbent!=[c['time_to_best_s'],native]:
                     raise ValueError((key,'Checkpoint does not match incumbent trace'))
@@ -137,7 +141,7 @@ def summaries(rows):
     return report
 
 
-def pairs(rows):
+def pairs(rows, *, equal_horizon=False):
     by_key={(r['method'],r['id'],r['seed'],r['budget_s']):r for r in rows if r['split']=='evaluation'}
     effects=defaultdict(lambda:defaultdict(list))
     for name,key in by_key.items():
@@ -145,7 +149,7 @@ def pairs(rows):
         if method!='control':
             continue
         alt=by_key.get(('screen',ident,seed,cut))
-        if alt is None:
+        if alt is None or (equal_horizon and alt['trajectory_limit_s']!=key['trajectory_limit_s']):
             continue
         for size in ('all',key['size']):
             effects[size,cut][ident].append((alt,key))
@@ -280,6 +284,7 @@ def main():
     write_table(args.output/'trials.csv',rows)
     write_table(args.output/'by_size.csv',summaries(rows))
     write_table(args.output/'ablation.csv',pairs(rows))
+    write_table(args.output/'ablation_equal_horizon.csv',pairs(rows,equal_horizon=True))
     write_table(args.output/'convergence.csv',convergence(raw,registry,args.output,sizes=settings['sizes']))
     save_witnesses(args.output/'best_solutions.jsonl',raw,registry)
     candidates=[r for r in rows if r.get('improves_pinned_upper',False) or r.get('lower_bound_conflict',False)]

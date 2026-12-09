@@ -1,0 +1,16 @@
+{
+  "expected_runs": 432,
+  "recorded_runs": 432,
+  "trial_cutoffs": 1572,
+  "unique_validated_schedules": 904,
+  "feasible_trial_cutoffs": 1569,
+  "error_runs": 0,
+  "protocol_sha256": "a582c3c5f922e6c7fef7837896a72755d04a59ef8bba30d9303d9c07fc4d9353",
+  "registry_sha256": "75bea60856b532600cf36508ce33909c991217f2920f40ece2d3b19550591569",
+  "runs": [
+    {
+      "file": "confirmation_raw.jsonl",
+      "sha256": "a45f1389844a90dc8ef0fc625747687e2092367ef3be17a1f2451aa71b72f9f4"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-09",
+  "base": "19f428c009a21abae44ac1882c20d1ba6ec6a3c9",
+  "frozen_solver": "d060676203a59261790732f493150e181cef97ce",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel Core i7-13700",
+    "logical_processors": 24,
+    "workers": 20,
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "frvcpy": "0.1.1",
+    "matplotlib": "3.9.2",
+    "numerical_threads": 1
+  },
+  "budget": {
+    "screened_300s": 240,
+    "control_60s": 156,
+    "control_300s": 36,
+    "worker_wall_hours_allocated": 25.6,
+    "worker_wall_hours_measured": 25.69744227
+  },
+  "verification": {
+    "active_tests_passed": 34,
+    "booked_trajectories": 432,
+    "valid_checkpoints": 1569,
+    "distinct_schedules_checked": 904,
+    "analysis_files_replayed_byte_for_byte": 10,
+    "original_xml_inputs": 120,
+    "failed_short_cutoffs": 3
+  },
+  "source_sha256": {
+    "rf_nco/montoya_search.py": "b89dbbe233253d6bef480804f3c1cf1086f4c656451878215618351a5d61ceab",
+    "rf_nco/montoya_pricing.py": "7f7d5f97ea67841c3fcc7b3c8c6187b5aed4ecdb4869b8fb428d85864a507350",
+    "experiments/montoya_run.py": "0d2ed1291260fc70cacef3f7170f1649a4e54fb001c5c13ee2dffd65d8e7deb0"
+  },
+  "file_sha256": {
+    "configs/montoya_search.json": "a582c3c5f922e6c7fef7837896a72755d04a59ef8bba30d9303d9c07fc4d9353",
+    "data/source/montoya_nafstad_2025.csv": "e1dc48d5590428ed02f7a91c19d6a35b13fca23dcfa5f04f72df9d32080835aa",
+    "data/source/montoya_reference_snapshot.csv": "9097026a4ef4b9d77880cfeb284652435c9c9598969be478265b443847139a4a",
+    "data/source/montoya_reference_source_rows.csv": "98ce3414c13979f0f859ee55953c6d7487ff3b8d1eace55c33e0d75f8d9d2400",
+    "results/montoya_search/analysis/ablation.csv": "6b8c8ce72802665dc0f3cb12e52d48adc28c36b6133b46bf64d8249c35fbf9b3",
+    "results/montoya_search/analysis/ablation_equal_horizon.csv": "e889c133bb5c579710d524b5b8c8a46656b345399cf385add6302be61dcbe1d0",
+    "results/montoya_search/analysis/best_solutions.jsonl": "a1a6a3e69bb4f224bcf04bcadbf63b9dc8f93c7e72ef5144511399c151a5a957",
+    "results/montoya_search/analysis/by_size.csv": "218f5979f5629d040ea3fee2714da206221833dda04869c684aba8196a8aa103",
+    "results/montoya_search/analysis/convergence.csv": "5822dde509b1397c029a388eb1b38c62287952ed04cd3df18c4a6b7a04452dfb",
+    "results/montoya_search/analysis/convergence.pdf": "50b68d2b5dc2fbc2860996d3a3572cb35c4e0c78f32db5ee5a9f6b4e9c07a02c",
+    "results/montoya_search/analysis/convergence.png": "8c2e841c3c004b9e45062875ad9836e2a8e0cd53205843cef1af85dfe60177c6",
+    "results/montoya_search/analysis/reference_checks.csv": "9151719ec0c94cf27ab102e6370cd9eab2cd15919ac6f79c7a9aa959bb9e9514",
+    "results/montoya_search/analysis/summary.json": "f3922f6ace370f05f0c08468ff039249078eb557fd454a4b70dcb20dfe4fcb29",
+    "results/montoya_search/analysis/trials.csv": "7fe762d2e9d9d710d5ff0169748f805ad2f0c4833ca1ffb34c8d7cb441b81e40",
+    "results/montoya_search/confirmation_raw.jsonl": "a45f1389844a90dc8ef0fc625747687e2092367ef3be17a1f2451aa71b72f9f4",
+    "results/montoya_search/cpu_profile.jsonl": "1703646baac31dcc8791d84858779b2cbc15bc5b00848820c7b034e31691ce21",
+    "results/montoya_search/curve_audit.jsonl": "a6badbd26019267ec22b344c7ed8124ee6f0137b996149b5e8355c3a7b4fa249",
+    "results/montoya_search/curve_audit_initial.jsonl": "f5b31562ce8504dfa0e0d78aa1b0c162615d8504c19418f948273d2605fdc88f",
+    "results/montoya_search/deadline_tc2c40s8cf3.json": "508428a63328a517f6614b13c505a36c61e25fd7b256aa159a0c8604a55423b9",
+    "results/montoya_search/deadline_tc2c80s8ct4.json": "d45bbcfd23d8eedc878ace5665c093a25958036de3fefe0502b3e002562bdb4c",
+    "results/montoya_search/development_greedy.jsonl": "d61a5dd14dbe689c804c10ffa8c222e7b4a3ead3546f0241aa42f969befeb9d2",
+    "results/montoya_search/development_initial.jsonl": "a017a63d7494c575558d7dbe42ea3c2a2164d8854ca126eb78589c6d200f6b4d",
+    "results/montoya_search/development_startup.jsonl": "56726fa423790ddb0cf627255c0beb62e304d09f8691ee8b2835e6187590a48c",
+    "results/montoya_search/development_v1_raw.jsonl": "9a7a543679a83d6d309cdcf7ed54c5a9a1ab86489963b0c4b9e9d9579f18369f",
+    "results/montoya_search/pricing_audit.jsonl": "7159b08f410f9b504f0c9226f49463d7a0f49abe3ad07e3f757b7c519097d7bc",
+    "results/montoya_search/registry.jsonl": "75bea60856b532600cf36508ce33909c991217f2920f40ece2d3b19550591569"
+  }
+}

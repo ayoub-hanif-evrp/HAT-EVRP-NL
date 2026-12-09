@@ -17,5 +17,6 @@ py -3.12 -m venv .venv
 
 - [Method, benchmark protocol and reproduction](docs/montoya_search.md)
 - [Frozen 120-instance registry and published references](results/montoya_search/registry.jsonl)
+- [Benchmark tables](results/montoya_search/analysis/by_size.csv), [convergence curves](results/montoya_search/analysis/convergence.pdf), [validated schedules](results/montoya_search/analysis/best_solutions.jsonl) and [experiment manifest](results/montoya_search/manifest.json)
 - [Independent simulator](rf_nco/validate.py) and [continuous charging engine](rf_nco/frontier.py)
 - [Prior coordinated reassignment study](docs/coordinated_repair_report.md) and [retired neural research](archive/neural/README.md)

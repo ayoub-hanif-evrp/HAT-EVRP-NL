@@ -2,6 +2,38 @@
 
 The open-source starting point is `19f428c`. The registered evaluation freezes `d060676`. The research question is whether an admissible charging-access bound improves an otherwise identical route-based solver that already uses nonlinear partial charging for exact candidate evaluation. The reimplementation preserves the established methods and their attribution. [Campaign protocol](../configs/montoya_search.json) · [Registered instances](../results/montoya_search/registry.jsonl)
 
+## Results
+
+The campaign completed all 432 trajectories and 1,572 checkpoints. The independent replay validated 1,569 feasible checkpoints corresponding to 904 distinct schedules. The other three checkpoints were one-second screened runs on 320-customer instances. Each original instance had a one-second cover in at least one seed, and both screened seeds covered all 120 instances by 10 seconds. [Full trial table](../results/montoya_search/analysis/trials.csv) · [Verified schedules](../results/montoya_search/analysis/best_solutions.jsonl)
+
+| Customers | 1 second | 10 seconds | 60 seconds | 300 seconds | Published optima matched at 300 seconds |
+|---|---:|---:|---:|---:|---:|
+| 10 | 0.00% | 0.00% | 0.00% | 0.00% | 20/20 |
+| 20 | 0.83% | 0.21% | 0.00% | 0.00% | 19/19 |
+| 40 | 10.88% | 0.71% | 0.14% | 0.08% | 9/10 |
+| 80 | 26.97% | 4.81% | 1.97% | 1.28% | |
+| 160 | 25.36% | 7.87% | 4.46% | 3.64% | |
+| 320 | 69.88% | 10.70% | 4.32% | 3.07% | |
+
+These are screened-solver mean percentage gaps to the best pinned published upper bound across all 20 instances per size, averaging the two seeds within each instance. The one-second 320-customer cell averages the available 37 of 40 trajectories. Matching a published optimum requires at least one seed within the half-last-digit tolerance of a closed published value. Blank cells indicate no certified published values in the pinned sources. The previous 40-customer implementation averaged a 22.69% gap at six seconds. The new method averaged 0.71% at 10 seconds and 0.077% at 300 seconds, with the different budgets indicated explicitly. On the reserved population alone, the 300-second mean gaps were 0.00%, 0.00%, 0.028%, 1.27%, 3.83% and 3.16% in increasing size order. The 160- and 320-customer cases retain appreciable headroom. [Coverage, time-to-best and published comparisons by size](../results/montoya_search/analysis/by_size.csv) · [Previous classical benchmark](coordinated_repair_report.md)
+
+On `tc1c80s12cf2`, seed `314159` found **28.5623052073 hours** at **188.36 seconds**, improving the best pinned published upper of **28.58 hours** by 0.062%. The kWh simulator gave 27.5751565761 hours of travel and 0.9871486313 hours of charging. The separate Wh simulator reproduced the total within $10^{-7}$ hours. No schedule crossed a pinned published dual bound beyond rounding tolerance. This is one independently verified improvement over the pinned literature values. [Reference checks](../results/montoya_search/analysis/reference_checks.csv) · [Saved witness](../results/montoya_search/analysis/best_solutions.jsonl)
+
+| Shared cutoff | Paired evaluation instances | Mean screened objective saving | Instance-bootstrap 95% interval | Nonlinear calls avoided |
+|---|---:|---:|---:|---:|
+| 1 s | 96 | −5.651% | −18.574% to 1.043% | 32.5% |
+| 10 s | 96 | −0.226% | −0.674% to 0.137% | 34.7% |
+| 60 s | 96 | 0.043% | −0.101% to 0.192% | 40.0% |
+| 300 s | 18 | 0.047% | −0.115% to 0.221% | 40.4% |
+
+Each paired effect averages the available matched seeds within an instance and uses 10,000 instance bootstrap samples. The gap screen saves a substantial fraction of nonlinear route evaluations. Its objective advantage was inconclusive, and the strict equal-terminal-horizon subset gave the same interpretation. The strongest supported contribution is an admissible charging-access bound that reduces route-pricing work within a competitive heuristic. Exact nonlinear charging is independently supported by the physical audit below. Set partitioning contributed at least one improving incumbent in 305 of 432 runs. The benchmark measures this integrated search, and the published methods already establish the effectiveness of route-pool recombination. [All paired estimates](../results/montoya_search/analysis/ablation.csv) · [Equal-terminal-horizon sensitivity](../results/montoya_search/analysis/ablation_equal_horizon.csv)
+
+The convergence curves show conditional mean gaps among available validated incumbents. The source table gives the denominator at every time. [Convergence PDF](../results/montoya_search/analysis/convergence.pdf) · [Convergence data](../results/montoya_search/analysis/convergence.csv)
+
+The 432 trajectories used 25.70 aggregate worker-hours against 25.60 allocated. Termination was cooperative. Fifty-three trajectories exceeded their terminal deadline by more than one second, with a maximum return overrun of 16.00 seconds. Every reported incumbent had already passed the independent validator before its checkpoint deadline. The deadline return lag is material for deployment with a hard response limit. [Raw timing records](../results/montoya_search/confirmation_raw.jsonl)
+
+Two post-campaign diagnostics traced the local deadlines of route pricing and set partitioning on instances with large campaign overruns. On `tc2c80s8ct4`, a HiGHS assembly call returned 4.76 seconds after its local cutoff. On `tc2c40s8cf3`, the corresponding maximum assembly overrun was 0.41 seconds and the longest observed pricing overrun was 0.055 seconds. Both diagnostic trajectories returned within one millisecond of their outer deadline. The calls demonstrate that the in-process solver time limits are cooperative. The instrumented runs do not reproduce the largest campaign termination lag. [80-customer deadline audit](../results/montoya_search/deadline_tc2c80s8ct4.json) · [40-customer deadline audit](../results/montoya_search/deadline_tc2c40s8cf3.json)
+
 ## Model and prior art
 
 An unlimited fleet starts fully charged at the depot. Every customer is served exactly once. Station visits and partial recharges are allowed, with the original station-specific piecewise-linear cumulative charging times. The objective adds travel and charging hours. Service times consume the route horizon. Original coordinates, station types, horizons and energy parameters are read directly from the 120 XML files. [Montoya et al.](https://doi.org/10.1016/j.trb.2017.02.004) · [Official benchmark](https://www.vrp-rep.org/datasets/item/2016-0020.html)
@@ -25,6 +57,8 @@ The search caches requested orders and reuses the existing fixed-order nonlinear
 Each size has 20 native instances. Four per size were used for implementation selection and 16 were reserved for evaluation. The split is deterministic, stratified by travel class and independent of published objectives. The input set is public and has appeared in earlier work. The separation prevents configuration choices based on this campaign's reserved results.
 
 The registered campaign contains 432 independent trajectories. Two seeds run the screened solver on all 120 instances up to 300 seconds. The matched linear-screening control uses the same two seeds on all 96 reserved instances through 60 seconds. A deterministic prespecified subset of three reserved IDs per size extends the control to 300 seconds. The same run contributes its latest independently validated incumbent before each applicable cutoff, measured from solver initialization. Each worker loads the XML outside the clock and uses one numerical-library thread. The wall times include construction, pricing, search, assembly and incumbent validation. Library imports precede timed solve calls. The experiment uses 20 workers on an Intel Core i7-13700 with 24 logical processors. Short-budget comparisons can be sensitive to concurrent execution.
+
+Effort counters are sampled at the first cooperative checkpoint after each cutoff. The incumbent trace uses strict wall-clock acceptance, so work that straddles a checkpoint can enter its effort count while a solution validated after the cutoff is excluded. The raw data also record the elapsed wall time on termination. Each short-cutoff result is an anytime prefix of its assigned trajectory. The solver shortens assembly calls near its terminal deadline. The equal-horizon sensitivity table therefore compares the 18 cases whose two arms both had a 300-second terminal deadline, including their earlier checkpoints.
 
 Published references are pinned per instance. Froger provides the complete native matrix, Wang provides 119 confirmed matching identifiers, and Nafstad provides 60 small-instance primal and dual values. A mismatched printed Wang identifier at 160 customers is excluded. Pinned upper bounds use the best compatible rounded value among those sources. Matches to closed values and improvements over published uppers use a half-last-digit tolerance. Comparisons against these references concern objective values. Published running times reflect different machines and stopping rules. [Reference reconciliation](../data/source/montoya_reference_audit.json) · [Wang author manuscript](https://chairelogistique.hec.ca/wp-content/uploads/2024/01/HEVRP.pdf) · [Nafstad appendix](https://publications.polymtl.ca/64567/2/2025_Nafstad_Branchpriceandcut_electric_vehicle_routing_problem_supp.pdf)
 
