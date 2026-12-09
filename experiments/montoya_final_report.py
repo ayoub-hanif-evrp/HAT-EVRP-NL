@@ -139,7 +139,7 @@ def summaries(trials):
 def paired(trials):
     lookup={(r['id'],r['seed'],r['budget_s'],r['arm']):r for r in trials}
     report=[]
-    for newer,older in (('prepared','stock'),('access','prepared'),('complete','access')):
+    for newer,older in (('prepared','stock'),('access','prepared'),('complete','access'),('complete','stock')):
         effects=defaultdict(lambda:defaultdict(list))
         for id,seed,cut,arm in lookup:
             if arm!=newer or (id,seed,cut,older) not in lookup:
