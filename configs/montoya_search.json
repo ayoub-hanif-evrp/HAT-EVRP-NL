@@ -1,0 +1,11 @@
+{
+  "base": "19f428c009a21abae44ac1882c20d1ba6ec6a3c9",
+  "objective": "travel plus charging hours, with service counted in the route horizon",
+  "sizes": [10, 20, 40, 80, 160, 320],
+  "budgets_s": [1, 10, 60, 300],
+  "split": {"development_per_size": 4, "salt": "montoya-resource-search-2026-12-09", "stratify_by": "travel_class"},
+  "development": {"seeds": [104729, 130363], "budgets_s": [1, 10, 60], "methods": ["screen", "control"]},
+  "evaluation": {"solver_seeds": [271828, 314159], "ablation_seeds": [271828, 314159], "ablation_budgets_s": [1, 10, 60], "long_ablation_per_size": 3, "long_ablation_salt": "montoya-resource-300-v1", "workers": 20},
+  "selection": "Use development cases only for configuration. The final anytime solver and matched ablation retain identical search operators, evaluation oracle, warm starts and recombination. Compare seed-averaged same-instance gaps and effort. Include all feasibility failures in coverage.",
+  "reporting": "No cutoff may claim a schedule validated after its wall cutoff. Report references as rounded and bound sources explicitly. Preserve all runs including failed configurations. Reference values never enter search."
+}

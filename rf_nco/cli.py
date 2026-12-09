@@ -71,11 +71,23 @@ def main(argv=None):
     commands.add_parser("smoke-frontier", help="append two customers and independently verify exact closure")
     dataset = commands.add_parser("verify-montoya", help="parse the 120 original inputs without solving")
     dataset.add_argument("directory", type=Path)
+    solve = commands.add_parser("solve-montoya", help="optimize one original Montoya instance")
+    solve.add_argument("instance", type=Path)
+    solve.add_argument("--seconds", type=float, default=10.)
+    solve.add_argument("--seed", type=int, default=271828)
     args = cli.parse_args(argv)
     if args.command == "smoke":
         result = smoke(args.learning_dependency)
     elif args.command == "smoke-frontier":
         result = frontier_smoke()
+    elif args.command == "solve-montoya":
+        from .montoya_search import MontoyaSearch
+
+        instance = parse_montoya(args.instance)
+        plan = MontoyaSearch(instance,args.seed).solve((args.seconds,))
+        result = dict(instance=instance.name,seed=args.seed,wall_s=plan.wall_s,objective_h=plan.objective_h,
+                      history=plan.history,effort=plan.effort,
+                      routes=[[asdict(stop) for stop in route.stops] for route in plan.routes])
     else:
         sizes = {}
         for path in official_files(args.directory):
