@@ -1,7 +1,9 @@
 """Native Montoya route pricing and an admissible charging-gap bound."""
 
-from collections import Counter, OrderedDict
+from bisect import bisect_right
+from collections import Counter, OrderedDict, deque
 from dataclasses import dataclass
+from functools import lru_cache
 from math import fsum, inf
 from time import perf_counter
 
@@ -24,11 +26,13 @@ class Route:
 
 
 class MontoyaPricing:
-    def __init__(self, instance, *, resource=True):
+    def __init__(self, instance, *, resource=True, prepared=True, endpoint_access=True):
         if instance.mode != 'montoya' or instance.euclidean is None:
             raise ValueError('Expected the original symmetric Montoya model')
         self.i = instance
         self.resource = resource
+        self.prepared = prepared
+        self.endpoint_access = endpoint_access
         self.matrix = instance.travel_h
         self.service = tuple(node.service_h for node in instance.nodes)
         self.rate = instance.euclidean.energy_kwh_per_km * instance.euclidean.speed_kmph
@@ -46,6 +50,7 @@ class MontoyaPricing:
         self.bounds = OrderedDict()
         self.counts = Counter()
         self.detour = None
+        self.endpoint = lru_cache(maxsize=8192)(self._endpoint)
 
     def prepare_gaps(self):
         if self.detour is None:
@@ -55,6 +60,27 @@ class MontoyaPricing:
             for station in self.i.stations:
                 np.minimum(via, matrix[:,station,None] + matrix[station,None,:], out=via)
             self.detour = tuple(map(tuple, np.maximum(0., via-matrix).tolist()))
+            if self.endpoint_access:
+                self.station_ranks = tuple(tuple(sorted(self.i.stations,key=row.__getitem__)) for row in self.matrix)
+                self.station_limits = tuple(tuple(row[s] for s in ranking)
+                                            for row,ranking in zip(self.matrix,self.station_ranks,strict=True))
+
+    def _endpoint(self, source, target):
+        row = self.matrix[source]
+        best = inf
+        record = []
+        for s in self.station_ranks[source]:
+            best = min(best,max(0.,row[s]+self.matrix[s][target]-row[target]))
+            record.append(best)
+        return tuple(record)
+
+    def admissible_endpoint(self, source, target, allowance):
+        at = bisect_right(self.station_limits[source],allowance)
+        if not at:
+            return inf
+        if at==len(self.i.stations):
+            return self.detour[source][target]
+        return self.endpoint(source,target)[at-1]
 
     def direct(self, order):
         if not order:
@@ -96,19 +122,26 @@ class MontoyaPricing:
             prefix.append(prefix[-1] + self.matrix[a][b])
         reach = self.range+self.range_slack
         end = prefix[-1]
-        arrival = []
+        arrival = deque()
         best = inf
         for gap,(a,b) in enumerate(zip(seq,seq[1:])):
             first = prefix[gap]+access[a]
-            lower = 0. if first <= reach else inf
             threshold = first-reach
-            for available,cost in arrival:
-                if available >= threshold and cost < lower:
-                    lower = cost
-            value = lower + detour[a][b]
-            if value < best and end-prefix[gap+1]+access[b] <= reach:
-                best = value
+            while arrival and arrival[0][0] < threshold-1e-12:
+                arrival.popleft()
+            incoming = arrival[0][1] if arrival else inf
+            middle = detour[a][b]
+            if self.endpoint_access:
+                begin = self.admissible_endpoint(a,b,reach-prefix[gap]) if first<=reach else inf
+                tail = self.admissible_endpoint(b,a,reach-end+prefix[gap+1]) if end-prefix[gap+1]+access[b]<=reach else inf
+            else:
+                begin = middle if first<=reach else inf
+                tail = middle if end-prefix[gap+1]+access[b]<=reach else inf
+            value = min(begin,incoming+middle)
+            best = min(best,incoming+tail,max(begin,tail))
             if value < best:
+                while arrival and arrival[-1][1] >= value:
+                    arrival.pop()
                 arrival.append((prefix[gap+1]-access[b],value))
         return best
 
@@ -175,7 +208,7 @@ class MontoyaPricing:
                 self.remember(order,value)
                 return value
         if self.reference is None:
-            self.reference = FixedOrderReference(self.i)
+            self.reference = FixedOrderReference(self.i,prepared=self.prepared)
         status = self.reference.solve(order, deadline=deadline)
         if status.status in (Status.ERROR, Status.UNKNOWN) and recover and perf_counter() < deadline:
             if self.frontier is None:

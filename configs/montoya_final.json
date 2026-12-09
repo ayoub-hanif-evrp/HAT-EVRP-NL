@@ -1,0 +1,16 @@
+{
+  "base_revision": "eb4f088c81c518b0f8f4c0541751f3c294f355e3",
+  "registry": "results/montoya_search/registry.jsonl",
+  "reserved_instances": 96,
+  "development_seeds": [58909, 73009],
+  "confirmation_seeds": [15485863, 32452843, 49979687, 67867967, 86028121],
+  "confirmation_budgets_s": [1, 10, 60, 300],
+  "confirmation_workers": 20,
+  "single_worker_seconds": 12,
+  "long_discovery_s": 600,
+  "long_discovery_ids": ["tc0c40s8cf4", "tc1c80s12cf2", "tc0c160s16cf4", "tc1c160s16ct0", "tc1c320s24cf2", "tc2c320s38ct4"],
+  "selected_comparisons": "Identical ordered pricing requests and candidate thresholds for microbenchmarks. Compare current and improved whole-search configurations on fixed development IDs before running confirmation. Reserve the inherited evaluation IDs for final reporting, report the complete published population separately. No literature objectives or routes enter the solver.",
+  "targets": {"10":0,"20":0,"40":0,"80":0.5,"160":1.5,"320":1.5},
+  "wall_clock": "Acceptance timestamps precede each cutoff. In-process operators must be cooperative and set partitioning isolated behind a bounded wait. Record late returns and assessed overrun before making runtime claims.",
+  "novelty": "Compare the route-order gap relaxation with Froger, Bacci et al. and Nafstad. Established route search operators and labeling are inherited. An efficiency gain and a quality gain are separate claims."
+}

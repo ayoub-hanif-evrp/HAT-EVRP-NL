@@ -2,26 +2,16 @@
 
 from collections import Counter
 from dataclasses import dataclass
-from functools import cache
 from heapq import nsmallest
 from itertools import combinations
 from math import atan2, fsum, inf
 from random import Random
 from time import perf_counter
-from warnings import catch_warnings, filterwarnings
 
 from ._legacy.moves import moves as classical_moves
+from .montoya_assembly import AssemblyWorker, optimization_dependencies
 from .montoya_pricing import EPS, MontoyaPricing
 from .validate import TIME_TOL_H, validate_solution
-
-
-@cache
-def optimization_dependencies():
-    from scipy.optimize import Bounds, LinearConstraint, milp
-    from scipy.sparse import csc_array
-    import numpy as np
-
-    return Bounds,LinearConstraint,milp,csc_array,np
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,13 +35,23 @@ class RoutePool:
         if current is None or current.cost > route.cost+EPS:
             self.columns[key] = route
 
-    def assemble(self, incumbent, deadline, cap):
-        if len(self.columns) <= len(incumbent):
+    def assemble(self, incumbent, deadline, cap, worker, *, region=None):
+        n = len(incumbent)
+        if len(self.columns) <= n or deadline-perf_counter()<=.005:
             return None
-        Bounds,LinearConstraint,milp,csc_array,np=optimization_dependencies()
+        fixed = ()
+        if region is not None:
+            fixed = tuple(r for r in incumbent if not region.intersection(r.order))
+            incumbent = tuple(r for r in incumbent if region.issuperset(r.order))
+            if len(incumbent)+len(fixed)!=n:
+                raise ValueError('Route assembly region must contain entire incumbent routes')
         membership = {j:r for r,route in enumerate(incumbent) for j in route.order}
-        rank = {j:k for k,j in enumerate(self.customers)}
-        routes = list(self.columns.values())
+        rank = {j:k for k,j in enumerate(self.customers if region is None else sorted(region))}
+        if region is None:
+            routes = list(self.columns.values())
+        else:
+            mask = sum(1<<j for j in region)
+            routes = [r for key,r in self.columns.items() if key&mask==key]
         base = {j: route.cost/len(route.order) for route in incumbent for j in route.order}
         if len(routes) > cap:
             def merit(route):
@@ -62,29 +62,24 @@ class RoutePool:
         for col, route in enumerate(routes):
             left.extend(rank[j] for j in route.order)
             right.extend([col]*len(route.order))
-        matrix=csc_array((np.ones(len(left)),(left,right)),shape=(len(rank),len(routes)))
-        remaining=deadline-perf_counter()
-        if remaining<=.003:
+        selected = worker.solve(len(rank),[r.cost for r in routes],left,right,deadline)
+        if selected is None or perf_counter()>=deadline:
             return None
-        with catch_warnings():
-            filterwarnings('ignore', message=r'Unrecognized options detected.*threads', category=RuntimeWarning)
-            result=milp([r.cost for r in routes],integrality=np.ones(len(routes)),bounds=Bounds(0.,1.),
-                        constraints=LinearConstraint(matrix,1.,1.),
-                        options={'time_limit':remaining,'threads':1})
-        if result.x is None or perf_counter()>=deadline:
-            return None
-        return tuple(r for r,x in zip(routes,result.x,strict=True) if x>.5)
+        return (*fixed,*(routes[j] for j in selected))
 
 
 class MontoyaSearch:
-    def __init__(self, instance, seed, *, resource=True):
+    def __init__(self, instance, seed, *, resource=True, prepared=True, endpoint_access=True, regional=True):
         self.i=instance
         self.random=Random(seed)
         self.resource=resource
+        self.prepared=prepared
+        self.endpoint_access=endpoint_access
+        self.regional=regional
 
     def initialize(self):
         i=self.i
-        self.p=MontoyaPricing(i,resource=self.resource)
+        self.p=MontoyaPricing(i,resource=self.resource,prepared=self.prepared,endpoint_access=self.endpoint_access)
         self.pool=RoutePool(i.customers)
         self.singletons={}
         self.counts=Counter()
@@ -304,14 +299,17 @@ class MontoyaSearch:
         self.counts['ruins']+=1
         return tuple(plans)
 
-    def improve(self, current, deadline, rounds):
+    def improve(self, current, deadline, rounds, *, previous=()):
         routes=list(current)
+        focus = {r.order for r in current}-{r.order for r in previous}
         for _ in range(rounds):
             if perf_counter()>=deadline:
                 break
             pairs=self.related_pairs(routes)
             if len(self.i.customers)>40:
                 self.random.shuffle(pairs)
+                if self.regional and len(self.i.customers)>=80:
+                    pairs.sort(key=lambda ij: not any(routes[r].order in focus for r in ij))
             moves=[]
             enumeration_deadline=perf_counter()+.62*max(0.,deadline-perf_counter())
             if len(self.i.customers)<=20:
@@ -351,6 +349,7 @@ class MontoyaSearch:
                 break
             ids,new=winner
             routes=[r for index,r in enumerate(routes) if index not in ids]+new
+            focus = {r.order for r in new}
             self.counts['local_moves']+=1
         return tuple(routes)
 
@@ -366,6 +365,19 @@ class MontoyaSearch:
                     if r!=s:
                         pairs.add((min(r,s),max(r,s)))
         return sorted(pairs)
+
+    def region(self, routes):
+        """Free a geographically related block of complete routes for recombination."""
+        anchor=max(routes,key=lambda r:r.cost/len(r.order)*self.random.uniform(.65,1.55))
+        distances = self.i.travel_h
+        nearby=sorted((r for r in routes if r is not anchor),
+                      key=lambda r:min(distances[a][b] for a in anchor.order for b in r.order))
+        picked = list(anchor.order)
+        for route in nearby[:5]:
+            picked.extend(route.order)
+            if len(picked)>=34:
+                break
+        return frozenset(picked)
 
     def offer(self, moves, ids, cost, options, deadline):
         seen=set()
@@ -404,6 +416,8 @@ class MontoyaSearch:
                     yield (a[:i]+a[i+2:],b[:k]+a[i:i+2]+b[k:])
                 if k+1<len(b):
                     yield (a[:i]+b[k:k+2]+a[i:],b[:k]+b[k+2:])
+                if self.regional and near_limit and i+1<len(a) and k+1<len(b):
+                    yield (a[:i]+b[k:k+2]+a[i+2:],b[:k]+a[i:i+2]+b[k+2:])
 
     def solve(self, budgets, *, observe=None):
         cuts=tuple(sorted(set(budgets)))
@@ -411,7 +425,18 @@ class MontoyaSearch:
             raise ValueError('Expected positive time cutoffs')
         if cuts[-1]>=.5:
             optimization_dependencies()
-        started=perf_counter()
+        worker = AssemblyWorker()
+        started = perf_counter()
+        try:
+            if cuts[-1]>=2.:
+                worker.start()
+            result = self._solve(cuts,started,worker,observe)
+        finally:
+            worker.close()
+        return SearchResult(result.routes,result.objective_h,result.history,result.checkpoints,
+                            result.effort|{'assembly_timeouts':worker.timeouts},perf_counter()-started)
+
+    def _solve(self, cuts, started, worker, observe):
         deadline=started+cuts[-1]
         self.initialize()
         history=[]
@@ -483,23 +508,27 @@ class MontoyaSearch:
                 if candidate is not None:
                     save(candidate)
                     limit=min(deadline,perf_counter()+(.15 if len(self.i.customers)<=40 else .6 if len(self.i.customers)<=80 else 1.3))
-                    candidate=self.improve(candidate,limit,4 if len(self.i.customers)<=40 else 2)
+                    candidate=self.improve(candidate,limit,4 if len(self.i.customers)<=40 else 2,previous=current)
                     save(candidate)
                     attempted=fsum(r.cost for r in candidate)
                     if attempted<fsum(r.cost for r in current)+EPS or (trial%5==0 and attempted<=value*1.035):
                         current=candidate
                     if attempted<=value*1.04 and candidate not in elite:
                         elite=[*elite[-7:],candidate]
-                if best and cuts[-1]>=.5 and perf_counter()>=next_assembly:
+                now = perf_counter()
+                if best and cuts[-1]>=.5 and next_assembly<=now<deadline-.022:
                     remaining=deadline-perf_counter()
                     slice_s=min(2.,max(.015,remaining*.04))
-                    candidate=self.pool.assemble(best,min(deadline,perf_counter()+slice_s),6000)
+                    region = self.region(best) if self.regional and len(self.i.customers)>=80 and self.counts['assemblies']%3 else None
+                    candidate=self.pool.assemble(best,min(deadline,perf_counter()+slice_s),6000,worker,region=region)
                     self.counts['assemblies']+=1
+                    self.counts['regional_assemblies']+=int(region is not None)
                     prior=value
                     save(candidate)
                     if value<prior-EPS:
                         current=best
                         self.counts['assembly_improvements']+=1
+                        self.counts['regional_improvements']+=int(region is not None)
                     next_assembly=perf_counter()+min(6.,.45+.12*self.counts['assemblies'])
                 trial+=1
         while len(checkpoints)<len(cuts):

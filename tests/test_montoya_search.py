@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from time import perf_counter
 
-from rf_nco.charging import Status
+from rf_nco.charging import FixedOrderReference, Status
 from rf_nco.data import parse_montoya
 from rf_nco.frontier import FrontierEngine
 from rf_nco.instance import Curve, Euclidean, Instance, Kind, Node
@@ -24,12 +24,18 @@ class MontoyaSearchTests(unittest.TestCase):
         screened=MontoyaPricing(instance)
         scalar=MontoyaPricing(instance,resource=False)
         physical=FrontierEngine(instance)
+        stock=FixedOrderReference(instance)
+        prepared=FixedOrderReference(instance,prepared=True)
         strict=0
         for order in itertools.permutations(instance.customers):
             baseline=scalar.lower(order)
             bound=screened.lower(order)
             self.assertGreaterEqual(bound+1e-9,baseline)
             result=physical.solve(order)
+            original,accelerated=stock.solve(order),prepared.solve(order)
+            self.assertEqual(original.status,accelerated.status)
+            if accelerated.status==Status.FEASIBLE:
+                self.assertAlmostEqual(original.duration_h,accelerated.duration_h,places=9)
             if result.status==Status.FEASIBLE:
                 strict+=bound>baseline+1e-8
                 self.assertLessEqual(bound,result.duration_h-.6+1e-7)

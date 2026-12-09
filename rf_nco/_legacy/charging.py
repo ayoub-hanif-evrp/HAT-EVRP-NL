@@ -364,7 +364,7 @@ def _validate_oracle_physics(instance: Instance) -> None:
 class _FrvcpyAdapter:
     """The private terminal mutation is confined to the audited package version."""
 
-    def __init__(self, instance: Instance):
+    def __init__(self, instance: Instance, *, prepared=False):
         if version("frvcpy") != FRVCPY_VERSION:
             raise RuntimeError(f"The terminal adapter requires frvcpy=={FRVCPY_VERSION}")
         from frvcpy.core import NodeType
@@ -375,8 +375,15 @@ class _FrvcpyAdapter:
         self.input = to_frvcpy(instance)
         self.terminal_helper = len(instance.nodes)
         self.capacity = instance.battery_wh
+        self.prepared = None
+        if prepared:
+            from .prepared_frvc import PreparedInstance
+            self.prepared = PreparedInstance(self.input,self.terminal_helper)
 
-    def solve(self, route):
+    def solve(self, route, deadline=None):
+        if self.prepared is not None:
+            from .prepared_frvc import PreparedSolve
+            return PreparedSolve(self.prepared,route,self.capacity).solve(math.inf if deadline is None else deadline)
         frvcp_solver = self.solver_class(self.input, route, self.capacity, multi_insert=True)
         # Retain the helper in cs_id_to_type for get_min_energy_to_cs(), but
         # prevent it from becoming an actual charging stop in graph G'.
@@ -397,13 +404,14 @@ class FixedRouteOracle:
 
     def __init__(
         self, instance: Instance, *, fast_path: bool = True, cache_size: int = 32768,
-        measure: bool = False,
+        measure: bool = False, prepared: bool = False,
     ):
         if cache_size < 0:
             raise ValueError("Cache capacity must be nonnegative")
         _validate_oracle_physics(instance)
         self.instance = replace(instance, curves=MappingProxyType(dict(instance.curves)))
-        self._adapter = _FrvcpyAdapter(self.instance) if instance.stations else None
+        self._adapter = _FrvcpyAdapter(self.instance,prepared=prepared) if instance.stations else None
+        self._prepared = prepared
         self._customers = frozenset(instance.customers)
         physics = (
             [(n.id, n.kind, n.x, n.y, n.station_type) for n in instance.nodes],
@@ -419,7 +427,7 @@ class FixedRouteOracle:
                 digest.update(pack(*row))
         self.instance_fingerprint = digest.hexdigest()
         self.fingerprint = sha256(json.dumps(
-            (self.instance_fingerprint, FRVCPY_VERSION, "terminal-v1", True,
+            (self.instance_fingerprint, FRVCPY_VERSION, "terminal-prepared-v1" if prepared else "terminal-v1", True,
              ROUTE_TOLERANCE, fast_path, cache_size)
         ).encode()).hexdigest()
         # A route tuple is scoped by this oracle's instance and configuration.
@@ -508,7 +516,10 @@ class FixedRouteOracle:
         started = clock()
         self.calls += 1
         try:
-            duration, stops = self._adapter.solve(route)
+            if self._prepared:
+                duration, stops = self._adapter.solve(route,deadline)
+            else:
+                duration, stops = self._adapter.solve(route)
         except TimeoutError as exc:
             return RoutePlan(False, math.inf, None, str(exc), OracleStatus.TIMEOUT)
         except Exception as exc:

@@ -54,11 +54,11 @@ def legacy_view(instance):
 
 
 class FixedOrderReference:
-    def __init__(self, instance: Instance, *, fast_path=True):
+    def __init__(self, instance: Instance, *, fast_path=True, prepared=False):
         if any(instance.nodes[j].window_h is not None for j in instance.customers):
             raise ValueError("The legacy fixed-order evaluator requires a no-window instance")
         self.instance = instance
-        self._oracle = FixedRouteOracle(legacy_view(instance), fast_path=fast_path)
+        self._oracle = FixedRouteOracle(legacy_view(instance), fast_path=fast_path,prepared=prepared)
 
     def solve(self, order, *, deadline=None):
         order = tuple(order)
