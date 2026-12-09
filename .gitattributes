@@ -24,3 +24,6 @@ configs/coordinated_repair*.json text eol=lf
 results/coordinated_repair/**/*.json -text
 results/coordinated_repair/**/*.jsonl -text
 results/coordinated_repair/**/*.csv -text
+configs/montoya_search.json text eol=lf
+results/montoya_search/** -text
+archive/neural/prompts/*.md -text

@@ -2,7 +2,7 @@ name: RF-NCO CPU verification
 
 on:
   push:
-    branches: [main, research/rf-nco-v3]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -36,9 +36,9 @@ jobs:
           rf-nco smoke
           rf-nco smoke-frontier
           rf-nco verify-montoya dataset/montoya-et-al-2017
-      - name: Check the explicit CPU learning dependency
+      - name: Check the native Montoya optimizer
         run: |
-          python -m pip install -r configs/v3/requirements-learning-cpu.txt
+          python -m pip install --no-build-isolation '.[optimization]'
           python -m pip check
-          rf-nco smoke --learning-dependency
-          python -m unittest discover -s tests -p 'test_*policy.py' -q
+          python -m unittest discover -s tests -p 'test_montoya_search.py' -q
+          rf-nco solve-montoya dataset/montoya-et-al-2017/tc0c10s3cf1.xml --seconds 1

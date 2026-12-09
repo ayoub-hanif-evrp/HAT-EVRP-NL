@@ -1,6 +1,6 @@
 # RF-NCO v3 progress ledger
 
-The controlling file is [the RF-NCO v3 specification](../prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md), read completely before repository edits. Its incoming SHA-256 is `746747a91d0bb54a80b01f9ffffc87e93ec296972fbcac9b47cced36c90e0ef7`.
+The controlling file is [the RF-NCO v3 specification](../archive/neural/prompts/RF_NCO_V3_CODING_AGENT_MASTER_PROMPT.md), read completely before repository edits. Its incoming SHA-256 is `746747a91d0bb54a80b01f9ffffc87e93ec296972fbcac9b47cced36c90e0ef7`.
 
 | Stage | Status | Revision or evidence | Next gate |
 |---|---|---|---|

@@ -1,5 +1,7 @@
 # Reproduce the development result
 
+The following commands describe the frozen V3 checkout. Use the historical revision and environment specified below. [Research archive](../archive/neural/README.md)
+
 The frozen code tags are `rf-nco-v3-stage-01` and `rf-nco-v3-stage-02-no-go`. The first diagnostic engine and protocol were committed at `5bda7cef018b18a21bbbf5802295d52438fc7a1e`. The bounded correction and its independent input cohort were frozen at `69f081f20d68c5835758d198fea586f95c485524`. The development diagnostics use CPU only. The original execution used Windows 11, Python 3.12.10 and an Intel i7-13700. One native process per 40-instance slice ran with one numerical-library thread. Individual wall times depend on hardware and host load. [Progress ledger](../docs/PROGRESS.md) · [Historical archive](../archive_manifest.json)
 
 From the repository root with Python 3.12 on the chosen platform, use a virtual environment and activate it. The README gives the PowerShell calls for Windows. The following paths are platform-independent once the environment is active.

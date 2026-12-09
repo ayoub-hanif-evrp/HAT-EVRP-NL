@@ -23,7 +23,7 @@ def smoke_instance():
     )
 
 
-def smoke(learning):
+def smoke():
     instance = smoke_instance()
     result = FixedOrderReference(instance).solve(instance.customers)
     if result.status != Status.FEASIBLE:
@@ -31,19 +31,8 @@ def smoke(learning):
     checked = validate_solution(instance, (result.stops,))
     if checked.charge_h <= 0:
         raise RuntimeError("The smoke case did not use nonlinear charging")
-    output = dict(kind="stage1-fixed-order-reference", **asdict(checked),
-                  plan=[asdict(stop) for stop in result.stops])
-    if learning:
-        import torch
-        torch.set_num_threads(1)
-        values = torch.tensor([[0.3, -0.2, 0.8]], dtype=torch.float64, requires_grad=True)
-        target = torch.tensor([2])
-        loss = torch.nn.functional.cross_entropy(values, target)
-        loss.backward()
-        if not torch.isfinite(values.grad).all() or torch.version.cuda is not None:
-            raise RuntimeError("CPU learning dependency smoke failed")
-        output["learning_dependency"] = dict(version=torch.__version__, loss=float(loss.detach()))
-    return output
+    return dict(kind="stage1-fixed-order-reference", **asdict(checked),
+                plan=[asdict(stop) for stop in result.stops])
 
 
 def frontier_smoke():
@@ -66,8 +55,7 @@ def frontier_smoke():
 def main(argv=None):
     cli = ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
-    check = commands.add_parser("smoke", help="run a tiny checked capacitated closed-route example")
-    check.add_argument("--learning-dependency", action="store_true")
+    commands.add_parser("smoke", help="run a tiny checked capacitated closed-route example")
     commands.add_parser("smoke-frontier", help="append two customers and independently verify exact closure")
     dataset = commands.add_parser("verify-montoya", help="parse the 120 original inputs without solving")
     dataset.add_argument("directory", type=Path)
@@ -77,7 +65,7 @@ def main(argv=None):
     solve.add_argument("--seed", type=int, default=271828)
     args = cli.parse_args(argv)
     if args.command == "smoke":
-        result = smoke(args.learning_dependency)
+        result = smoke()
     elif args.command == "smoke-frontier":
         result = frontier_smoke()
     elif args.command == "solve-montoya":

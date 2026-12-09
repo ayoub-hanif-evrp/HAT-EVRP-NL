@@ -12,7 +12,7 @@ from rf_nco.validate import InvalidPlan, Stop, validate_route, validate_solution
 
 class CevrpContractTests(unittest.TestCase):
     def test_partial_charge_with_repeat_and_exact_component_recomposition(self):
-        data = smoke(False)
+        data = smoke()
         self.assertEqual(data["routes"][0]["payload_kg"], 180)
         self.assertEqual([s["node"] for s in data["plan"]].count(3), 2)
         self.assertAlmostEqual(data["objective_h"], 113 / 60)
