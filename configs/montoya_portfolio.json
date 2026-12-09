@@ -1,0 +1,6 @@
+{
+  "frozen_confirmation_seeds": 5,
+  "additional_seconds_per_instance": 30,
+  "population": {"sizes": [80, 160, 320], "extra_ids": ["tc0c40s8cf4"]},
+  "candidate_source": "Independently validated schedules from all four cutoffs of all five final runs. The source contains no published schedules. Use the best validated cover as an incumbent and combine routes across the independent searches. This is a discovery experiment with extra computation, excluded from single-trajectory results."
+}

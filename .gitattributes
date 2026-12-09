@@ -29,4 +29,5 @@ results/montoya_search/** -text
 archive/neural/prompts/*.md -text
 configs/montoya_final.json text eol=lf
 configs/montoya_final_ablation.json text eol=lf
+configs/montoya_portfolio.json text eol=lf
 results/montoya_final/** -text
