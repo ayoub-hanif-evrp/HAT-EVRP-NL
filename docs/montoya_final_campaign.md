@@ -26,6 +26,14 @@ The original Froger, Wang and Nafstad reference rows remain available. Kancharla
 
 Each source's native objective is travel plus charging in hours. Only Nafstad's directly pinned closed records are used to count matches to published optima. This keeps the numerical convention of the first campaign. Costs are compared with each published solver separately. Published runtime budgets, machines and proof goals differ, so the result tables make no cross-machine speed claim. [Native ALNS rows](../data/source/montoya_kancharla_appendix.csv) · [Taverna appendix rows](../data/source/montoya_taverna_appendix.csv) · [Nafstad et al.](https://doi.org/10.1287/trsc.2024.0725)
 
+## Discovery and the unmatched 40-customer case
+
+The six prespecified longer runs reported validated solutions at 300 and 600 seconds. The two 160-customer and two 320-customer runs improved over their own 300-second checkpoints, and the two smaller runs plateaued. The extra time left `tc0c40s8cf4` at 28.246872 hours and the discovery seed for `tc1c80s12cf2` at 30.083575 hours. The previous 28.562305-hour witness for the 80-customer case remains in the portfolio of verified historical solutions. [Longer-run evidence](../results/montoya_final/discovery.jsonl) · [Previous independent validations](../results/montoya_search/analysis/reference_checks.csv)
+
+For `tc0c40s8cf4`, a separate audit enumerated customer orders within each of the five best historical customer groups. It pruned a prefix only when a Held–Karp direct completion and linear charging lower bound excluded an improvement, then used the independent continuous engine on surviving complete orders. All five groups completed their proofs at the numerical tolerance. The best sum remains 28.246872 hours against the published 28.11. This certifies that the gap for that incumbent cannot be closed by reordering or repricing its existing groups. [Fixed-group audit](../results/montoya_final/fixed_partition_40.json)
+
+A supplemental 150-second test reused exact coordinated reconstruction on that same case and kept the incumbent's order among retained customers. It examined 567 distinct removal sets of up to five customers and exhausted 553 of them without a better complete reconstruction. The result is limited to the tested groups and retained-order condition. [Coordinated reconstruction records](../results/montoya_final/coordinated_40.json)
+
 ## Reproduction
 
 Use Python 3.12 with the `optimization` extra. Install `matplotlib==3.9.2` for the figures. Set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to `1`. Independent workers write separate validated trajectories. Timed experiments can produce different search trajectories on other machines.
@@ -35,5 +43,6 @@ py -3.12 -m experiments.montoya_kernel_final --source results/montoya_search/pri
 py -3.12 -m experiments.montoya_final confirmation --output replay/confirmation.jsonl --workers 20
 py -3.12 -m experiments.montoya_final ablation --output replay/ablation.jsonl --workers 3
 py -3.12 -m experiments.montoya_final discovery --output replay/discovery.jsonl --workers 3
-py -3.12 -m experiments.montoya_final_report --confirmation replay/confirmation.jsonl --ablation replay/ablation.jsonl --discovery replay/discovery.jsonl --output replay/analysis
+py -3.12 -m experiments.montoya_portfolio --confirmation replay/confirmation.jsonl --output replay/portfolio.jsonl --workers 16
+py -3.12 -m experiments.montoya_final_report --confirmation replay/confirmation.jsonl --ablation replay/ablation.jsonl --discovery replay/discovery.jsonl --portfolio replay/portfolio.jsonl --output replay/analysis
 ```

@@ -248,6 +248,42 @@ def save_witnesses(raw, prior, refs, entries, output):
     return comparisons
 
 
+def portfolio_observations(path, confirmation, registry, refs, checkers):
+    spec=json.loads((ROOT/'configs/montoya_portfolio.json').read_text(encoding='utf-8'))
+    expected={r['id'] for r in registry.values() if r['size'] in spec['population']['sizes'] or
+              r['id'] in spec['population']['extra_ids']}
+    prior=defaultdict(list)
+    for run in confirmation:
+        prior[run['id']].extend(c['best_h'] for c in run['checkpoints'] if c['best_h'] is not None)
+    raw=rows(path)
+    if len(raw)!=len(expected) or {r['id'] for r in raw}!=expected:
+        raise ValueError('Incomplete five-seed recombination experiment')
+    trials=[]
+    witness=[]
+    for r in sorted(raw,key=lambda x:x['id']):
+        name=r['id']
+        clock=spec['additional_seconds_per_instance']
+        if r['seeds']!=spec['frozen_confirmation_seeds'] or r['budget_s']!=clock or abs(min(prior[name])-r['initial_h'])>TIME_TOL_H:
+            raise ValueError((name,'Wrong starting incumbent, budget or seed count'))
+        times=[0.,*(t for t,_ in r['milestones'])]
+        costs=[r['initial_h'],*(v for _,v in r['milestones'])]
+        if costs[-1]!=r['best_h'] or times[-1]>=clock or any(a<=b for a,b in zip(costs,costs[1:])):
+            raise ValueError((name,'Invalid recombination trace'))
+        i,cache=checkers[name]
+        route=tuple(tuple(Stop(*s) for s in path) for path in r['schedules'])
+        if route not in cache:
+            cache[route]=validate_solution(i,route).literature_h
+        if abs(r['best_h']-cache[route])>TIME_TOL_H:
+            raise ValueError((name,'Recombined solution failed physical validation'))
+        data={k:v for k,v in r.items() if k not in ('schedules','milestones')}
+        data.update(reviewed_upper_h=refs[name][1],expanded_gap_pct=100*(r['best_h']/refs[name][1]-1),
+                    saving_pct=100*(1-r['best_h']/r['initial_h']),best_extra_seconds=times[-1])
+        trials.append(data)
+        witness.append(dict(id=name,seed=56239,checkpoints=[dict(best_h=r['best_h'],time_to_best_s=times[-1],
+                                                                budget_s=clock,schedules=r['schedules'])]))
+    return trials,witness
+
+
 def main(args):
     design=settings()
     registry={r['id']:r for r in rows(ROOT/design['registry'])}
@@ -264,15 +300,20 @@ def main(args):
         trials.extend(values)
     old=rows(ROOT/'results/montoya_search/confirmation_raw.jsonl')
     args.output.mkdir(parents=True,exist_ok=False)
+    witness_raw=raw
+    if args.portfolio:
+        observations,results=portfolio_observations(args.portfolio,dict(raw)['confirmation'],registry,refs,checkers)
+        write_table(args.output/'portfolio.csv',observations)
+        witness_raw=[*raw,('portfolio',results)]
     write_table(args.output/'trials.csv',trials)
     write_table(args.output/'summary.csv',summaries(trials))
     write_table(args.output/'ablation.csv',paired([r for r in trials if r['experiment']=='ablation']))
     write_table(args.output/'references.csv',[dict(id=n,old_upper_h=registry[n]['pinned_upper_h'],reviewed_upper_h=p[1],**p[0])
                                               for n,p in sorted(refs.items())])
-    write_table(args.output/'published_upper_checks.csv',save_witnesses(raw,old,refs,registry,args.output))
+    write_table(args.output/'published_upper_checks.csv',save_witnesses(witness_raw,old,refs,registry,args.output))
     write_table(args.output/'convergence.csv',convergence(dict(raw)['confirmation'],old,registry,refs,args.output))
     with (args.output/'validation.json').open('x',encoding='utf-8',newline='\n') as stream:
-        json.dump(dict(runs={key:len(r) for key,r in raw},checkpoints=len(trials),validated=sum(r['objective_h'] is not None for r in trials),
+        json.dump(dict(runs={key:len(r) for key,r in witness_raw},checkpoints=len(trials),validated=sum(r['objective_h'] is not None for r in trials),
                        physical_schedules=sum(len(cache) for _,cache in checkers.values())),stream,indent=2)
         stream.write('\n')
 
@@ -282,6 +323,7 @@ if __name__=='__main__':
     parser.add_argument('--confirmation',type=Path,required=True)
     parser.add_argument('--ablation',type=Path)
     parser.add_argument('--discovery',type=Path)
+    parser.add_argument('--portfolio',type=Path)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--incomplete',action='store_true')
     main(parser.parse_args())

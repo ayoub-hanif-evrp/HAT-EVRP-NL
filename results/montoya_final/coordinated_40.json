@@ -1,0 +1,7248 @@
+{
+  "id": "tc0c40s8cf4",
+  "source_seed": 314159,
+  "initial_h": 28.24687168515451,
+  "best_h": 28.246871685154506,
+  "schedules": [
+    [
+      [
+        0,
+        0.0
+      ],
+      [
+        10,
+        0.0
+      ],
+      [
+        35,
+        0.0
+      ],
+      [
+        16,
+        0.0
+      ],
+      [
+        28,
+        0.0
+      ],
+      [
+        1,
+        0.0
+      ],
+      [
+        38,
+        0.0
+      ],
+      [
+        44,
+        7.053478422793156
+      ],
+      [
+        20,
+        0.0
+      ],
+      [
+        8,
+        0.0
+      ],
+      [
+        46,
+        2.6598076175731213
+      ],
+      [
+        0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0,
+        0.0
+      ],
+      [
+        43,
+        8.538503703092148
+      ],
+      [
+        33,
+        0.0
+      ],
+      [
+        3,
+        0.0
+      ],
+      [
+        37,
+        0.0
+      ],
+      [
+        25,
+        0.0
+      ],
+      [
+        22,
+        0.0
+      ],
+      [
+        34,
+        0.0
+      ],
+      [
+        45,
+        6.740341817185535
+      ],
+      [
+        0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0,
+        0.0
+      ],
+      [
+        32,
+        0.0
+      ],
+      [
+        46,
+        2.3285367436920517
+      ],
+      [
+        21,
+        0.0
+      ],
+      [
+        36,
+        0.0
+      ],
+      [
+        17,
+        0.0
+      ],
+      [
+        15,
+        0.0
+      ],
+      [
+        31,
+        0.0
+      ],
+      [
+        6,
+        0.0
+      ],
+      [
+        45,
+        6.901763058580416
+      ],
+      [
+        39,
+        0.0
+      ],
+      [
+        27,
+        0.0
+      ],
+      [
+        0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0,
+        0.0
+      ],
+      [
+        11,
+        0.0
+      ],
+      [
+        9,
+        0.0
+      ],
+      [
+        24,
+        0.0
+      ],
+      [
+        23,
+        0.0
+      ],
+      [
+        19,
+        0.0
+      ],
+      [
+        5,
+        0.0
+      ],
+      [
+        7,
+        0.0
+      ],
+      [
+        48,
+        5.275845073428379
+      ],
+      [
+        18,
+        0.0
+      ],
+      [
+        29,
+        0.0
+      ],
+      [
+        4,
+        0.0
+      ],
+      [
+        0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0,
+        0.0
+      ],
+      [
+        30,
+        0.0
+      ],
+      [
+        14,
+        0.0
+      ],
+      [
+        48,
+        7.298859465336924
+      ],
+      [
+        26,
+        0.0
+      ],
+      [
+        40,
+        0.0
+      ],
+      [
+        13,
+        0.0
+      ],
+      [
+        12,
+        0.0
+      ],
+      [
+        48,
+        6.121597796363363
+      ],
+      [
+        2,
+        0.0
+      ],
+      [
+        0,
+        0.0
+      ]
+    ]
+  ],
+  "attempts": [
+    {
+      "removed": [
+        5,
+        7,
+        12,
+        14
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 120,
+      "states": 43
+    },
+    {
+      "removed": [
+        7,
+        9,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 32,
+      "states": 8
+    },
+    {
+      "removed": [
+        8,
+        16,
+        20,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 206,
+      "states": 125
+    },
+    {
+      "removed": [
+        3,
+        13,
+        14,
+        15
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 35,
+      "states": 10
+    },
+    {
+      "removed": [
+        4,
+        11,
+        21,
+        24,
+        29
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 150,
+      "states": 42
+    },
+    {
+      "removed": [
+        26,
+        31,
+        38,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 8
+    },
+    {
+      "removed": [
+        3,
+        6,
+        15,
+        22,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 70,
+      "states": 12
+    },
+    {
+      "removed": [
+        4,
+        13,
+        29,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 57,
+      "states": 16
+    },
+    {
+      "removed": [
+        3,
+        17,
+        22,
+        25,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 58,
+      "states": 9
+    },
+    {
+      "removed": [
+        18,
+        22,
+        31,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 67,
+      "states": 18
+    },
+    {
+      "removed": [
+        5,
+        7,
+        19,
+        26,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 71,
+      "states": 24
+    },
+    {
+      "removed": [
+        1,
+        16,
+        26,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 68,
+      "states": 18
+    },
+    {
+      "removed": [
+        5,
+        12,
+        30,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 87,
+      "states": 28
+    },
+    {
+      "removed": [
+        6,
+        9,
+        38,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 10
+    },
+    {
+      "removed": [
+        3,
+        22,
+        25,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 64,
+      "states": 12
+    },
+    {
+      "removed": [
+        11,
+        20,
+        21,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 105,
+      "states": 21
+    },
+    {
+      "removed": [
+        3,
+        15,
+        22,
+        31,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 55,
+      "states": 10
+    },
+    {
+      "removed": [
+        8,
+        16,
+        23,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 60,
+      "states": 23
+    },
+    {
+      "removed": [
+        17,
+        34,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 76,
+      "states": 14
+    },
+    {
+      "removed": [
+        2,
+        9,
+        12,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 81,
+      "states": 23
+    },
+    {
+      "removed": [
+        9,
+        11,
+        18,
+        24,
+        32
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 477,
+      "states": 117
+    },
+    {
+      "removed": [
+        3,
+        10,
+        18,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 39,
+      "states": 11
+    },
+    {
+      "removed": [
+        8,
+        10,
+        20,
+        28,
+        35
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 236,
+      "states": 143
+    },
+    {
+      "removed": [
+        5,
+        7,
+        29,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 17
+    },
+    {
+      "removed": [
+        15,
+        17,
+        22,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 37,
+      "states": 7
+    },
+    {
+      "removed": [
+        2,
+        10,
+        15,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 62,
+      "states": 25
+    },
+    {
+      "removed": [
+        6,
+        27,
+        30,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 63,
+      "states": 13
+    },
+    {
+      "removed": [
+        12,
+        13,
+        23,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 19
+    },
+    {
+      "removed": [
+        2,
+        12,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 106,
+      "states": 35
+    },
+    {
+      "removed": [
+        19,
+        27,
+        33,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 13
+    },
+    {
+      "removed": [
+        9,
+        10,
+        28,
+        32,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 273,
+      "states": 75
+    },
+    {
+      "removed": [
+        1,
+        24,
+        26,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 26,
+      "states": 7
+    },
+    {
+      "removed": [
+        6,
+        15,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 186,
+      "states": 29
+    },
+    {
+      "removed": [
+        6,
+        12,
+        15,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 8
+    },
+    {
+      "removed": [
+        6,
+        15,
+        17,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 103,
+      "states": 18
+    },
+    {
+      "removed": [
+        1,
+        24,
+        27,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 74,
+      "states": 22
+    },
+    {
+      "removed": [
+        26,
+        34,
+        39,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 28,
+      "states": 7
+    },
+    {
+      "removed": [
+        7,
+        8,
+        13,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 31,
+      "states": 8
+    },
+    {
+      "removed": [
+        4,
+        9,
+        11,
+        21,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 756,
+      "states": 185
+    },
+    {
+      "removed": [
+        2,
+        11,
+        23,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 53,
+      "states": 19
+    },
+    {
+      "removed": [
+        3,
+        15,
+        25,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 61,
+      "states": 19
+    },
+    {
+      "removed": [
+        1,
+        10,
+        27,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 48,
+      "states": 9
+    },
+    {
+      "removed": [
+        1,
+        28,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 129,
+      "states": 80
+    },
+    {
+      "removed": [
+        1,
+        22,
+        33,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 36,
+      "states": 13
+    },
+    {
+      "removed": [
+        9,
+        21,
+        24,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 706,
+      "states": 165
+    },
+    {
+      "removed": [
+        3,
+        6,
+        9,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 35,
+      "states": 7
+    },
+    {
+      "removed": [
+        2,
+        5,
+        7,
+        12,
+        13
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 194,
+      "states": 62
+    },
+    {
+      "removed": [
+        2,
+        8,
+        12,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 40,
+      "states": 12
+    },
+    {
+      "removed": [
+        2,
+        7,
+        14,
+        27,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 693,
+      "states": 226
+    },
+    {
+      "removed": [
+        10,
+        23,
+        28,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 54,
+      "states": 20
+    },
+    {
+      "removed": [
+        7,
+        19,
+        23,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 70,
+      "states": 38
+    },
+    {
+      "removed": [
+        1,
+        10,
+        16,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 142,
+      "states": 47
+    },
+    {
+      "removed": [
+        6,
+        15,
+        17,
+        31,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 144,
+      "states": 23
+    },
+    {
+      "removed": [
+        4,
+        5,
+        35,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 38,
+      "states": 12
+    },
+    {
+      "removed": [
+        1,
+        8,
+        10,
+        35,
+        38
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 267,
+      "states": 155
+    },
+    {
+      "removed": [
+        1,
+        14,
+        24,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 107,
+      "states": 33
+    },
+    {
+      "removed": [
+        5,
+        7,
+        12,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 205,
+      "states": 69
+    },
+    {
+      "removed": [
+        6,
+        13,
+        39,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 28,
+      "states": 7
+    },
+    {
+      "removed": [
+        7,
+        14,
+        30,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 172,
+      "states": 61
+    },
+    {
+      "removed": [
+        21,
+        31,
+        32,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 85,
+      "states": 13
+    },
+    {
+      "removed": [
+        3,
+        22,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 39,
+      "states": 8
+    },
+    {
+      "removed": [
+        19,
+        27,
+        28,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 84,
+      "states": 27
+    },
+    {
+      "removed": [
+        9,
+        10,
+        11,
+        18,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 277,
+      "states": 70
+    },
+    {
+      "removed": [
+        24,
+        35,
+        38,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 35,
+      "states": 9
+    },
+    {
+      "removed": [
+        8,
+        28,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 136,
+      "states": 83
+    },
+    {
+      "removed": [
+        4,
+        16,
+        36,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 55,
+      "states": 13
+    },
+    {
+      "removed": [
+        9,
+        10,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 135,
+      "states": 34
+    },
+    {
+      "removed": [
+        9,
+        16,
+        27,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 113,
+      "states": 34
+    },
+    {
+      "removed": [
+        8,
+        10,
+        16,
+        20,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 381,
+      "states": 112
+    },
+    {
+      "removed": [
+        1,
+        19,
+        25,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 116,
+      "states": 23
+    },
+    {
+      "removed": [
+        7,
+        12,
+        14,
+        19,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 188,
+      "states": 62
+    },
+    {
+      "removed": [
+        3,
+        12,
+        15,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 30,
+      "states": 5
+    },
+    {
+      "removed": [
+        5,
+        7,
+        14,
+        19,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 141,
+      "states": 47
+    },
+    {
+      "removed": [
+        3,
+        14,
+        26,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 58,
+      "states": 21
+    },
+    {
+      "removed": [
+        9,
+        11,
+        24,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 424,
+      "states": 108
+    },
+    {
+      "removed": [
+        11,
+        29,
+        33,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 74,
+      "states": 30
+    },
+    {
+      "removed": [
+        1,
+        10,
+        16,
+        20,
+        35
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 119,
+      "states": 73
+    },
+    {
+      "removed": [
+        1,
+        21,
+        27,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 49,
+      "states": 12
+    },
+    {
+      "removed": [
+        2,
+        12,
+        14,
+        17,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 199,
+      "states": 63
+    },
+    {
+      "removed": [
+        4,
+        22,
+        30,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 84,
+      "states": 23
+    },
+    {
+      "removed": [
+        3,
+        22,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 66,
+      "states": 14
+    },
+    {
+      "removed": [
+        21,
+        25,
+        30,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 14
+    },
+    {
+      "removed": [
+        15,
+        22,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 69,
+      "states": 12
+    },
+    {
+      "removed": [
+        5,
+        13,
+        18,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 38,
+      "states": 16
+    },
+    {
+      "removed": [
+        9,
+        10,
+        21,
+        28,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 214,
+      "states": 63
+    },
+    {
+      "removed": [
+        2,
+        22,
+        27,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 133,
+      "states": 47
+    },
+    {
+      "removed": [
+        9,
+        18,
+        21,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 885,
+      "states": 230
+    },
+    {
+      "removed": [
+        20,
+        32,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 51,
+      "states": 11
+    },
+    {
+      "removed": [
+        6,
+        22,
+        33,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 59,
+      "states": 13
+    },
+    {
+      "removed": [
+        3,
+        6,
+        12,
+        16
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 11
+    },
+    {
+      "removed": [
+        3,
+        6,
+        22,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 59,
+      "states": 10
+    },
+    {
+      "removed": [
+        8,
+        10,
+        13,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 27,
+      "states": 10
+    },
+    {
+      "removed": [
+        9,
+        10,
+        21,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 269,
+      "states": 68
+    },
+    {
+      "removed": [
+        10,
+        24,
+        28,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 54,
+      "states": 17
+    },
+    {
+      "removed": [
+        6,
+        15,
+        22,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 91,
+      "states": 14
+    },
+    {
+      "removed": [
+        10,
+        23,
+        34,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 28,
+      "states": 7
+    },
+    {
+      "removed": [
+        2,
+        7,
+        17,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 62,
+      "states": 14
+    },
+    {
+      "removed": [
+        21,
+        27,
+        28,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 117,
+      "states": 33
+    },
+    {
+      "removed": [
+        5,
+        12,
+        13,
+        19,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 29
+    },
+    {
+      "removed": [
+        5,
+        17,
+        21,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 80,
+      "states": 15
+    },
+    {
+      "removed": [
+        6,
+        17,
+        21,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 133,
+      "states": 22
+    },
+    {
+      "removed": [
+        6,
+        12,
+        28,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 64,
+      "states": 16
+    },
+    {
+      "removed": [
+        5,
+        13,
+        14,
+        19,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 91,
+      "states": 39
+    },
+    {
+      "removed": [
+        23,
+        26,
+        27,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 34,
+      "states": 11
+    },
+    {
+      "removed": [
+        2,
+        5,
+        12,
+        14,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 193,
+      "states": 75
+    },
+    {
+      "removed": [
+        1,
+        7,
+        19,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 44,
+      "states": 12
+    },
+    {
+      "removed": [
+        10,
+        21,
+        28,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 377,
+      "states": 98
+    },
+    {
+      "removed": [
+        5,
+        7,
+        26,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 22,
+      "states": 7
+    },
+    {
+      "removed": [
+        5,
+        7,
+        12,
+        14,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 203,
+      "states": 79
+    },
+    {
+      "removed": [
+        11,
+        26,
+        28,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 14
+    },
+    {
+      "removed": [
+        4,
+        11,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 442,
+      "states": 102
+    },
+    {
+      "removed": [
+        3,
+        19,
+        26,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 13
+    },
+    {
+      "removed": [
+        2,
+        7,
+        14,
+        19,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 339,
+      "states": 111
+    },
+    {
+      "removed": [
+        6,
+        9,
+        13,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 12
+    },
+    {
+      "removed": [
+        9,
+        11,
+        23,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 207,
+      "states": 79
+    },
+    {
+      "removed": [
+        10,
+        20,
+        28,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 158,
+      "states": 58
+    },
+    {
+      "removed": [
+        4,
+        10,
+        11,
+        21,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 238,
+      "states": 63
+    },
+    {
+      "removed": [
+        29,
+        30,
+        35,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 44,
+      "states": 15
+    },
+    {
+      "removed": [
+        2,
+        5,
+        14,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 116,
+      "states": 42
+    },
+    {
+      "removed": [
+        2,
+        22,
+        30,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 24
+    },
+    {
+      "removed": [
+        9,
+        11,
+        18,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 1027,
+      "states": 323
+    },
+    {
+      "removed": [
+        6,
+        18,
+        21,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 54,
+      "states": 11
+    },
+    {
+      "removed": [
+        2,
+        18,
+        29,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 410,
+      "states": 142
+    },
+    {
+      "removed": [
+        11,
+        12,
+        13,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 12
+    },
+    {
+      "removed": [
+        8,
+        20,
+        28,
+        35,
+        38
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 381,
+      "states": 265
+    },
+    {
+      "removed": [
+        1,
+        9,
+        28,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 142,
+      "states": 49
+    },
+    {
+      "removed": [
+        2,
+        5,
+        19,
+        23,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 166,
+      "states": 69
+    },
+    {
+      "removed": [
+        13,
+        19,
+        20,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 61,
+      "states": 18
+    },
+    {
+      "removed": [
+        1,
+        20,
+        21,
+        28,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 385,
+      "states": 125
+    },
+    {
+      "removed": [
+        22,
+        26,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 66,
+      "states": 15
+    },
+    {
+      "removed": [
+        6,
+        15,
+        22,
+        25,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 81,
+      "states": 14
+    },
+    {
+      "removed": [
+        11,
+        22,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 52,
+      "states": 11
+    },
+    {
+      "removed": [
+        1,
+        8,
+        17,
+        36,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 455,
+      "states": 112
+    },
+    {
+      "removed": [
+        4,
+        9,
+        22,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 158,
+      "states": 44
+    },
+    {
+      "removed": [
+        2,
+        13,
+        19,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 19
+    },
+    {
+      "removed": [
+        16,
+        26,
+        38,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 30,
+      "states": 14
+    },
+    {
+      "removed": [
+        7,
+        12,
+        13,
+        19,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 110,
+      "states": 33
+    },
+    {
+      "removed": [
+        2,
+        11,
+        20,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 102,
+      "states": 30
+    },
+    {
+      "removed": [
+        6,
+        22,
+        25,
+        31,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 128,
+      "states": 21
+    },
+    {
+      "removed": [
+        9,
+        30,
+        34,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 49,
+      "states": 13
+    },
+    {
+      "removed": [
+        6,
+        21,
+        27,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 82,
+      "states": 17
+    },
+    {
+      "removed": [
+        8,
+        12,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 26,
+      "states": 5
+    },
+    {
+      "removed": [
+        9,
+        18,
+        21,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 251,
+      "states": 64
+    },
+    {
+      "removed": [
+        6,
+        15,
+        16,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 73,
+      "states": 16
+    },
+    {
+      "removed": [
+        3,
+        22,
+        31,
+        33,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 66,
+      "states": 14
+    },
+    {
+      "removed": [
+        12,
+        16,
+        24,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 74,
+      "states": 18
+    },
+    {
+      "removed": [
+        5,
+        12,
+        19,
+        23,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 83,
+      "states": 37
+    },
+    {
+      "removed": [
+        1,
+        13,
+        15,
+        18
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 39,
+      "states": 12
+    },
+    {
+      "removed": [
+        16,
+        21,
+        28,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 368,
+      "states": 79
+    },
+    {
+      "removed": [
+        9,
+        11,
+        16,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 92,
+      "states": 31
+    },
+    {
+      "removed": [
+        14,
+        26,
+        34,
+        39,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 109,
+      "states": 24
+    },
+    {
+      "removed": [
+        16,
+        21,
+        23,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 60,
+      "states": 11
+    },
+    {
+      "removed": [
+        1,
+        16,
+        20,
+        21,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 492,
+      "states": 120
+    },
+    {
+      "removed": [
+        2,
+        29,
+        35,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 48,
+      "states": 17
+    },
+    {
+      "removed": [
+        6,
+        8,
+        15,
+        17,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 105,
+      "states": 22
+    },
+    {
+      "removed": [
+        22,
+        23,
+        27,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 58,
+      "states": 16
+    },
+    {
+      "removed": [
+        2,
+        5,
+        14,
+        19,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 121,
+      "states": 56
+    },
+    {
+      "removed": [
+        9,
+        23,
+        29,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 60,
+      "states": 22
+    },
+    {
+      "removed": [
+        6,
+        15,
+        22,
+        37,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 131,
+      "states": 20
+    },
+    {
+      "removed": [
+        14,
+        15,
+        18,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 84,
+      "states": 33
+    },
+    {
+      "removed": [
+        6,
+        22,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 33,
+      "states": 6
+    },
+    {
+      "removed": [
+        11,
+        22,
+        24,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 22
+    },
+    {
+      "removed": [
+        7,
+        13,
+        19,
+        30,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 123,
+      "states": 39
+    },
+    {
+      "removed": [
+        11,
+        16,
+        24,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 236,
+      "states": 63
+    },
+    {
+      "removed": [
+        1,
+        10,
+        11,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 162,
+      "states": 56
+    },
+    {
+      "removed": [
+        8,
+        24,
+        30,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 109,
+      "states": 29
+    },
+    {
+      "removed": [
+        4,
+        9,
+        21,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 223,
+      "states": 61
+    },
+    {
+      "removed": [
+        15,
+        22,
+        29,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 70,
+      "states": 25
+    },
+    {
+      "removed": [
+        1,
+        20,
+        21,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 211,
+      "states": 52
+    },
+    {
+      "removed": [
+        7,
+        11,
+        17,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 25,
+      "states": 8
+    },
+    {
+      "removed": [
+        2,
+        4,
+        18,
+        24,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 1118,
+      "states": 318
+    },
+    {
+      "removed": [
+        4,
+        17,
+        29,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 62,
+      "states": 16
+    },
+    {
+      "removed": [
+        7,
+        12,
+        26,
+        34,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 54,
+      "states": 11
+    },
+    {
+      "removed": [
+        11,
+        13,
+        23,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 69,
+      "states": 22
+    },
+    {
+      "removed": [
+        6,
+        22,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 116,
+      "states": 19
+    },
+    {
+      "removed": [
+        1,
+        24,
+        27,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 103,
+      "states": 36
+    },
+    {
+      "removed": [
+        15,
+        22,
+        25,
+        31,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 123,
+      "states": 21
+    },
+    {
+      "removed": [
+        1,
+        20,
+        37,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 30,
+      "states": 16
+    },
+    {
+      "removed": [
+        3,
+        15,
+        25,
+        33,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 85,
+      "states": 21
+    },
+    {
+      "removed": [
+        10,
+        17,
+        27,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 48,
+      "states": 9
+    },
+    {
+      "removed": [
+        7,
+        18,
+        27,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 227,
+      "states": 63
+    },
+    {
+      "removed": [
+        10,
+        18,
+        36,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 61,
+      "states": 18
+    },
+    {
+      "removed": [
+        7,
+        30,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 37,
+      "states": 12
+    },
+    {
+      "removed": [
+        20,
+        24,
+        29,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 70,
+      "states": 26
+    },
+    {
+      "removed": [
+        5,
+        7,
+        12,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 66,
+      "states": 21
+    },
+    {
+      "removed": [
+        3,
+        14,
+        31,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 12
+    },
+    {
+      "removed": [
+        6,
+        15,
+        17,
+        25,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 257,
+      "states": 44
+    },
+    {
+      "removed": [
+        6,
+        20,
+        28,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 96,
+      "states": 25
+    },
+    {
+      "removed": [
+        14,
+        34,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 65,
+      "states": 13
+    },
+    {
+      "removed": [
+        6,
+        8,
+        29,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 31,
+      "states": 8
+    },
+    {
+      "removed": [
+        6,
+        17,
+        25,
+        31,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 255,
+      "states": 41
+    },
+    {
+      "removed": [
+        26,
+        33,
+        34,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 25,
+      "states": 7
+    },
+    {
+      "removed": [
+        7,
+        12,
+        17,
+        30,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 82,
+      "states": 24
+    },
+    {
+      "removed": [
+        12,
+        21,
+        32,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 6
+    },
+    {
+      "removed": [
+        7,
+        12,
+        19,
+        27,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 284,
+      "states": 89
+    },
+    {
+      "removed": [
+        2,
+        7,
+        13,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 75,
+      "states": 23
+    },
+    {
+      "removed": [
+        1,
+        16,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 128,
+      "states": 78
+    },
+    {
+      "removed": [
+        6,
+        10,
+        17,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 29,
+      "states": 6
+    },
+    {
+      "removed": [
+        8,
+        15,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 12
+    },
+    {
+      "removed": [
+        1,
+        2,
+        11,
+        16
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 164,
+      "states": 53
+    },
+    {
+      "removed": [
+        5,
+        13,
+        26,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 22,
+      "states": 7
+    },
+    {
+      "removed": [
+        4,
+        6,
+        19,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 68,
+      "states": 21
+    },
+    {
+      "removed": [
+        6,
+        15,
+        22,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 89,
+      "states": 16
+    },
+    {
+      "removed": [
+        1,
+        9,
+        37,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 33,
+      "states": 9
+    },
+    {
+      "removed": [
+        3,
+        25,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 42,
+      "states": 16
+    },
+    {
+      "removed": [
+        2,
+        8,
+        9,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 38,
+      "states": 12
+    },
+    {
+      "removed": [
+        2,
+        17,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 55,
+      "states": 18
+    },
+    {
+      "removed": [
+        14,
+        18,
+        27,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 91,
+      "states": 27
+    },
+    {
+      "removed": [
+        6,
+        8,
+        30,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 59,
+      "states": 11
+    },
+    {
+      "removed": [
+        8,
+        11,
+        12,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 12
+    },
+    {
+      "removed": [
+        4,
+        5,
+        23,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 222,
+      "states": 94
+    },
+    {
+      "removed": [
+        1,
+        15,
+        19,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 17
+    },
+    {
+      "removed": [
+        9,
+        11,
+        21,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 266,
+      "states": 70
+    },
+    {
+      "removed": [
+        3,
+        4,
+        14,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 75,
+      "states": 23
+    },
+    {
+      "removed": [
+        6,
+        15,
+        17,
+        33,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 89,
+      "states": 15
+    },
+    {
+      "removed": [
+        2,
+        14,
+        20,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 234,
+      "states": 91
+    },
+    {
+      "removed": [
+        5,
+        7,
+        12,
+        19,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 123,
+      "states": 35
+    },
+    {
+      "removed": [
+        15,
+        22,
+        24,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 28,
+      "states": 7
+    },
+    {
+      "removed": [
+        8,
+        21,
+        28,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 300,
+      "states": 89
+    },
+    {
+      "removed": [
+        5,
+        15,
+        27,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 34,
+      "states": 8
+    },
+    {
+      "removed": [
+        1,
+        9,
+        10,
+        11,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 276,
+      "states": 70
+    },
+    {
+      "removed": [
+        7,
+        18,
+        30,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 492,
+      "states": 139
+    },
+    {
+      "removed": [
+        3,
+        6,
+        15,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 145,
+      "states": 24
+    },
+    {
+      "removed": [
+        2,
+        12,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 274,
+      "states": 64
+    },
+    {
+      "removed": [
+        15,
+        17,
+        30,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 9
+    },
+    {
+      "removed": [
+        16,
+        20,
+        25,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 137,
+      "states": 48
+    },
+    {
+      "removed": [
+        15,
+        17,
+        22,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 310,
+      "states": 55
+    },
+    {
+      "removed": [
+        13,
+        24,
+        25,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 25,
+      "states": 7
+    },
+    {
+      "removed": [
+        5,
+        13,
+        26,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 48,
+      "states": 23
+    },
+    {
+      "removed": [
+        22,
+        25,
+        32,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 47,
+      "states": 8
+    },
+    {
+      "removed": [
+        6,
+        17,
+        22,
+        25,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 95,
+      "states": 17
+    },
+    {
+      "removed": [
+        3,
+        17,
+        22,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 9
+    },
+    {
+      "removed": [
+        1,
+        8,
+        20,
+        21,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 504,
+      "states": 142
+    },
+    {
+      "removed": [
+        4,
+        22,
+        37,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 59,
+      "states": 13
+    },
+    {
+      "removed": [
+        4,
+        21,
+        24,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 812,
+      "states": 194
+    },
+    {
+      "removed": [
+        16,
+        17,
+        23,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 74,
+      "states": 21
+    },
+    {
+      "removed": [
+        9,
+        11,
+        23,
+        24,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 671,
+      "states": 162
+    },
+    {
+      "removed": [
+        3,
+        6,
+        26,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 32,
+      "states": 6
+    },
+    {
+      "removed": [
+        11,
+        18,
+        21,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 552,
+      "states": 142
+    },
+    {
+      "removed": [
+        4,
+        5,
+        15,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 81,
+      "states": 19
+    },
+    {
+      "removed": [
+        3,
+        25,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 77,
+      "states": 14
+    },
+    {
+      "removed": [
+        3,
+        4,
+        9,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 68,
+      "states": 20
+    },
+    {
+      "removed": [
+        4,
+        9,
+        21,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 523,
+      "states": 140
+    },
+    {
+      "removed": [
+        9,
+        12,
+        25,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 61,
+      "states": 15
+    },
+    {
+      "removed": [
+        1,
+        21,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 163,
+      "states": 38
+    },
+    {
+      "removed": [
+        6,
+        15,
+        25,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 8
+    },
+    {
+      "removed": [
+        8,
+        16,
+        20,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 495,
+      "states": 342
+    },
+    {
+      "removed": [
+        9,
+        30,
+        31,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 108,
+      "states": 24
+    },
+    {
+      "removed": [
+        4,
+        9,
+        11,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 976,
+      "states": 305
+    },
+    {
+      "removed": [
+        19,
+        21,
+        33,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 47,
+      "states": 11
+    },
+    {
+      "removed": [
+        4,
+        11,
+        21,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 229,
+      "states": 60
+    },
+    {
+      "removed": [
+        10,
+        13,
+        29,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 23,
+      "states": 8
+    },
+    {
+      "removed": [
+        10,
+        11,
+        18,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 76,
+      "states": 19
+    },
+    {
+      "removed": [
+        7,
+        15,
+        29,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 32,
+      "states": 11
+    },
+    {
+      "removed": [
+        5,
+        7,
+        12,
+        13
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 16
+    },
+    {
+      "removed": [
+        24,
+        35,
+        38,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 32,
+      "states": 8
+    },
+    {
+      "removed": [
+        1,
+        10,
+        28,
+        35,
+        38
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 158,
+      "states": 124
+    },
+    {
+      "removed": [
+        10,
+        26,
+        33,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 26,
+      "states": 6
+    },
+    {
+      "removed": [
+        6,
+        15,
+        17,
+        22,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 114,
+      "states": 20
+    },
+    {
+      "removed": [
+        5,
+        15,
+        24,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 27,
+      "states": 10
+    },
+    {
+      "removed": [
+        3,
+        22,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 42,
+      "states": 16
+    },
+    {
+      "removed": [
+        2,
+        18,
+        22,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 78,
+      "states": 26
+    },
+    {
+      "removed": [
+        6,
+        17,
+        25,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 59,
+      "states": 11
+    },
+    {
+      "removed": [
+        2,
+        4,
+        6,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 66,
+      "states": 17
+    },
+    {
+      "removed": [
+        3,
+        22,
+        31,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 37,
+      "states": 8
+    },
+    {
+      "removed": [
+        8,
+        15,
+        22,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 44,
+      "states": 11
+    },
+    {
+      "removed": [
+        3,
+        6,
+        22,
+        25,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 77,
+      "states": 17
+    },
+    {
+      "removed": [
+        19,
+        30,
+        32,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 83,
+      "states": 19
+    },
+    {
+      "removed": [
+        3,
+        15,
+        22,
+        31,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 60,
+      "states": 10
+    },
+    {
+      "removed": [
+        1,
+        3,
+        4,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 53,
+      "states": 12
+    },
+    {
+      "removed": [
+        18,
+        21,
+        27,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 115,
+      "states": 29
+    },
+    {
+      "removed": [
+        10,
+        14,
+        17,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 28,
+      "states": 7
+    },
+    {
+      "removed": [
+        1,
+        16,
+        21,
+        28,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 439,
+      "states": 123
+    },
+    {
+      "removed": [
+        6,
+        10,
+        12,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 29,
+      "states": 5
+    },
+    {
+      "removed": [
+        4,
+        21,
+        24,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 214,
+      "states": 48
+    },
+    {
+      "removed": [
+        15,
+        28,
+        32,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 55,
+      "states": 11
+    },
+    {
+      "removed": [
+        5,
+        12,
+        13,
+        14,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 108,
+      "states": 42
+    },
+    {
+      "removed": [
+        10,
+        25,
+        26,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 35,
+      "states": 7
+    },
+    {
+      "removed": [
+        2,
+        5,
+        12,
+        14,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 235,
+      "states": 89
+    },
+    {
+      "removed": [
+        16,
+        17,
+        19,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 52,
+      "states": 18
+    },
+    {
+      "removed": [
+        9,
+        11,
+        18,
+        21,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 736,
+      "states": 190
+    },
+    {
+      "removed": [
+        4,
+        9,
+        10,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 12
+    },
+    {
+      "removed": [
+        1,
+        8,
+        16,
+        20,
+        35
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 608,
+      "states": 367
+    },
+    {
+      "removed": [
+        1,
+        3,
+        8,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 12
+    },
+    {
+      "removed": [
+        2,
+        4,
+        9,
+        11,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 755,
+      "states": 174
+    },
+    {
+      "removed": [
+        2,
+        12,
+        31,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 40,
+      "states": 12
+    },
+    {
+      "removed": [
+        10,
+        16,
+        21,
+        35,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 372,
+      "states": 96
+    },
+    {
+      "removed": [
+        3,
+        4,
+        12,
+        15
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 13
+    },
+    {
+      "removed": [
+        3,
+        15,
+        22,
+        25,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 16
+    },
+    {
+      "removed": [
+        13,
+        21,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 51,
+      "states": 10
+    },
+    {
+      "removed": [
+        8,
+        10,
+        15,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 66,
+      "states": 30
+    },
+    {
+      "removed": [
+        12,
+        21,
+        29,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 82,
+      "states": 20
+    },
+    {
+      "removed": [
+        2,
+        5,
+        19,
+        23,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 149,
+      "states": 56
+    },
+    {
+      "removed": [
+        3,
+        11,
+        24,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 58,
+      "states": 22
+    },
+    {
+      "removed": [
+        3,
+        15,
+        17,
+        25,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 57,
+      "states": 11
+    },
+    {
+      "removed": [
+        11,
+        21,
+        22,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 10
+    },
+    {
+      "removed": [
+        6,
+        17,
+        22,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 11
+    },
+    {
+      "removed": [
+        26,
+        34,
+        35,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 22,
+      "states": 5
+    },
+    {
+      "removed": [
+        12,
+        14,
+        26,
+        39,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 126,
+      "states": 37
+    },
+    {
+      "removed": [
+        7,
+        19,
+        26,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 63,
+      "states": 23
+    },
+    {
+      "removed": [
+        5,
+        12,
+        13,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 38,
+      "states": 14
+    },
+    {
+      "removed": [
+        4,
+        7,
+        17,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 61,
+      "states": 20
+    },
+    {
+      "removed": [
+        9,
+        10,
+        11,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 526,
+      "states": 136
+    },
+    {
+      "removed": [
+        2,
+        3,
+        4,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 156,
+      "states": 48
+    },
+    {
+      "removed": [
+        1,
+        8,
+        10,
+        28,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 612,
+      "states": 348
+    },
+    {
+      "removed": [
+        7,
+        18,
+        21,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 106,
+      "states": 29
+    },
+    {
+      "removed": [
+        7,
+        17,
+        30,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 62,
+      "states": 16
+    },
+    {
+      "removed": [
+        5,
+        8,
+        30,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 14
+    },
+    {
+      "removed": [
+        6,
+        25,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 120,
+      "states": 18
+    },
+    {
+      "removed": [
+        11,
+        13,
+        22,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 31,
+      "states": 9
+    },
+    {
+      "removed": [
+        1,
+        10,
+        20,
+        21,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 521,
+      "states": 162
+    },
+    {
+      "removed": [
+        3,
+        26,
+        28,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 29,
+      "states": 9
+    },
+    {
+      "removed": [
+        2,
+        7,
+        27,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 93,
+      "states": 26
+    },
+    {
+      "removed": [
+        3,
+        7,
+        10,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 22,
+      "states": 5
+    },
+    {
+      "removed": [
+        9,
+        10,
+        18,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 292,
+      "states": 103
+    },
+    {
+      "removed": [
+        2,
+        11,
+        14,
+        16
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 301,
+      "states": 97
+    },
+    {
+      "removed": [
+        5,
+        13,
+        14,
+        19,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 71,
+      "states": 29
+    },
+    {
+      "removed": [
+        4,
+        15,
+        21,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 75,
+      "states": 17
+    },
+    {
+      "removed": [
+        15,
+        22,
+        25,
+        31,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 76,
+      "states": 12
+    },
+    {
+      "removed": [
+        10,
+        12,
+        18,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 61,
+      "states": 15
+    },
+    {
+      "removed": [
+        6,
+        17,
+        22,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 57,
+      "states": 10
+    },
+    {
+      "removed": [
+        7,
+        8,
+        9,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 10
+    },
+    {
+      "removed": [
+        3,
+        22,
+        25,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 81,
+      "states": 33
+    },
+    {
+      "removed": [
+        8,
+        12,
+        21,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 35,
+      "states": 7
+    },
+    {
+      "removed": [
+        11,
+        18,
+        21,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 196,
+      "states": 54
+    },
+    {
+      "removed": [
+        12,
+        26,
+        36,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 44,
+      "states": 13
+    },
+    {
+      "removed": [
+        3,
+        22,
+        33,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 54,
+      "states": 21
+    },
+    {
+      "removed": [
+        5,
+        8,
+        18,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 38,
+      "states": 13
+    },
+    {
+      "removed": [
+        7,
+        14,
+        17,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 165,
+      "states": 59
+    },
+    {
+      "removed": [
+        6,
+        11,
+        13,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 8
+    },
+    {
+      "removed": [
+        5,
+        18,
+        23,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 96,
+      "states": 35
+    },
+    {
+      "removed": [
+        10,
+        25,
+        32,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 35,
+      "states": 7
+    },
+    {
+      "removed": [
+        1,
+        10,
+        16,
+        20,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 520,
+      "states": 162
+    },
+    {
+      "removed": [
+        2,
+        13,
+        21,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 76,
+      "states": 17
+    },
+    {
+      "removed": [
+        1,
+        8,
+        10,
+        16,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 594,
+      "states": 351
+    },
+    {
+      "removed": [
+        17,
+        31,
+        32,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 8
+    },
+    {
+      "removed": [
+        1,
+        16,
+        20,
+        28,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 350,
+      "states": 256
+    },
+    {
+      "removed": [
+        1,
+        16,
+        23,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 82,
+      "states": 18
+    },
+    {
+      "removed": [
+        1,
+        9,
+        10,
+        21,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 143,
+      "states": 29
+    },
+    {
+      "removed": [
+        12,
+        18,
+        24,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 85,
+      "states": 25
+    },
+    {
+      "removed": [
+        1,
+        8,
+        10,
+        16,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 554,
+      "states": 313
+    },
+    {
+      "removed": [
+        4,
+        13,
+        15,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 52,
+      "states": 13
+    },
+    {
+      "removed": [
+        7,
+        14,
+        17,
+        30,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 168,
+      "states": 58
+    },
+    {
+      "removed": [
+        16,
+        24,
+        29,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 69,
+      "states": 27
+    },
+    {
+      "removed": [
+        5,
+        12,
+        14,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 133,
+      "states": 44
+    },
+    {
+      "removed": [
+        4,
+        11,
+        22,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 79,
+      "states": 23
+    },
+    {
+      "removed": [
+        2,
+        5,
+        12,
+        23,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 95,
+      "states": 40
+    },
+    {
+      "removed": [
+        1,
+        6,
+        10,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 9
+    },
+    {
+      "removed": [
+        15,
+        17,
+        21,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 169,
+      "states": 39
+    },
+    {
+      "removed": [
+        17,
+        33,
+        38,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 29,
+      "states": 7
+    },
+    {
+      "removed": [
+        9,
+        18,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 270,
+      "states": 96
+    },
+    {
+      "removed": [
+        2,
+        11,
+        15,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 69,
+      "states": 22
+    },
+    {
+      "removed": [
+        8,
+        16,
+        17,
+        36,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 348,
+      "states": 86
+    },
+    {
+      "removed": [
+        11,
+        12,
+        15,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 57,
+      "states": 10
+    },
+    {
+      "removed": [
+        2,
+        5,
+        13,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 19
+    },
+    {
+      "removed": [
+        10,
+        16,
+        23,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 24,
+      "states": 12
+    },
+    {
+      "removed": [
+        17,
+        22,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 74,
+      "states": 13
+    },
+    {
+      "removed": [
+        9,
+        15,
+        24,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 92,
+      "states": 32
+    },
+    {
+      "removed": [
+        1,
+        10,
+        16,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 242,
+      "states": 192
+    },
+    {
+      "removed": [
+        8,
+        16,
+        17,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 60,
+      "states": 18
+    },
+    {
+      "removed": [
+        9,
+        11,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 496,
+      "states": 126
+    },
+    {
+      "removed": [
+        6,
+        10,
+        14,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 50,
+      "states": 19
+    },
+    {
+      "removed": [
+        6,
+        17,
+        22,
+        34,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 202,
+      "states": 32
+    },
+    {
+      "removed": [
+        2,
+        3,
+        7,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 36,
+      "states": 11
+    },
+    {
+      "removed": [
+        5,
+        13,
+        19,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 20
+    },
+    {
+      "removed": [
+        3,
+        16,
+        20,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 25
+    },
+    {
+      "removed": [
+        5,
+        26,
+        39,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 24,
+      "states": 8
+    },
+    {
+      "removed": [
+        20,
+        30,
+        34,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 17
+    },
+    {
+      "removed": [
+        3,
+        15,
+        17,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 84,
+      "states": 12
+    },
+    {
+      "removed": [
+        6,
+        23,
+        28,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 62,
+      "states": 20
+    },
+    {
+      "removed": [
+        2,
+        5,
+        12,
+        13
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 31
+    },
+    {
+      "removed": [
+        4,
+        16,
+        34,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 11
+    },
+    {
+      "removed": [
+        2,
+        21,
+        27,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 119,
+      "states": 33
+    },
+    {
+      "removed": [
+        7,
+        21,
+        28,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 111,
+      "states": 24
+    },
+    {
+      "removed": [
+        2,
+        5,
+        13,
+        14,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 131,
+      "states": 52
+    },
+    {
+      "removed": [
+        8,
+        29,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 37,
+      "states": 9
+    },
+    {
+      "removed": [
+        7,
+        18,
+        21,
+        27,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 143,
+      "states": 40
+    },
+    {
+      "removed": [
+        1,
+        9,
+        13,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 10
+    },
+    {
+      "removed": [
+        22,
+        25,
+        31,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 69,
+      "states": 14
+    },
+    {
+      "removed": [
+        10,
+        15,
+        17,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 29,
+      "states": 5
+    },
+    {
+      "removed": [
+        4,
+        10,
+        11,
+        21,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 129,
+      "states": 31
+    },
+    {
+      "removed": [
+        7,
+        18,
+        34,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 30,
+      "states": 9
+    },
+    {
+      "removed": [
+        2,
+        7,
+        29,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 432,
+      "states": 140
+    },
+    {
+      "removed": [
+        3,
+        4,
+        27,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 48,
+      "states": 11
+    },
+    {
+      "removed": [
+        17,
+        22,
+        25,
+        31,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 59,
+      "states": 9
+    },
+    {
+      "removed": [
+        10,
+        24,
+        27,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 13
+    },
+    {
+      "removed": [
+        4,
+        9,
+        11,
+        18,
+        32
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 823,
+      "states": 203
+    },
+    {
+      "removed": [
+        12,
+        13,
+        19,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 60,
+      "states": 28
+    },
+    {
+      "removed": [
+        2,
+        4,
+        9,
+        18
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 350,
+      "states": 117
+    },
+    {
+      "removed": [
+        18,
+        28,
+        30,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 97,
+      "states": 30
+    },
+    {
+      "removed": [
+        1,
+        10,
+        11,
+        28,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 269,
+      "states": 74
+    },
+    {
+      "removed": [
+        5,
+        22,
+        27,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 90,
+      "states": 27
+    },
+    {
+      "removed": [
+        6,
+        15,
+        27,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 85,
+      "states": 13
+    },
+    {
+      "removed": [
+        9,
+        19,
+        22,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 100,
+      "states": 34
+    },
+    {
+      "removed": [
+        10,
+        16,
+        20,
+        35,
+        38
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 338,
+      "states": 239
+    },
+    {
+      "removed": [
+        8,
+        17,
+        25,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 41,
+      "states": 11
+    },
+    {
+      "removed": [
+        15,
+        25,
+        31,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 61,
+      "states": 10
+    },
+    {
+      "removed": [
+        16,
+        23,
+        24,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 32,
+      "states": 11
+    },
+    {
+      "removed": [
+        17,
+        25,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 100,
+      "states": 18
+    },
+    {
+      "removed": [
+        14,
+        16,
+        21,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 186,
+      "states": 46
+    },
+    {
+      "removed": [
+        1,
+        10,
+        16,
+        21,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 383,
+      "states": 100
+    },
+    {
+      "removed": [
+        11,
+        14,
+        26,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 57,
+      "states": 16
+    },
+    {
+      "removed": [
+        3,
+        15,
+        22,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 38,
+      "states": 9
+    },
+    {
+      "removed": [
+        3,
+        11,
+        13,
+        25
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 31,
+      "states": 9
+    },
+    {
+      "removed": [
+        15,
+        17,
+        22,
+        25,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 71,
+      "states": 10
+    },
+    {
+      "removed": [
+        2,
+        13,
+        31,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 10
+    },
+    {
+      "removed": [
+        6,
+        22,
+        31,
+        33,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 59,
+      "states": 10
+    },
+    {
+      "removed": [
+        5,
+        10,
+        15,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 39,
+      "states": 9
+    },
+    {
+      "removed": [
+        6,
+        15,
+        17,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 182,
+      "states": 28
+    },
+    {
+      "removed": [
+        8,
+        10,
+        26,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 30,
+      "states": 9
+    },
+    {
+      "removed": [
+        14,
+        27,
+        30,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 263,
+      "states": 65
+    },
+    {
+      "removed": [
+        3,
+        18,
+        29,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 60,
+      "states": 17
+    },
+    {
+      "removed": [
+        2,
+        7,
+        12,
+        13,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 220,
+      "states": 69
+    },
+    {
+      "removed": [
+        15,
+        25,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 146,
+      "states": 28
+    },
+    {
+      "removed": [
+        4,
+        9,
+        11,
+        21,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 675,
+      "states": 177
+    },
+    {
+      "removed": [
+        2,
+        19,
+        20,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 139,
+      "states": 37
+    },
+    {
+      "removed": [
+        3,
+        15,
+        22,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 62,
+      "states": 10
+    },
+    {
+      "removed": [
+        16,
+        31,
+        32,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 91,
+      "states": 13
+    },
+    {
+      "removed": [
+        2,
+        7,
+        12,
+        29,
+        30
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 686,
+      "states": 241
+    },
+    {
+      "removed": [
+        14,
+        28,
+        29,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 192,
+      "states": 64
+    },
+    {
+      "removed": [
+        1,
+        8,
+        16,
+        36,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 483,
+      "states": 148
+    },
+    {
+      "removed": [
+        9,
+        31,
+        33,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 26,
+      "states": 6
+    },
+    {
+      "removed": [
+        11,
+        18,
+        21,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 888,
+      "states": 236
+    },
+    {
+      "removed": [
+        20,
+        24,
+        27,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 209,
+      "states": 57
+    },
+    {
+      "removed": [
+        2,
+        4,
+        18,
+        29,
+        32
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 718,
+      "states": 174
+    },
+    {
+      "removed": [
+        4,
+        5,
+        23,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 42,
+      "states": 16
+    },
+    {
+      "removed": [
+        8,
+        17,
+        28,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 142,
+      "states": 38
+    },
+    {
+      "removed": [
+        3,
+        14,
+        21,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 79,
+      "states": 22
+    },
+    {
+      "removed": [
+        2,
+        7,
+        12,
+        13,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 221,
+      "states": 70
+    },
+    {
+      "removed": [
+        2,
+        18,
+        19,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 85,
+      "states": 28
+    },
+    {
+      "removed": [
+        12,
+        14,
+        19,
+        26,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 125,
+      "states": 51
+    },
+    {
+      "removed": [
+        3,
+        34,
+        37,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 51,
+      "states": 13
+    },
+    {
+      "removed": [
+        1,
+        8,
+        20,
+        28,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 524,
+      "states": 162
+    },
+    {
+      "removed": [
+        15,
+        21,
+        23,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 36,
+      "states": 12
+    },
+    {
+      "removed": [
+        15,
+        17,
+        31,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 93,
+      "states": 13
+    },
+    {
+      "removed": [
+        14,
+        16,
+        18,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 226,
+      "states": 83
+    },
+    {
+      "removed": [
+        3,
+        6,
+        31,
+        33,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 96,
+      "states": 14
+    },
+    {
+      "removed": [
+        10,
+        22,
+        24,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 49,
+      "states": 15
+    },
+    {
+      "removed": [
+        12,
+        13,
+        14,
+        30,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 162,
+      "states": 59
+    },
+    {
+      "removed": [
+        7,
+        22,
+        38,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 44,
+      "states": 12
+    },
+    {
+      "removed": [
+        7,
+        12,
+        19,
+        26,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 108,
+      "states": 33
+    },
+    {
+      "removed": [
+        6,
+        22,
+        25,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 10
+    },
+    {
+      "removed": [
+        2,
+        5,
+        7,
+        14,
+        19
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 282,
+      "states": 110
+    },
+    {
+      "removed": [
+        15,
+        19,
+        26,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 16
+    },
+    {
+      "removed": [
+        9,
+        10,
+        11,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 115,
+      "states": 44
+    },
+    {
+      "removed": [
+        4,
+        24,
+        25,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 107,
+      "states": 36
+    },
+    {
+      "removed": [
+        17,
+        25,
+        31,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 11
+    },
+    {
+      "removed": [
+        9,
+        10,
+        15,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 27,
+      "states": 6
+    },
+    {
+      "removed": [
+        1,
+        9,
+        10,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 212,
+      "states": 72
+    },
+    {
+      "removed": [
+        3,
+        6,
+        16,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 101,
+      "states": 25
+    },
+    {
+      "removed": [
+        2,
+        12,
+        19,
+        30,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 205,
+      "states": 81
+    },
+    {
+      "removed": [
+        1,
+        2,
+        10,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 164,
+      "states": 64
+    },
+    {
+      "removed": [
+        8,
+        10,
+        28,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 122,
+      "states": 62
+    },
+    {
+      "removed": [
+        2,
+        4,
+        26,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 132,
+      "states": 44
+    },
+    {
+      "removed": [
+        8,
+        10,
+        17,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 81,
+      "states": 22
+    },
+    {
+      "removed": [
+        12,
+        21,
+        24,
+        33
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 55,
+      "states": 12
+    },
+    {
+      "removed": [
+        2,
+        12,
+        27,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 293,
+      "states": 74
+    },
+    {
+      "removed": [
+        15,
+        19,
+        20,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 82,
+      "states": 27
+    },
+    {
+      "removed": [
+        2,
+        7,
+        18,
+        29,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 937,
+      "states": 311
+    },
+    {
+      "removed": [
+        18,
+        20,
+        33,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 52,
+      "states": 13
+    },
+    {
+      "removed": [
+        4,
+        18,
+        24,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 402,
+      "states": 93
+    },
+    {
+      "removed": [
+        3,
+        6,
+        14,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 38,
+      "states": 8
+    },
+    {
+      "removed": [
+        25,
+        34,
+        37,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 54,
+      "states": 13
+    },
+    {
+      "removed": [
+        8,
+        9,
+        15,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 36,
+      "states": 10
+    },
+    {
+      "removed": [
+        2,
+        7,
+        14,
+        19,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 248,
+      "states": 81
+    },
+    {
+      "removed": [
+        7,
+        11,
+        12,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 97,
+      "states": 27
+    },
+    {
+      "removed": [
+        12,
+        14,
+        17,
+        27,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 193,
+      "states": 51
+    },
+    {
+      "removed": [
+        15,
+        23,
+        36,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 10
+    },
+    {
+      "removed": [
+        1,
+        16,
+        20,
+        28,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 202,
+      "states": 143
+    },
+    {
+      "removed": [
+        1,
+        13,
+        14,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 65,
+      "states": 17
+    },
+    {
+      "removed": [
+        1,
+        8,
+        16,
+        21,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 527,
+      "states": 148
+    },
+    {
+      "removed": [
+        5,
+        15,
+        35,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 40,
+      "states": 8
+    },
+    {
+      "removed": [
+        4,
+        10,
+        11,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 18
+    },
+    {
+      "removed": [
+        26,
+        27,
+        35,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 25,
+      "states": 6
+    },
+    {
+      "removed": [
+        1,
+        10,
+        20,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 161,
+      "states": 99
+    },
+    {
+      "removed": [
+        2,
+        6,
+        30,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 39,
+      "states": 12
+    },
+    {
+      "removed": [
+        6,
+        15,
+        17,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 302,
+      "states": 55
+    },
+    {
+      "removed": [
+        3,
+        25,
+        30,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 12
+    },
+    {
+      "removed": [
+        8,
+        10,
+        16,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 122,
+      "states": 62
+    },
+    {
+      "removed": [
+        1,
+        4,
+        11,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 71,
+      "states": 21
+    },
+    {
+      "removed": [
+        17,
+        25,
+        34,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 194,
+      "states": 36
+    },
+    {
+      "removed": [
+        17,
+        24,
+        25,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 30,
+      "states": 7
+    },
+    {
+      "removed": [
+        2,
+        5,
+        14,
+        19,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 139,
+      "states": 55
+    },
+    {
+      "removed": [
+        9,
+        11,
+        21,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 139,
+      "states": 39
+    },
+    {
+      "removed": [
+        25,
+        33,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 17
+    },
+    {
+      "removed": [
+        10,
+        16,
+        17,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 10
+    },
+    {
+      "removed": [
+        7,
+        12,
+        14,
+        30,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 254,
+      "states": 96
+    },
+    {
+      "removed": [
+        2,
+        9,
+        14,
+        26
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 135,
+      "states": 46
+    },
+    {
+      "removed": [
+        7,
+        12,
+        14,
+        27,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 455,
+      "states": 144
+    },
+    {
+      "removed": [
+        28,
+        31,
+        33,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 93,
+      "states": 19
+    },
+    {
+      "removed": [
+        17,
+        27,
+        34,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 162,
+      "states": 27
+    },
+    {
+      "removed": [
+        1,
+        13,
+        30,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 55,
+      "states": 13
+    },
+    {
+      "removed": [
+        11,
+        18,
+        24,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 1147,
+      "states": 303
+    },
+    {
+      "removed": [
+        1,
+        17,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 119,
+      "states": 27
+    },
+    {
+      "removed": [
+        2,
+        7,
+        17,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 125,
+      "states": 42
+    },
+    {
+      "removed": [
+        1,
+        30,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 47,
+      "states": 10
+    },
+    {
+      "removed": [
+        1,
+        8,
+        10,
+        20,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 606,
+      "states": 352
+    },
+    {
+      "removed": [
+        10,
+        27,
+        37,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 36,
+      "states": 6
+    },
+    {
+      "removed": [
+        3,
+        15,
+        25,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 118,
+      "states": 18
+    },
+    {
+      "removed": [
+        5,
+        32,
+        33,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 51,
+      "states": 9
+    },
+    {
+      "removed": [
+        7,
+        12,
+        13,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 96,
+      "states": 33
+    },
+    {
+      "removed": [
+        4,
+        11,
+        21,
+        27
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 120,
+      "states": 28
+    },
+    {
+      "removed": [
+        10,
+        18,
+        24,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 430,
+      "states": 113
+    },
+    {
+      "removed": [
+        2,
+        6,
+        21,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 121,
+      "states": 25
+    },
+    {
+      "removed": [
+        6,
+        15,
+        22,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 42,
+      "states": 7
+    },
+    {
+      "removed": [
+        1,
+        3,
+        20,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 27
+    },
+    {
+      "removed": [
+        2,
+        7,
+        12,
+        14
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 221,
+      "states": 78
+    },
+    {
+      "removed": [
+        11,
+        14,
+        20,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 216,
+      "states": 67
+    },
+    {
+      "removed": [
+        3,
+        22,
+        33,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 58,
+      "states": 16
+    },
+    {
+      "removed": [
+        15,
+        26,
+        28,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 17
+    },
+    {
+      "removed": [
+        6,
+        17,
+        22,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 196,
+      "states": 33
+    },
+    {
+      "removed": [
+        19,
+        24,
+        31,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 51,
+      "states": 12
+    },
+    {
+      "removed": [
+        8,
+        16,
+        28,
+        35,
+        38
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 483,
+      "states": 303
+    },
+    {
+      "removed": [
+        7,
+        13,
+        25,
+        35
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 27,
+      "states": 7
+    },
+    {
+      "removed": [
+        17,
+        22,
+        31,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 72,
+      "states": 11
+    },
+    {
+      "removed": [
+        15,
+        17,
+        21,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 55,
+      "states": 8
+    },
+    {
+      "removed": [
+        4,
+        9,
+        10,
+        11,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 513,
+      "states": 134
+    },
+    {
+      "removed": [
+        12,
+        23,
+        24,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 82,
+      "states": 32
+    },
+    {
+      "removed": [
+        9,
+        10,
+        21,
+        27,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 115,
+      "states": 27
+    },
+    {
+      "removed": [
+        6,
+        28,
+        34,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 89,
+      "states": 19
+    },
+    {
+      "removed": [
+        5,
+        7,
+        26,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 23,
+      "states": 7
+    },
+    {
+      "removed": [
+        7,
+        8,
+        16,
+        17
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 14
+    },
+    {
+      "removed": [
+        8,
+        16,
+        28,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 128,
+      "states": 40
+    },
+    {
+      "removed": [
+        1,
+        18,
+        36,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 170,
+      "states": 41
+    },
+    {
+      "removed": [
+        4,
+        18,
+        19,
+        23,
+        24
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 237,
+      "states": 91
+    },
+    {
+      "removed": [
+        16,
+        20,
+        23,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 29,
+      "states": 21
+    },
+    {
+      "removed": [
+        1,
+        10,
+        21,
+        28
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 165,
+      "states": 50
+    },
+    {
+      "removed": [
+        3,
+        9,
+        35,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 24,
+      "states": 6
+    },
+    {
+      "removed": [
+        2,
+        13,
+        14,
+        19,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 124,
+      "states": 48
+    },
+    {
+      "removed": [
+        2,
+        4,
+        10,
+        15
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 14
+    },
+    {
+      "removed": [
+        5,
+        7,
+        19,
+        23,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 189,
+      "states": 87
+    },
+    {
+      "removed": [
+        9,
+        12,
+        15,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 42,
+      "states": 12
+    },
+    {
+      "removed": [
+        8,
+        15,
+        16,
+        20
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 143,
+      "states": 59
+    },
+    {
+      "removed": [
+        15,
+        18,
+        22,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 46,
+      "states": 11
+    },
+    {
+      "removed": [
+        4,
+        18,
+        21,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 841,
+      "states": 207
+    },
+    {
+      "removed": [
+        1,
+        18,
+        22,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 75,
+      "states": 19
+    },
+    {
+      "removed": [
+        8,
+        10,
+        28,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 162,
+      "states": 88
+    },
+    {
+      "removed": [
+        10,
+        19,
+        20,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 75,
+      "states": 31
+    },
+    {
+      "removed": [
+        14,
+        27,
+        34,
+        36,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 181,
+      "states": 29
+    },
+    {
+      "removed": [
+        6,
+        21,
+        30,
+        31
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 73,
+      "states": 10
+    },
+    {
+      "removed": [
+        7,
+        14,
+        19,
+        30,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 282,
+      "states": 100
+    },
+    {
+      "removed": [
+        12,
+        15,
+        19,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 9
+    },
+    {
+      "removed": [
+        2,
+        5,
+        7,
+        14,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 272,
+      "states": 89
+    },
+    {
+      "removed": [
+        7,
+        11,
+        22,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 73,
+      "states": 27
+    },
+    {
+      "removed": [
+        2,
+        5,
+        13,
+        26,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 128,
+      "states": 57
+    },
+    {
+      "removed": [
+        9,
+        25,
+        28,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 163,
+      "states": 38
+    },
+    {
+      "removed": [
+        3,
+        17,
+        25,
+        31,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 96,
+      "states": 15
+    },
+    {
+      "removed": [
+        8,
+        25,
+        33,
+        34
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 43,
+      "states": 11
+    },
+    {
+      "removed": [
+        6,
+        17,
+        30,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 75,
+      "states": 13
+    },
+    {
+      "removed": [
+        1,
+        8,
+        21,
+        22
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 110,
+      "states": 23
+    },
+    {
+      "removed": [
+        17,
+        25,
+        34,
+        37,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 132,
+      "states": 23
+    },
+    {
+      "removed": [
+        7,
+        8,
+        28,
+        29
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 69,
+      "states": 26
+    },
+    {
+      "removed": [
+        2,
+        14,
+        27,
+        39
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 138,
+      "states": 45
+    },
+    {
+      "removed": [
+        1,
+        12,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 33,
+      "states": 7
+    },
+    {
+      "removed": [
+        1,
+        8,
+        20,
+        21
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 195,
+      "states": 54
+    },
+    {
+      "removed": [
+        5,
+        28,
+        39,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 42,
+      "states": 16
+    },
+    {
+      "removed": [
+        8,
+        17,
+        36,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 96,
+      "states": 23
+    },
+    {
+      "removed": [
+        5,
+        6,
+        7,
+        30
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 62,
+      "states": 21
+    },
+    {
+      "removed": [
+        5,
+        7,
+        14,
+        19,
+        23
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 340,
+      "states": 136
+    },
+    {
+      "removed": [
+        17,
+        20,
+        32,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 104,
+      "states": 17
+    },
+    {
+      "removed": [
+        9,
+        18,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 455,
+      "states": 112
+    },
+    {
+      "removed": [
+        5,
+        10,
+        12,
+        36
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 30,
+      "states": 8
+    },
+    {
+      "removed": [
+        4,
+        21,
+        29,
+        32
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 323,
+      "states": 76
+    },
+    {
+      "removed": [
+        9,
+        29,
+        34,
+        37
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 45,
+      "states": 15
+    },
+    {
+      "removed": [
+        5,
+        13,
+        26,
+        34,
+        40
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 56,
+      "states": 21
+    },
+    {
+      "removed": [
+        12,
+        18,
+        29,
+        38
+      ],
+      "exhausted": true,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 237,
+      "states": 70
+    },
+    {
+      "removed": [
+        1,
+        20,
+        21,
+        35,
+        38
+      ],
+      "exhausted": false,
+      "solution_duration_h": 48.24687168515451,
+      "exact_prices": 353,
+      "states": 82
+    }
+  ],
+  "budget_s": 150,
+  "elapsed_s": 150.00029120000545
+}
