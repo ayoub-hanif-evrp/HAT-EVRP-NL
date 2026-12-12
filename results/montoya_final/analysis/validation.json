@@ -1,0 +1,11 @@
+{
+  "runs": {
+    "confirmation": 600,
+    "ablation": 96,
+    "discovery": 6,
+    "portfolio": 61
+  },
+  "checkpoints": 2700,
+  "validated": 2699,
+  "physical_schedules": 1612
+}

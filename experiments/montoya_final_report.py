@@ -130,8 +130,10 @@ def summaries(trials):
         for label in ('pinned','expanded'):
             out[f'mean_{label}_gap_pct']=mean(mean(r[f'{label}_gap_pct'] for r in g) for g in by_id.values()) if feasible else None
             out[f'best_seed_{label}_gap_pct']=mean(r[f'{label}_gap_pct'] for r in best) if best else None
-        for key in sorted({k for r in feasible for k in r if k.startswith('gap_')}):
-            out['mean_'+key]=mean(r[key] for r in feasible if key in r)
+        reference_gaps=sorted({key for r in feasible for key in r if key.startswith('gap_') and key.endswith('_pct')})
+        for key in reference_gaps:
+            case_gaps=[[r[key] for r in group if key in r] for group in by_id.values()]
+            out['mean_'+key]=mean(mean(values) for values in case_gaps if values)
         output.append(out)
     return output
 
@@ -164,6 +166,34 @@ def paired(trials):
                                exact_prices_new=count_new,exact_prices_old=count_old,
                                exact_prices_change_pct=100*(count_new/count_old-1) if count_old else None))
     return report
+
+
+def version_comparison(trials, prior):
+    earlier=defaultdict(list)
+    for run in prior:
+        if run.get('method')=='screen' and run.get('split')=='evaluation':
+            for r in run['checkpoints']:
+                if r['best_h'] is not None:
+                    earlier[run['id'],r['budget_s']].append(r['best_h'])
+    current=defaultdict(list)
+    for r in trials:
+        if r['experiment']=='confirmation' and r['split']=='evaluation' and r['objective_h'] is not None:
+            current[r['id'],r['size'],r['budget_s']].append(r['objective_h'])
+    groups=defaultdict(list)
+    for (name,size,cut), objectives in current.items():
+        if earlier[name,cut]:
+            saving=100*(1-mean(objectives)/mean(earlier[name,cut]))
+            groups[str(size),cut].append(saving)
+            groups['all',cut].append(saving)
+    rng=np.random.default_rng(981737)
+    output=[]
+    for (size,cut), values in sorted(groups.items()):
+        sample=np.asarray(values)
+        lo,hi=np.quantile(sample[rng.integers(len(sample),size=(10000,len(sample)))].mean(axis=1),[.025,.975])
+        output.append(dict(size=size,budget_s=cut,instances=len(sample),mean_objective_saving_pct=float(sample.mean()),
+                           ci95_low=float(lo),ci95_high=float(hi),wins=int(sum(sample>1e-7)),
+                           ties=int(sum(abs(sample)<=1e-7)),losses=int(sum(sample< -1e-7))))
+    return output
 
 
 def convergence(current, prior, registry, references, output):
@@ -308,6 +338,7 @@ def main(args):
     write_table(args.output/'trials.csv',trials)
     write_table(args.output/'summary.csv',summaries(trials))
     write_table(args.output/'ablation.csv',paired([r for r in trials if r['experiment']=='ablation']))
+    write_table(args.output/'version_comparison.csv',version_comparison(trials,old))
     write_table(args.output/'references.csv',[dict(id=n,old_upper_h=registry[n]['pinned_upper_h'],reviewed_upper_h=p[1],**p[0])
                                               for n,p in sorted(refs.items())])
     write_table(args.output/'published_upper_checks.csv',save_witnesses(witness_raw,old,refs,registry,args.output))

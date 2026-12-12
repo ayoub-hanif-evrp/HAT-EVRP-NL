@@ -1,0 +1,2 @@
+id,experiment,best_h,time_to_best_s,budget_s,seed,reviewed_upper_h,input_sha256,independent_wh_objective_h,published_dual_h,reference_sources
+tc1c80s12cf2,previous,28.562305207311773,188.35661490000348,300,314159,28.58,1c1335c2d161deb0e547d836a0d146e23fd6cbd253145dc2fd35348363937cd8,28.56230520731178,,appendix_heuristic_upper;kancharla_alns;wang_author_ils_sp

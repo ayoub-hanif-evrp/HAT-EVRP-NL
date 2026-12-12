@@ -15,6 +15,7 @@ py -3.12 -m venv .venv
 
 ## Research evidence
 
+- [Final five-seed campaign](docs/montoya_final_campaign.md), [benchmark tables and schedules](results/montoya_final/analysis), [experiment manifest](results/montoya_final/manifest.json) and [methods manuscript](paper/charging_access_optimization.md)
 - [Method, benchmark protocol and reproduction](docs/montoya_search.md)
 - [Frozen 120-instance registry and published references](results/montoya_search/registry.jsonl)
 - [Benchmark tables](results/montoya_search/analysis/by_size.csv), [convergence curves](results/montoya_search/analysis/convergence.pdf), [validated schedules](results/montoya_search/analysis/best_solutions.jsonl) and [experiment manifest](results/montoya_search/manifest.json)

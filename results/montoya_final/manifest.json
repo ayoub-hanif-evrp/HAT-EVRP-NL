@@ -1,0 +1,112 @@
+{
+  "campaign_protocol_date_utc": "2026-12-09",
+  "verification_date_africa_casablanca": "2026-12-12",
+  "base_revision": "eb4f088c81c518b0f8f4c0541751f3c294f355e3",
+  "frozen_solver": "00a1a4fcebf11f8b6c5da4b0eadad2e304f2d54f",
+  "ablation_protocol_revision": "eb35be10daa13ef50c3625f09923e8f4a9a3fcb5",
+  "portfolio_protocol_revision": "8b95f006d45130cae4989fd4af7ce61f6252430c",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel Core i7-13700",
+    "logical_processors": 24,
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "frvcpy": "0.1.1",
+    "matplotlib": "3.9.2",
+    "numerical_threads_per_worker": 1,
+    "search_workers": {
+      "confirmation": 20,
+      "ablation": 3,
+      "discovery": 3,
+      "portfolio": 16,
+      "single_worker_control": 1
+    }
+  },
+  "budget": {
+    "native_instances": 120,
+    "development_instances": 24,
+    "reserved_instances": 96,
+    "confirmation_seeds_per_instance": 5,
+    "confirmation_checkpoints_s": [
+      1,
+      10,
+      60,
+      300
+    ],
+    "confirmation_worker_hours_allocated": 50,
+    "confirmation_worker_hours_measured": 50.0013189102,
+    "ablation_worker_seconds_allocated": 5760,
+    "discovery_worker_seconds_allocated": 3600,
+    "portfolio_worker_seconds_allocated": 1830
+  },
+  "verification": {
+    "runs": {
+      "confirmation": 600,
+      "ablation": 96,
+      "discovery": 6,
+      "portfolio": 61
+    },
+    "checkpoints": 2700,
+    "validated": 2699,
+    "physical_schedules": 1612,
+    "validated_portfolio_schedules": 61,
+    "missing_confirmation_checkpoint": {
+      "id": "tc2c320s38cf0",
+      "seed": 86028121,
+      "seconds": 1
+    },
+    "active_tests_passed": 34,
+    "analysis_files_replayed_byte_for_byte": 12
+  },
+  "source_sha256": {
+    "experiments/montoya_kernel_final.py": "3e7587e3f39a205e0b5482089c063ed5abda3f63e47543fb5cf256dad59ea5b9",
+    "rf_nco/_legacy/charging.py": "6c4b777114b8d31d9622803a2c907b5bb05e76f121f2a4bff7424fe77a399ae9",
+    "rf_nco/_legacy/prepared_frvc.py": "d55d2ed82c266713ffdbb9c4a7298c31c48f348774f767987fb29ed15a4c4fc5",
+    "rf_nco/bidirectional.py": "072693cce0341ea1d8012767ee4c48ba0a2311741dbf3bffc668ba3316ddd8f6",
+    "rf_nco/charging.py": "302adaafd7871994b83a1d9348fc5249177706164a79533231b4b7e11653dca3",
+    "rf_nco/frontier.py": "deb89d66e5fd8c17863d9c70650af9815383a334fdcba5af7fc141b30ad1140e",
+    "rf_nco/montoya_assembly.py": "83ba6d68988115460d0709347f2831255291254d9b1b2947640e4ffd30064c90",
+    "rf_nco/montoya_pricing.py": "5c0913caa357f1b81040796a4f93468ead81678bc4a4627fe1b2f8f99b4d1c5c",
+    "rf_nco/montoya_search.py": "aa5acea580ffde49b9776780e6e5abde9f691025ce597040940b4f0d90b7764e",
+    "rf_nco/validate.py": "64d616c4deae0ca63a5bebf9a14471d47aeb2f51fa65938f53e14cb934dfa081"
+  },
+  "file_sha256": {
+    "configs/montoya_final.json": "17ad02e9445e0246fbe845d6f45052a5c717b5fe5987a472e4c1ec0666db87f2",
+    "configs/montoya_final_ablation.json": "ba1de772844907a03307592325348541895bdc72d5a19403bb39abd1175c4b8b",
+    "configs/montoya_portfolio.json": "1e6819ba6c2e441c3e1cd5c748a5361f3ab87fc61367627afd36faa616c37d00",
+    "data/source/montoya_kancharla_appendix.csv": "ee0965d94868c2ebd1ca9f74301374acd979276166061bd8ccdf9e6e3a02608c",
+    "data/source/montoya_nafstad_2025.csv": "e1dc48d5590428ed02f7a91c19d6a35b13fca23dcfa5f04f72df9d32080835aa",
+    "data/source/montoya_reference_snapshot.csv": "9097026a4ef4b9d77880cfeb284652435c9c9598969be478265b443847139a4a",
+    "data/source/montoya_reference_source_rows.csv": "98ce3414c13979f0f859ee55953c6d7487ff3b8d1eace55c33e0d75f8d9d2400",
+    "data/source/montoya_taverna_appendix.csv": "70fa1b6ee176a9f1a8e9d6a3676f78b8eceee568c156c5efa289c50700dc08f0",
+    "experiments/montoya_final.py": "031a6396cd0a84b1387fb5caa25993ce0a11d4c1275058ac2af5f618965aa94b",
+    "experiments/montoya_final_report.py": "beada5ec822bace814e2a450edb38ed633846385ddf9f09c7e825dfb5a3407b4",
+    "experiments/montoya_portfolio.py": "e0fd516c2ec56fdf2d17d9539c6eece55a69aa1c34c3534ab1232e24bd5bf37c",
+    "results/montoya_final/analysis/ablation.csv": "9f09113aa03b5a2ed779333ca989f4e51d817fb145a914fa28913bf34465a216",
+    "results/montoya_final/analysis/best_schedules.jsonl": "bed756dc25e115aa1633a84f6cc1ea578af62a953c02dffe7ea2e68e89e2ac39",
+    "results/montoya_final/analysis/convergence.csv": "dbb968299c3b9c23206ee12f874e6cf1a10fe7b69ea42bd3847b0290d601cc1c",
+    "results/montoya_final/analysis/convergence.pdf": "d7e3ba93e73fd4a35cfc98659f10cb0d278219fb43fe4d5f255aece9e873de96",
+    "results/montoya_final/analysis/convergence.png": "061ea48d1c49c58d9371bc8e889b93a96b556491b54b0273165ad667a3101386",
+    "results/montoya_final/analysis/portfolio.csv": "f91c20130f28a54fa5b8ccbdf74a0e8fb19f0196893cb2561db59f02d364cdc3",
+    "results/montoya_final/analysis/published_upper_checks.csv": "4ec5ce8779719bee074b2c503e7b7deec340534fb180604f8c2d7c017fa8455c",
+    "results/montoya_final/analysis/references.csv": "8e1eae3f749d6c040ce56702ba1d6049af7b192e0f19ea9ce1476d456e68c89c",
+    "results/montoya_final/analysis/summary.csv": "1112e7edc39ca2760710506c8c0df11cf75559171412de638cc69d8f3ff6972d",
+    "results/montoya_final/analysis/trials.csv": "fd6a01a6fd5faa05d7dbb1a6734987d208e95f11ba7174bd806fa297d5ae92d3",
+    "results/montoya_final/analysis/validation.json": "442e8f8511a8aa499a6e896f2e089eda068b26533df5826049d7b038e46fbd85",
+    "results/montoya_final/analysis/version_comparison.csv": "59470322b0622c60db3c41898cb885da0eaf7eced8eb3c99c070711d13ea5b5b",
+    "results/montoya_final/confirmation_raw.jsonl": "5fe4dc223ad6115c385c62c5ecdc56522eae5e63d309eb35f45068f16bdc8d40",
+    "results/montoya_final/coordinated_40.json": "259b9bef97fe16854a5bb1c0612b563988873ece664044b370d84792588e0ab0",
+    "results/montoya_final/development_pilot.jsonl": "631c3e0a99c2dc3d5f0521af3fd295f30b250e211b08e093a6c91c3ea66e763f",
+    "results/montoya_final/discovery.jsonl": "3eebd03a6381c8a0cc8c7928a077261a98b068e1a4211a057e65f05efbfe36df",
+    "results/montoya_final/fixed_partition_40.json": "12024a50deea42be2c9514691710270999b45eb2971216dc6bdb82714bf554a4",
+    "results/montoya_final/kernel_audit.jsonl": "809654ec283e03ba84260f134b18948db85017ff28014743ab12564020b08da4",
+    "results/montoya_final/large_ablation.jsonl": "bb061eab69a1a2a8b5b5f9863f07f39e1ce1370d3685eeb0bc7a012e72a3785e",
+    "results/montoya_final/portfolio.jsonl": "859af58d6804ad8dabb04e659a1a54e8e318bd411dc9f30c905557a968c13a1d",
+    "results/montoya_final/single_worker.jsonl": "19c74357643c19def0819ea7c00675b984ff4e79ddb0de359f6330353f1d5731",
+    "results/montoya_search/analysis/best_solutions.jsonl": "a1a6a3e69bb4f224bcf04bcadbf63b9dc8f93c7e72ef5144511399c151a5a957",
+    "results/montoya_search/confirmation_raw.jsonl": "a45f1389844a90dc8ef0fc625747687e2092367ef3be17a1f2451aa71b72f9f4",
+    "results/montoya_search/pricing_audit.jsonl": "7159b08f410f9b504f0c9226f49463d7a0f49abe3ad07e3f757b7c519097d7bc",
+    "results/montoya_search/registry.jsonl": "75bea60856b532600cf36508ce33909c991217f2920f40ece2d3b19550591569"
+  }
+}

@@ -2,6 +2,25 @@
 
 This campaign extends `eb4f088` through the frozen solver `00a1a4f`. It retains the same native Montoya objective, nonlinear fixed-order labeling and route-based search. Development used the existing 24 development instances. The other 96 were reserved for confirmation. No published objective or route is provided to the optimizer. [Frozen protocol](../configs/montoya_final.json) · [Large-instance ablation](../configs/montoya_final_ablation.json)
 
+## Five-seed benchmark
+
+The final solver completed 600 trajectories covering every original instance with five seeds. It returned feasible schedules at 2,399 of 2,400 checkpoints. The sole missing checkpoint was at one second on `tc2c320s38cf0` with seed `86028121`. All five seeds covered every instance at 10, 60 and 300 seconds. No confirmed solution improved a reviewed published upper bound beyond rounding tolerance. [Trial and reference tables](../results/montoya_final/analysis) · [Convergence curves](../results/montoya_final/analysis/convergence.pdf)
+
+| Customers | Mean at 1 s | Mean at 10 s | Mean at 60 s | Mean at 300 s | Best of five at 300 s |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| 20 | 1.43% | 0.20% | 0.07% | 0.00% | 0.00% |
+| 40 | 15.91% | 0.84% | 0.17% | 0.07% | 0.03% |
+| 80 | 26.87% | 5.08% | 1.86% | 1.06% | 0.33% |
+| 160 | 30.85% | 8.52% | 4.26% | 3.18% | 2.42% |
+| 320 | 48.77% | 10.13% | 4.28% | 2.83% | 2.20% |
+
+Gaps use the expanded literature set and average the feasible seeds within each instance before averaging instances. The 320-customer one-second cell has 99 of 100 feasible records. Best-of-five uses five times the per-run allocation before any portfolio work. At 300 seconds, the full benchmark matched 20 of 20 closed published values at size 10, 19 of 19 at size 20 and nine of 10 at size 40. The registered mean targets were reached at sizes 10 and 20. The 80-customer target was reached when selecting the best of five. The 160- and 320-customer targets remain open even after that selection. [Detailed summary](../results/montoya_final/analysis/summary.csv) · [Validated schedules](../results/montoya_final/analysis/best_schedules.jsonl)
+
+On the 96 reserved instances, the mean 300-second objective was 0.198% lower than the previous solver, with a 95% instance-bootstrap interval of 0.106% to 0.296%. The savings were 0.625% at size 160 and 0.255% at size 320. At one second, the mean objective for the reserved 40-customer cases was 3.79% higher, with a 95% interval of 1.78% to 5.81%. These historical comparisons match instances and budgets and average the independent feasible seeds of each version. The contemporaneous ablation below isolates component changes. [Version comparison](../results/montoya_final/analysis/version_comparison.csv)
+
+The 600 confirmation trajectories used 50.0013 aggregate worker-hours. Median terminal return lag was 1.0 ms, 14 runs exceeded 100 ms and the maximum was 258 ms. No trajectory had a one-second overrun. The preceding 432-trajectory campaign recorded 53 overruns above one second and a maximum of almost 16 seconds. The isolated process materially reduced the measured tail. Operating-system scheduling and process cleanup still contribute measurable lag. [Raw timing records](../results/montoya_final/confirmation_raw.jsonl) · [Previous timing report](montoya_search.md)
+
 ## Optimizer changes
 
 The fixed-order backend prepares the station graph once per instance. It caches minimum energy at customer departure, station entry and exit feasibility, station-to-station energy feasibility, and gap detour thresholds. A bounded cache reuses thresholds for repeated customer endpoint pairs. Each proposed fixed order still receives its own route-specific horizon and suffix resource bounds. The graph retains the original adjacency order and uses Froger's existing labeling algorithm through `frvcpy==0.1.1`. Independent physical simulation remains required. [Prepared graph code](../rf_nco/_legacy/prepared_frvc.py) · [Froger et al.](https://doi.org/10.1016/j.cor.2018.12.013) · [frvcpy](https://github.com/e-VRO/frvcpy)
@@ -34,7 +53,15 @@ For `tc0c40s8cf4`, a separate audit enumerated customer orders within each of th
 
 A supplemental 150-second test reused exact coordinated reconstruction on that same case and kept the incumbent's order among retained customers. It examined 567 distinct removal sets of up to five customers and exhausted 553 of them without a better complete reconstruction. The result is limited to the tested groups and retained-order condition. [Coordinated reconstruction records](../results/montoya_final/coordinated_40.json)
 
+## Recombination across independent runs
+
+The registered portfolio pooled validated routes from all four checkpoints of the five confirmation seeds. It started from the best complete schedule and used a further 30 seconds per instance. It improved 34 of 61 starting solutions, including one of 20 instances at size 80, 17 of 20 at size 160 and 16 of 20 at size 320. The mean gaps after recombination were 0.32%, 2.31% and 2.06%, respectively. The 40-customer case retained the same incumbent. The stronger portfolio still missed the large-instance development targets. [Registered portfolio](../configs/montoya_portfolio.json) · [Instance-level results](../results/montoya_final/analysis/portfolio.csv)
+
+No new run, including the portfolio and 600-second discovery runs, improved a reviewed published upper bound beyond its rounding interval. The historical schedule for `tc1c80s12cf2` was replayed through both physical simulators and remains at 28.562305 hours against the reviewed 28.58 hours. [Published-upper checks](../results/montoya_final/analysis/published_upper_checks.csv)
+
 ## Reproduction
+
+The strict report validated 2,699 of 2,700 registered checkpoints across confirmation, ablation and discovery, with one missing one-second incumbent. It also validated all 61 portfolio schedules. Independent replay reproduced all 12 derived artifacts byte for byte. All 34 repository tests passed. The manifest pins the frozen solver, experiment inputs and SHA-256 hashes for the released artifacts. [Experiment manifest](../results/montoya_final/manifest.json) · [Validation counts](../results/montoya_final/analysis/validation.json)
 
 Use Python 3.12 with the `optimization` extra. Install `matplotlib==3.9.2` for the figures. Set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to `1`. Independent workers write separate validated trajectories. Timed experiments can produce different search trajectories on other machines.
 
