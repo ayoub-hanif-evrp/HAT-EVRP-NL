@@ -27,6 +27,9 @@ results/coordinated_repair/**/*.csv -text
 configs/montoya_search.json text eol=lf
 results/montoya_search/** -text
 archive/neural/prompts/*.md -text
+archive/neural/experiments/*.py text eol=lf
+archive/neural/configs/*.json text eol=lf
+archive/neural/configs/v3/*.json text eol=lf
 configs/montoya_final.json text eol=lf
 configs/montoya_final_ablation.json text eol=lf
 configs/montoya_portfolio.json text eol=lf
