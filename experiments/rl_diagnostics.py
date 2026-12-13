@@ -6,10 +6,11 @@ from dataclasses import asdict
 from itertools import islice
 import json
 from math import fsum, isfinite
+from pathlib import Path
 from random import Random
 from time import perf_counter
 
-from experiments.rl_benchmark import CONFIG
+from experiments.rl_benchmark import CONFIG, LEARNED, load_policy, model_choose
 from rf_nco.montoya_assembly import AssemblyWorker
 from rf_nco.montoya_pricing import EPS, MontoyaPricing
 from rf_nco.rl_env import GroupSession, classical_choice, generated, registry
@@ -102,17 +103,40 @@ def run(draw):
                     hindsight_best_h=min(row['regional_h'] for row in results),candidates=recorded)
 
 
-if __name__=='__main__':
-    from pathlib import Path
+def action_replay(job):
+    import torch
+    from rf_nco.rl_policy import RoutePolicy
 
+    draw,manifest = job
+    i = generated(draw)
+    torch.set_num_threads(1)
+    with GroupSession(i,40971,51823,(10,)) as session:
+        observation = session.observe()
+        routes = tuple(session.current[0][j].order for j in session.shuffle)
+        choices = []
+        for arm,models in manifest['models'].items():
+            for name,digest in models:
+                trained,seed,decisions = load_policy(arm,Path(name),digest)
+                torch.manual_seed(seed)
+                initial = RoutePolicy(LEARNED[arm]).eval()
+                before = tuple(routes[j] for j in model_choose(initial,observation))
+                after = tuple(routes[j] for j in model_choose(trained,observation))
+                choices.append(dict(arm=arm,fit_seed=seed,decisions=decisions,initial_path=before,trained_path=after,
+                                    changed_group=set(before)!=set(after)))
+        return dict(draw=asdict(draw),fingerprint=i.fingerprint(),choices=choices)
+
+
+if __name__=='__main__':
     p = ArgumentParser(description=__doc__)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--workers',type=int,default=3)
+    p.add_argument('--weights',type=Path)
     args = p.parse_args()
     spec = json.loads(CONFIG.read_text(encoding='utf-8'))
     draws = list(registry(spec,'development'))[:12]
+    frozen = json.loads(args.weights.read_text(encoding='utf-8')) if args.weights else None
     with args.output.open('x',encoding='utf-8',newline='\n') as stream, ProcessPoolExecutor(args.workers) as pool:
-        tasks = {pool.submit(run,draw):draw for draw in draws}
+        tasks = {pool.submit(action_replay,(draw,frozen)) if frozen else pool.submit(run,draw):draw for draw in draws}
         for future in as_completed(tasks):
             try:
                 record = future.result()

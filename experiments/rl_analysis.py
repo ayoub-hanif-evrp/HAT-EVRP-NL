@@ -199,10 +199,65 @@ def anytime_metrics(data,refs):
     return output
 
 
-def ref_values():
+def ref_rows():
     path = ROOT/'results/montoya_final/analysis/references.csv'
     with path.open(encoding='utf-8',newline='') as stream:
-        return {r['id']:float(r['reviewed_upper_h']) for r in csv.DictReader(stream)}
+        return {r['id']:{key:float(value) for key,value in r.items() if key!='id' and value}
+                for r in csv.DictReader(stream)}
+
+
+def source_comparisons(rows,references):
+    output = []
+    for row in rows:
+        if row['id'] not in references or row['objective_h'] is None:
+            continue
+        item = {k:row[k] for k in ('id','size','seed','arm','cut_s','objective_h')}
+        item['reference_source'] = None
+        item['published_hours'] = None
+        item['gap_pct'] = None
+        for key,upper in references[row['id']].items():
+            if key =='old_upper_h':
+                continue
+            output.append(item|dict(reference_source=key,published_hours=upper,gap_pct=100*(row['objective_h']/upper-1)))
+    return output
+
+
+def learning_curves(root,output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    table = []
+    for logfile in sorted((root/'fits').glob('*/training.jsonl')):
+        lines = read_lines(logfile)
+        initial = lines[0]
+        by_checkpoint = defaultdict(dict)
+        for row in lines:
+            if row['kind']=='validation' and row['best_h'] is not None:
+                by_checkpoint[row['decisions']][row['draw']['seed']] = row['best_h']
+        if not by_checkpoint:
+            continue
+        origin = by_checkpoint[min(by_checkpoint)]
+        for step,observations in sorted(by_checkpoint.items()):
+            paired = origin.keys() & observations.keys()
+            if paired:
+                table.append(dict(arm=initial['arm'],fit_seed=initial['fit_seed'],decisions=step,paired_cases=len(paired),
+                                  mean_saving_pct=mean(100*(origin[j]-observations[j])/origin[j] for j in paired)))
+    if not table:
+        return
+    write_table(output/'validation_learning.csv',table)
+    fig, axes = plt.subplots(1,3,figsize=(10,3.6),layout='constrained',sharey=True)
+    for ax,arm in zip(axes,('R','G','M'),strict=True):
+        fitted = [r for r in table if r['arm']==arm]
+        for seed in sorted({r['fit_seed'] for r in fitted}):
+            probe = [r for r in fitted if r['fit_seed']==seed]
+            ax.plot([r['decisions'] for r in probe],[r['mean_saving_pct'] for r in probe],marker='o',label=str(seed))
+        ax.axhline(0,color='.75',linewidth=.7)
+        ax.set(xlabel='On-policy decisions',title=arm)
+    axes[0].set_ylabel('Held-out objective saving (%)')
+    axes[-1].legend(frameon=False,fontsize=8,title='Fit seed')
+    fig.savefig(output/'validation_learning.pdf',metadata={'CreationDate':None,'ModDate':None})
+    plt.close(fig)
 
 
 def figures(output,summary):
@@ -233,7 +288,8 @@ def analyze(args):
     data = read_lines(args.raw)
     if len({(r['id'],r['seed'],r['arm']) for r in data})!=len(data):
         raise ValueError('Duplicate trajectory in raw evidence')
-    refs = ref_values()
+    sources = ref_rows()
+    refs = {name:row['reviewed_upper_h'] for name,row in sources.items()}
     rows = flatten(data,refs)
     summary = grouped_results(rows)
     controls = ['B0',pinned['strongest_shared'],'G','M']
@@ -262,7 +318,10 @@ def analyze(args):
         witnesses = [r for r in rows if r['checked_gap_pct'] is not None and isfinite(r['checked_gap_pct'])
                      and r['objective_h'] < refs[r['id']]-.005]
         write_json(args.output/'published_upper_triggers.json',witnesses)
+        write_table(args.output/'published_source_comparisons.csv',source_comparisons(rows,sources))
         figures(args.output,summary)
+    elif args.population=='fresh':
+        learning_curves(args.raw.parent,args.output)
 
 
 if __name__=='__main__':
