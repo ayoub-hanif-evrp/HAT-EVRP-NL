@@ -11,6 +11,7 @@ dependencies = ["frvcpy==0.1.1", "numpy==2.5.3"]
 
 [project.optional-dependencies]
 optimization = ["scipy==1.18.1"]
+rl = ["scipy==1.18.1", "torch>=2.6,<3"]
 
 [project.scripts]
 rf-nco = "rf_nco.cli:main"

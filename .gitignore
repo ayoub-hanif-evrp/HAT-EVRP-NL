@@ -12,3 +12,6 @@ tools/
 dist/
 build/
 
+results/hat_rl/fits/*/resume.pt
+results/hat_rl/fits/*/resume.tmp
+

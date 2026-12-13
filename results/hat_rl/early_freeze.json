@@ -1,0 +1,71 @@
+{
+  "models": {
+    "R": [
+      [
+        "results/hat_rl/weights-early/R-1837.pt",
+        "dd8024958d240ba1f17879f53cca2334d52e0fe6ef299553c51ab87f6d4bc76c"
+      ],
+      [
+        "results/hat_rl/weights-early/R-6173.pt",
+        "56e1f8f84d3dda9a86b74cf1b8522191d897b4ba2866aed966e1a35d1633d39d"
+      ],
+      [
+        "results/hat_rl/weights-early/R-11497.pt",
+        "8196b1ee87684618b3b20e7a3c114384a5d7945ac394f6faca8b3222d22c2f9b"
+      ]
+    ],
+    "G": [
+      [
+        "results/hat_rl/weights-early/G-1837.pt",
+        "17c9f4a66e3be21a42f1f1f98ace452c7640da2f461fd2a783c28c605359efca"
+      ],
+      [
+        "results/hat_rl/weights-early/G-6173.pt",
+        "77018f64d6503c00f8a0d415a9213bcfeaa414c676f084bff8bb79f721c4b405"
+      ],
+      [
+        "results/hat_rl/weights-early/G-11497.pt",
+        "5aa1f8971b27fc9dc09e518105d57723d8ca16682a4e4998a75fecf70bbda4b6"
+      ]
+    ],
+    "M": [
+      [
+        "results/hat_rl/weights-early/M-1837.pt",
+        "8a8010f80e60bab403240f2d8ecd7da145d0ceaf9fc35bc1eface50dd3c8300b"
+      ],
+      [
+        "results/hat_rl/weights-early/M-6173.pt",
+        "85391ea9aff09897ba69e30ddb91e892b84575a7617fd2806ef887c6a0c9dc0e"
+      ],
+      [
+        "results/hat_rl/weights-early/M-11497.pt",
+        "99d3d1c17d46ada6b015397583c1fd5e8b464933b9f5191d95fe21f2b0f77e64"
+      ]
+    ]
+  },
+  "strongest_shared": "B2",
+  "strongest_resource": "B3",
+  "selector_screen": {
+    "B1": {
+      "coverage": 36,
+      "ratio_to_geographical": 1.0007570403249808
+    },
+    "B2": {
+      "coverage": 36,
+      "ratio_to_geographical": 1.0
+    },
+    "B3": {
+      "coverage": 36,
+      "ratio_to_geographical": 1.000336752988457
+    },
+    "B3a": {
+      "coverage": 36,
+      "ratio_to_geographical": 1.0005486330801066
+    },
+    "B3b": {
+      "coverage": 36,
+      "ratio_to_geographical": 1.00567494237171
+    }
+  },
+  "development_only": true
+}

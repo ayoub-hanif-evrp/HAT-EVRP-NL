@@ -404,7 +404,7 @@ class FixedRouteOracle:
 
     def __init__(
         self, instance: Instance, *, fast_path: bool = True, cache_size: int = 32768,
-        measure: bool = False, prepared: bool = False,
+        measure: bool = False, prepared: bool = False, cache_misses: bool = True,
     ):
         if cache_size < 0:
             raise ValueError("Cache capacity must be nonnegative")
@@ -433,6 +433,7 @@ class FixedRouteOracle:
         # A route tuple is scoped by this oracle's instance and configuration.
         self._cache: OrderedDict[tuple[int, ...], RoutePlan] = OrderedDict()
         self._cache_size = cache_size
+        self._cache_misses = cache_misses
         self._fast_path = fast_path
         self._clock = perf_counter if measure else _zero
         self.latencies_s: list[float] | None = [] if measure else None
@@ -476,7 +477,7 @@ class FixedRouteOracle:
             self.times_s["cache"] += clock() - cache_started
             if plan is None:
                 plan = self._evaluate(sequence, deadline)
-                if self._cache_size and plan.status in (OracleStatus.FEASIBLE, OracleStatus.INFEASIBLE):
+                if self._cache_size and (plan.feasible or self._cache_misses and plan.status == OracleStatus.INFEASIBLE):
                     cache_started = clock()
                     self._cache[sequence] = plan
                     if len(self._cache) > self._cache_size:

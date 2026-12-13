@@ -1,6 +1,8 @@
-# Nonlinear electric vehicle routing
+# Nonlinear electric vehicle routing with learned route-group selection
 
 This project optimizes the original 120 Montoya E-VRP-NL instances with continuous partial charging. The solver combines multistart route construction, iterated local search, cached fixed-order charging evaluation and set-partitioning recombination. It reports travel plus charging hours and includes service in the route horizon. Every returned schedule passes the independent simulator.
+
+The HAT-RL study tests a PPO policy that selects complete route groups for reconstruction with that same native physics. The published classical campaign and the matched RL experiment record are identified in the research reports below.
 
 ## Run the solver
 
@@ -20,4 +22,4 @@ py -3.12 -m venv .venv
 - [Frozen 120-instance registry and published references](results/montoya_search/registry.jsonl)
 - [Benchmark tables](results/montoya_search/analysis/by_size.csv), [convergence curves](results/montoya_search/analysis/convergence.pdf), [validated schedules](results/montoya_search/analysis/best_solutions.jsonl) and [experiment manifest](results/montoya_search/manifest.json)
 - [Independent simulator](rf_nco/validate.py) and [continuous charging engine](rf_nco/frontier.py)
-- [Prior coordinated reassignment study](docs/coordinated_repair_report.md) and [retired neural research](archive/neural/README.md)
+- [HAT-RL campaign and reproduction](docs/hat_rl_report.md) and [verified historical recovery receipt](results/hat_rl/cleanup_receipt.json)

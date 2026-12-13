@@ -1,0 +1,33 @@
+# HAT-RL research campaign
+
+HAT-RL evaluates sequential selection of groups of complete routes under the native Montoya objective. Every matched selector uses the same regional reconstruction, exact fixed-order charging evaluator, acceptance test, and route pool. The classical control B0 runs from an independent checkout at `e2d969d`. [Registered protocol](../configs/hat_rl.json) · [Frozen classical benchmark](montoya_final_campaign.md)
+
+## Research record
+
+| Milestone | Evidence |
+|---|---|
+| Starting revision and recovery | `e2d969d` verified on GitHub and checked out in a detached worktree. The canonical snapshot matches all 913 baseline Git blobs. The companion archive preserves 18,881 local research files and its sample checkpoint archive passed extraction and checksum verification. Removed 656 tracked files totaling 74,116,327 bytes and 1,216 verified old local files totaling 10,835,070 bytes. [Recovery receipt](../results/hat_rl/cleanup_receipt.json) · [Local cleanup](../results/hat_rl/local_cleanup.json) |
+| Native transition and PPO verification | The initial 7 training episodes made 20 on-policy decisions. Fifteen produced positive objective reward. Three minibatch updates changed the actor key weights by 0.05529 in L2 norm. Episode reward totals matched the change in independently validated objective. [Smoke record](../results/hat_rl/smoke/training.jsonl) |
+| Initial training and development | The registered arms are full-return resource PPO (R), resource-blind PPO (G), and myopic resource PPO (M), each with three independent fits. Their initial 4,683 decisions and 234 minibatch updates produced the frozen early checkpoints. Positive reward occurred on 65.7–69.9% of decisions across the fits. Random, geographical and analytical selectors use the same transition. [Early checkpoint hashes](../results/hat_rl/early_freeze.json) |
+| Regional evidence | The fixed 72-group replay improved 30 validated starting covers, and pool-only assembly improved zero. The 180-run analytical screen was fully feasible. Geographical delegation led at ten seconds. [Candidate and regional replay](../results/hat_rl/development_replay.jsonl) · [Selector screen](../results/hat_rl/development_selectors.jsonl) |
+
+The training host is Windows with an Intel Core i7-13700 and 24 logical processors. An RTX A2000 is installed, and the available PyTorch 2.14.0 build uses CPU. Python is 3.12.10, NumPy is 2.5.3 and SciPy is 1.18.1. The nine independent fit processes each use one numerical thread. The learning envelope is 48 aggregate worker-hours before any bounded improvement round. A separate envelope covers the evaluation. The 120 Montoya XMLs are excluded from training.
+
+## Earlier negative results
+
+V3's development gates left its primary hypothesis unresolved. V4's sequential construction had poor coverage under its limited-fleet setting. BRF-NI did not demonstrate a consistent benefit from bidirectional information under matched controls. The subsequent analytical repair study exhausted the shared repair neighborhood on all 64 common incumbent cases, and its frozen neural gate failed. These studies used different problem variants. [Baseline historical archive](https://github.com/ayoub-hanif-evrp/HAT-EVRP-NL/blob/e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f/archive/neural/README.md) · [Coordinated-repair study](https://github.com/ayoub-hanif-evrp/HAT-EVRP-NL/blob/e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f/docs/coordinated_repair_report.md)
+
+## Reproduction
+
+Run from the repository with Python 3.12, the `optimization` extra and PyTorch. Set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to `1`. Use a fresh output path. The benchmark accepts `--baseline` for a detached checkout at the pinned commit. Native and fresh evaluation require checkpoint hashes and a frozen analytical selector.
+
+```powershell
+py -3.12 -m experiments.rl_train --arm R --seed 1837 --smoke --output replay/smoke
+py -3.12 -m experiments.rl_train --all-fits --output replay/fits
+py -3.12 -m experiments.rl_benchmark dev-screen --workers 4 --output replay/development-selectors.jsonl
+py -3.12 -m experiments.rl_diagnostics --output replay/development-replay.jsonl
+py -3.12 -m experiments.rl_campaign --results replay
+py -3.12 -m experiments.rl_solve dataset/montoya-et-al-2017/tc0c80s8ct0.xml --checkpoint replay/weights-initial/R-0.pt --seconds 60
+```
+
+For inference, use the checkpoint path in the final `frozen.json` manifest. Timing includes the common initializer, observation construction, model inference and regional and ordinary search. The benchmark separately measures process setup and offline validation.

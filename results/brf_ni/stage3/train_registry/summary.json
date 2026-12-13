@@ -1,8 +1,0 @@
-{
-  "split": "brf_ni_train",
-  "counts": {
-    "unresolved_draw": 381,
-    "WITNESSED": 1390,
-    "unresolved_instance": 10
-  }
-}

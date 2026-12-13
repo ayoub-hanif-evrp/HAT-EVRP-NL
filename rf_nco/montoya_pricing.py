@@ -26,13 +26,14 @@ class Route:
 
 
 class MontoyaPricing:
-    def __init__(self, instance, *, resource=True, prepared=True, endpoint_access=True):
+    def __init__(self, instance, *, resource=True, prepared=True, endpoint_access=True, strict_status=False):
         if instance.mode != 'montoya' or instance.euclidean is None:
             raise ValueError('Expected the original symmetric Montoya model')
         self.i = instance
         self.resource = resource
         self.prepared = prepared
         self.endpoint_access = endpoint_access
+        self.strict_status = strict_status
         self.matrix = instance.travel_h
         self.service = tuple(node.service_h for node in instance.nodes)
         self.rate = instance.euclidean.energy_kwh_per_km * instance.euclidean.speed_kmph
@@ -88,6 +89,15 @@ class MontoyaPricing:
         matrix = self.matrix
         travel = matrix[0][order[0]] + sum(matrix[a][b] for a,b in zip(order,order[1:])) + matrix[order[-1]][0]
         return travel, sum(self.service[j] for j in order)
+
+    def energy_lower(self, order):
+        """An energy-balance relaxation without any station-access detour."""
+        travel, service = self.direct(order)
+        deficit = travel-self.range-self.range_slack
+        if deficit>0 and not self.i.stations:
+            return inf
+        value = travel if deficit<=0 else max(travel,travel+self.multiplier*deficit-EPS)
+        return value if value+service<=self.i.horizon_h+TIME_TOL_H else inf
 
     def lower(self, order, *, direct=None):
         """Return a lower bound on travel and charging hours, or a horizon certificate."""
@@ -190,6 +200,7 @@ class MontoyaPricing:
 
     def price(self, order, deadline, *, recover=False):
         if perf_counter() >= deadline:
+            self.counts['expired_requests'] += 1
             return None
         self.counts['pricing_requests'] += 1
         if order in self.cache:
@@ -208,7 +219,7 @@ class MontoyaPricing:
                 self.remember(order,value)
                 return value
         if self.reference is None:
-            self.reference = FixedOrderReference(self.i,prepared=self.prepared)
+            self.reference = FixedOrderReference(self.i,prepared=self.prepared,cache_misses=not self.strict_status)
         status = self.reference.solve(order, deadline=deadline)
         if status.status in (Status.ERROR, Status.UNKNOWN) and recover and perf_counter() < deadline:
             if self.frontier is None:
@@ -230,7 +241,8 @@ class MontoyaPricing:
         if status.status == Status.FEASIBLE:
             checked = validate_route(self.i,status.stops,order=order)
             value = Route(order, fsum((checked.travel_h,checked.charge_h)),status.stops)
-        self.remember(order,value)
+        if value is not None or status.status == Status.PROVEN_INFEASIBLE or not self.strict_status:
+            self.remember(order,value)
         return value
 
     def remember(self, order, value):
