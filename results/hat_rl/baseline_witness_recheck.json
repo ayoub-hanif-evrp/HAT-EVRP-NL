@@ -1,0 +1,18 @@
+[
+  {
+    "id": "tc1c80s12cf2",
+    "recorded_h": 28.562305207311773,
+    "replayed_wh_h": 28.562305207311773,
+    "reference_h": 28.58,
+    "experiment": "previous",
+    "schedule_source": "results/montoya_final/analysis/best_schedules.jsonl"
+  },
+  {
+    "id": "tc0c40s8cf4",
+    "recorded_h": 28.246871685154506,
+    "replayed_wh_h": 28.246871685154503,
+    "reference_h": 28.11,
+    "experiment": "confirmation",
+    "schedule_source": "results/montoya_final/analysis/best_schedules.jsonl"
+  }
+]

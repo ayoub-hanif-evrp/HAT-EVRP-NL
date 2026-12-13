@@ -3,13 +3,17 @@ from importlib.util import find_spec
 from math import fsum
 from random import Random
 from time import perf_counter
+from types import SimpleNamespace
 import unittest
 
 import numpy as np
 
+from rf_nco.charging import FixedOrderResult, Status
+from rf_nco.instance import Curve, Euclidean, Instance, Kind, Node
+from rf_nco.montoya_pricing import MontoyaPricing
 from rf_nco.rl_env import NativeDraw, classical_choice, generated
 from rf_nco.rl_group import GroupFeatures, GroupSearch, legal_group_cap, legal_next
-from rf_nco.validate import validate_solution
+from rf_nco.validate import Stop, validate_solution
 
 
 class NoAssembly:
@@ -62,6 +66,22 @@ class SharedTransition(unittest.TestCase):
             chosen = classical_choice(normal,arm,Random(11))
             self.assertIn(len(chosen),range(2,5))
             self.assertEqual(len(chosen),len(set(chosen)))
+
+    def test_unresolved_price_retries_and_repeated_station_is_checked(self):
+        curve = Curve((0,3,5),(0,.2,.45))
+        instance = Instance.from_points('repeated-station',
+            (Node(Kind.DEPOT,0,0),Node(Kind.CUSTOMER,4,0),Node(Kind.STATION,2,0,curve=curve)),
+            physics=Euclidean(10,1),battery_kwh=5,payload_kg=1,horizon_h=3,vehicle_cost_h=0.,mode='montoya')
+        stops = (Stop(0),Stop(2,1),Stop(1),Stop(2,2),Stop(0))
+        responses = iter((FixedOrderResult(Status.UNKNOWN),FixedOrderResult(Status.FEASIBLE,stops)))
+        pricing = MontoyaPricing(instance,strict_status=True)
+        pricing.reference = SimpleNamespace(solve=lambda *args,**kwargs:next(responses))
+        self.assertIsNone(pricing.price((1,),perf_counter()+1.))
+        self.assertNotIn((1,),pricing.cache)
+        recovered = pricing.price((1,),perf_counter()+1.)
+        self.assertEqual(recovered.stops,stops)
+        self.assertAlmostEqual(recovered.cost,validate_solution(instance,(stops,)).literature_h)
+        self.assertIs(pricing.price((1,),perf_counter()+1.),recovered)
 
 
 @unittest.skipUnless(find_spec('torch'),'PPO tests require the RL dependency')

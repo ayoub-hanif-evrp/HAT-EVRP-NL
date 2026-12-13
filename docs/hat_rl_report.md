@@ -14,6 +14,10 @@ HAT-RL evaluates sequential selection of groups of complete routes under the nat
 
 The training host is Windows with an Intel Core i7-13700 and 24 logical processors. An RTX A2000 is installed, and the available PyTorch 2.14.0 build uses CPU. Python is 3.12.10, NumPy is 2.5.3 and SciPy is 1.18.1. The nine independent fit processes each use one numerical thread. The learning envelope is 48 aggregate worker-hours before any bounded improvement round. A separate envelope covers the evaluation. The 120 Montoya XMLs are excluded from training.
 
+The generator registry contains 2,040 training descriptors, 120 separate development descriptors and 180 fresh evaluation descriptors. The fresh set includes 60 of each charging profile and 54 shifted draws. The registry is an export of the seed namespaces and generator definition used at launch. [Registry](../results/hat_rl/seed_registry.jsonl) · [Registry receipt](../results/hat_rl/registry_receipt.json)
+
+Both physical simulators replayed the historic 28.5623052073-hour result against 28.58 hours on `tc1c80s12cf2`. They also reproduced the 28.2468716852-hour incumbent against 28.11 hours on `tc0c40s8cf4`. These schedules come from the classical record. [Witness replay](../results/hat_rl/baseline_witness_recheck.json)
+
 ## Earlier negative results
 
 V3's development gates left its primary hypothesis unresolved. V4's sequential construction had poor coverage under its limited-fleet setting. BRF-NI did not demonstrate a consistent benefit from bidirectional information under matched controls. The subsequent analytical repair study exhausted the shared repair neighborhood on all 64 common incumbent cases, and its frozen neural gate failed. These studies used different problem variants. [Baseline historical archive](https://github.com/ayoub-hanif-evrp/HAT-EVRP-NL/blob/e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f/archive/neural/README.md) · [Coordinated-repair study](https://github.com/ayoub-hanif-evrp/HAT-EVRP-NL/blob/e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f/docs/coordinated_repair_report.md)

@@ -1,0 +1,50 @@
+{
+  "seed_registry_sha256": "bb36454536da57231170049d2e66255f62930db3b30743e4220434e888300445",
+  "population": {
+    "train": {
+      "count": 2040,
+      "sizes": {
+        "40": 292,
+        "80": 583,
+        "160": 583,
+        "320": 582
+      },
+      "profiles": {
+        "ordinary": 680,
+        "intensive": 680,
+        "no_charge": 680
+      },
+      "shifted": 0
+    },
+    "development": {
+      "count": 120,
+      "sizes": {
+        "80": 40,
+        "160": 40,
+        "320": 40
+      },
+      "profiles": {
+        "ordinary": 40,
+        "intensive": 40,
+        "no_charge": 40
+      },
+      "shifted": 0
+    },
+    "test": {
+      "count": 180,
+      "sizes": {
+        "80": 60,
+        "160": 60,
+        "320": 60
+      },
+      "profiles": {
+        "ordinary": 60,
+        "intensive": 60,
+        "no_charge": 60
+      },
+      "shifted": 54
+    }
+  },
+  "configuration_sha256": "63693ee872c216723ae80ae237aed5370ea0ec288ab4a4f88bdba6231f96e0dd",
+  "unchanged_training_id_definition": "Declared seed namespaces and generator function used at initial launch. Fresh rows contain descriptors only."
+}
