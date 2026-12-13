@@ -262,7 +262,7 @@ def learning_curves(root,output):
     plt.close(fig)
 
 
-def figures(output,summary):
+def figures(output,summary,raw,anytime):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -280,6 +280,27 @@ def figures(output,summary):
     if valid:
         axes[-1].legend(frameon=False,fontsize=8)
     fig.savefig(output/'native_anytime.pdf',metadata={'CreationDate':None,'ModDate':None})
+    plt.close(fig)
+
+    reserved = {(r['id'],r['seed'],r['arm']) for r in raw if r['split']=='evaluation' and r['size']>=80}
+    fit = [r for r in anytime if (r['id'],r['seed'],r['arm']) in reserved and r['cut_s']==300]
+    counts = defaultdict(int)
+    for row in raw:
+        if (row['id'],row['seed'],row['arm']) in reserved:
+            counts[row['size'],row['arm']] += 1
+    fig,axes = plt.subplots(1,3,figsize=(10,3.4),sharey=True,layout='constrained')
+    for ax,size in zip(axes,(80,160,320),strict=True):
+        for n,arm in sorted(counts):
+            if n!=size:
+                continue
+            times = sorted(r['time_to_target_s'] for r in fit if r['size']==size and r['arm']==arm and r['time_to_target_s'] is not None)
+            heights = np.arange(1,len(times)+1)/counts[size,arm]
+            ax.step([0.,*times,300.],[0.,*heights,(heights[-1] if len(heights) else 0.)],where='post',label=arm)
+        ax.set(xlabel='Budget (s)',title=f'{size} customers',ylim=(0,1.02))
+        ax.grid(alpha=.22)
+    axes[0].set_ylabel('Fraction within 1% of reviewed upper bound')
+    axes[-1].legend(frameon=False,fontsize=8)
+    fig.savefig(output/'native_time_to_target.pdf',metadata={'CreationDate':None,'ModDate':None})
     plt.close(fig)
 
 
@@ -313,7 +334,8 @@ def analyze(args):
         stratified['shifted'] = contrasts(rows,lambda r:r['cut_s']==primary and r['shifted'],controls,spec['bootstrap_samples'])
     write_table(args.output/'trials.csv',rows)
     write_table(args.output/'summary.csv',summary)
-    write_table(args.output/'anytime.csv',anytime_metrics(data,refs))
+    anytime = anytime_metrics(data,refs)
+    write_table(args.output/'anytime.csv',anytime)
     write_json(args.output/'primary.json',dict(registered_primary_s=primary,trajectory_records=len(data),
                                               execution_errors=errors,paired=paired,stratified_descriptive=stratified))
     if native:
@@ -321,7 +343,7 @@ def analyze(args):
                      and r['objective_h'] < refs[r['id']]-.005]
         write_json(args.output/'published_upper_triggers.json',witnesses)
         write_table(args.output/'published_source_comparisons.csv',source_comparisons(rows,sources))
-        figures(args.output,summary)
+        figures(args.output,summary,data,anytime)
     elif args.population=='fresh':
         learning_curves(args.raw.parent,args.output)
 

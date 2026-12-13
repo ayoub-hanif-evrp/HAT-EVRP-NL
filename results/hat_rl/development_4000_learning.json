@@ -1,0 +1,205 @@
+{
+  "scope": "First two registered full 36-case validation panels, 10 s, independently validated complete solutions",
+  "fits": [
+    {
+      "arm": "G",
+      "fit_seed": 11497,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2054,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "8e7fb98a11dd40b2cab4ae4fe901ee8795e50a61cf0cf39f5c22851af66896a2"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4117,
+        "coverage": 36,
+        "score": -1.0019113675228102,
+        "parameter_sha256": "8c0beff9d73e5e5ef1f4893fc46e33a13301ff024b4e07b28f916253b1de4a46"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": -0.19113675228100843
+    },
+    {
+      "arm": "G",
+      "fit_seed": 1837,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2061,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "dd5d6ef00f8ba1ce3004be68a97a25258015c80393eac9d82da298520fc2802d"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4117,
+        "coverage": 36,
+        "score": -1.0005209267356385,
+        "parameter_sha256": "9024e3824d8253f77b732a4bda59894399f2d618f5e78c4e8c9317e642ca7b57"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": -0.05209267356385986
+    },
+    {
+      "arm": "G",
+      "fit_seed": 6173,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2055,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "00de0a996d4dd003115e7c0b2b4aa6f123e07abf348bbd07511dcc8a4969de40"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4109,
+        "coverage": 36,
+        "score": -1.0000355648263157,
+        "parameter_sha256": "475ac2fe774d83ffcc51639447323c4c0560768f4284bd51e50b7103917d4f75"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": -0.003556482631576044
+    },
+    {
+      "arm": "M",
+      "fit_seed": 11497,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2050,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "73024131af4c75eaaa32fde2fc32a52d1afac8cf3e08883b1069438fab3fa953"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4102,
+        "coverage": 36,
+        "score": -1.004103995359186,
+        "parameter_sha256": "401a6782493c7e84e823dfd9250fb9ab952e7fc0364cec8e9d22c693046e6de7"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": -0.4103995359186049
+    },
+    {
+      "arm": "M",
+      "fit_seed": 1837,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2058,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "289591e1bc50856bf864fe271e28257dcd6bb02c8b778aa751782fd249e1f7cb"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4117,
+        "coverage": 36,
+        "score": -1.001287948761953,
+        "parameter_sha256": "c08a270f8ed60e0beca1faea7092b29126ed1b9faaf70b1522490f4d518a1599"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": -0.12879487619530386
+    },
+    {
+      "arm": "M",
+      "fit_seed": 6173,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2054,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "382ab05205fd146a0a8a19ff048c2720d7494c790753405fdf42a506ac133c19"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4111,
+        "coverage": 36,
+        "score": -1.0001384502476454,
+        "parameter_sha256": "20e699451c933d4102a3dfad15a06b56b59d3a6f530cd6ed4ef0706473a654e3"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": -0.013845024764528337
+    },
+    {
+      "arm": "R",
+      "fit_seed": 11497,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2058,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "1eec43df25b4c88f8f4a5e8abc160face6d7b345dc84e324d8f14114f62ed21b"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4115,
+        "coverage": 36,
+        "score": -0.9994308053194761,
+        "parameter_sha256": "8b7632281486e24c6f68a1871dfae9d43baebfb73188a674934e822fb4d6ae65"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": 0.05691946805238524
+    },
+    {
+      "arm": "R",
+      "fit_seed": 1837,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2057,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "e62616207ab5034e4b65297c3c3a3e2ece67d973bec707d182c8519e1b3dc215"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4112,
+        "coverage": 36,
+        "score": -0.9963917401385283,
+        "parameter_sha256": "e28e26c8b5703810b4ee0391f73e300a0967e0db921a48d42cce0097bc525718"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": 0.3608259861471751
+    },
+    {
+      "arm": "R",
+      "fit_seed": 6173,
+      "before": {
+        "kind": "checkpoint",
+        "decisions": 2054,
+        "coverage": 36,
+        "score": -1.0,
+        "parameter_sha256": "5b316b46de616f0374cacb50bd96dcdd562d3eb349cf65bfafaccc4a6defe9e8"
+      },
+      "after": {
+        "kind": "checkpoint",
+        "decisions": 4107,
+        "coverage": 36,
+        "score": -1.00266594618059,
+        "parameter_sha256": "7f52dcd65f5311cb3dfb04565bbdad69cf0710d58c625cb660560b72f464d377"
+      },
+      "paired_development_cases": 36,
+      "saving_pct": -0.26659461805901113
+    }
+  ],
+  "pooled": {
+    "G": {
+      "cases": 36,
+      "mean_saving_pct": -0.08226196949214812,
+      "wins": 17,
+      "losses": 18
+    },
+    "M": {
+      "cases": 36,
+      "mean_saving_pct": -0.18434647895947903,
+      "wins": 17,
+      "losses": 19
+    },
+    "R": {
+      "cases": 36,
+      "mean_saving_pct": 0.05038361204684973,
+      "wins": 16,
+      "losses": 20
+    }
+  }
+}
