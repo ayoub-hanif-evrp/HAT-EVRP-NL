@@ -22,4 +22,4 @@ py -3.12 -m venv .venv
 - [Frozen 120-instance registry and published references](results/montoya_search/registry.jsonl)
 - [Benchmark tables](results/montoya_search/analysis/by_size.csv), [convergence curves](results/montoya_search/analysis/convergence.pdf), [validated schedules](results/montoya_search/analysis/best_solutions.jsonl) and [experiment manifest](results/montoya_search/manifest.json)
 - [Independent simulator](rf_nco/validate.py) and [continuous charging engine](rf_nco/frontier.py)
-- [HAT-RL campaign and reproduction](docs/hat_rl_report.md) and [verified historical recovery receipt](results/hat_rl/cleanup_receipt.json)
+- [HAT-RL campaign and reproduction](docs/hat_rl_report.md), [final confirmation results](docs/hat_rl_results.md), [manuscript draft](paper/hat_rl_research.md) and [verified historical recovery receipt](results/hat_rl/cleanup_receipt.json)

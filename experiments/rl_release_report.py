@@ -64,7 +64,8 @@ def final_report(root,output):
         observed = sum(len(r.get('checkpoints',r.get('cuts_s',()))) for r in raw[kind])
         report.extend(['',f'## {kind.title()} results','',f'{len(raw[kind])} trajectories. {coverage} of {observed} checkpoints returned independently validated covers. '
                         f"The raw journal contains {len(measurements['execution_errors'])} execution errors.",'',
-                        f'Primary cutoff is {cut} seconds. Native contrasts use the reserved large cases.', '',
+                        f'Primary cutoff is {cut} seconds. ' + ('Native contrasts use the reserved large cases.' if kind=='native' else
+                                                             'Fresh contrasts use all 180 independent generated cases.'), '',
                         '| R compared with | Paired covers | Instances | Mean saving (%) | 95% interval (%) | Holm p |',
                         '|---|---:|---:|---:|---:|---:|'])
         for row in measurements['paired']:
@@ -78,6 +79,16 @@ def final_report(root,output):
                     report.append(f"| {row['size']} | {row['arm']} | {row['feasible']}/{row['trajectories']} | "
                                   f"{optional(row['mean_published_gap_pct'])} | {optional(row['mean_best_seed_published_gap_pct'])} |")
             report.extend(['','The best-of-seeds column uses the combined budgets of the independent trajectories. The 300-second small rows cover the registered subset.'])
+    timing = root/'serial-analysis'/'paired_contention.csv'
+    if timing.exists():
+        report.extend(['','## Serial timing sensitivity','',
+                       'Twelve reserved large cases were replayed with one worker, one seed and a 60-second cutoff. '
+                       'The paired parallel observations are the 60-second checkpoints on the same instances and seeds.','',
+                       '| Arm | Common cases | Serial objective saving (%) | Serial median exact requests | Parallel median exact requests |',
+                       '|---|---:|---:|---:|---:|'])
+        for row in summary(timing):
+            report.append(f"| {row['arm']} | {row['joint_covers']} | {optional(row['serial_objective_saving_pct'])} | "
+                          f"{optional(row['serial_median_exact_requests'],'.1f')} | {optional(row['parallel_median_exact_requests'],'.1f')} |")
     shared = frozen['strongest_shared']
     native = primary['native']
     fresh = primary['fresh']
@@ -94,8 +105,13 @@ def final_report(root,output):
                    '[Serial timing](../results/hat_rl/serial-timing.jsonl) · [Frozen model manifest](../results/hat_rl/frozen.json) · '
                    '[Archive recovery](../results/hat_rl/cleanup_receipt.json)'])
     output.write_bytes(('\n'.join(report)+'\n').encode('utf-8'))
-    manifest = {p.name:sha256(p.read_bytes()).hexdigest() for p in (root/'native.jsonl',root/'fresh.jsonl',root/'serial-timing.jsonl',root/'frozen.json')}
-    (root/'release_manifest.json').write_bytes((json.dumps(dict(results=manifest,weights=weights),indent=2)+'\n').encode('utf-8'))
+    paths = {root/f'{name}.jsonl' for name in ('native','fresh','serial-timing','development','development_extension')}
+    paths.update(root/name for name in ('frozen.json','campaign.jsonl','seed_registry.jsonl','cleanup_receipt.json','physical_replay.json'))
+    paths.update(root.glob('*-analysis/*'))
+    paths.update(root.glob('fits/*/training.jsonl'))
+    manifest = {p.relative_to(root).as_posix():sha256(p.read_bytes()).hexdigest() for p in sorted(paths) if p.is_file()}
+    (root/'release_manifest.json').write_bytes((json.dumps(dict(results=manifest,weights=weights,
+                                                                protocol_sha256=sha256(CONFIG.read_bytes()).hexdigest()),indent=2)+'\n').encode('utf-8'))
 
 
 if __name__=='__main__':

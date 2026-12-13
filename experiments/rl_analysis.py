@@ -262,6 +262,24 @@ def learning_curves(root,output):
     plt.close(fig)
 
 
+def contention_table(serial,parallel):
+    larger = {(r['id'],r['seed'],r['arm']):r for r in parallel if r['cut_s']==60}
+    arms = defaultdict(list)
+    for row in serial:
+        key = row['id'],row['seed'],row['arm']
+        match = larger.get(key)
+        if row['cut_s']==60 and match is not None:
+            arms[row['arm']].append((row,match))
+    report = []
+    for arm,rows in sorted(arms.items()):
+        feasible = [(r,p) for r,p in rows if r['objective_h'] is not None and p['objective_h'] is not None]
+        report.append(dict(arm=arm,paired_cases=len(rows),joint_covers=len(feasible),
+                           serial_objective_saving_pct=mean(100*(p['objective_h']-r['objective_h'])/p['objective_h'] for r,p in feasible) if feasible else None,
+                           serial_median_exact_requests=median(r['oracle_solver_executions']+r['continuous_calls'] for r,_ in rows),
+                           parallel_median_exact_requests=median(p['oracle_solver_executions']+p['continuous_calls'] for _,p in rows)))
+    return report
+
+
 def figures(output,summary,raw,anytime):
     import matplotlib
     matplotlib.use('Agg')
@@ -321,7 +339,8 @@ def analyze(args):
     paired = contrasts(rows,lambda r:r['cut_s']==primary and (not native or r['size']>=80 and r['split']=='evaluation'),
                        controls,spec['bootstrap_samples'])
     errors = [r for r in data if 'error' in r]
-    total_expected = {'native':1260,'fresh':spec['generator']['test_count']*len(spec['fit_seeds'])*4}.get(args.population)
+    total_expected = {'native':1260,'fresh':spec['generator']['test_count']*len(spec['fit_seeds'])*4,
+                      'serial-timing':60}.get(args.population)
     if total_expected is not None and len(data)!=total_expected:
         raise ValueError(f'Incomplete registered trajectory matrix: {len(data)}/{total_expected}')
     stratified = {}
@@ -346,6 +365,9 @@ def analyze(args):
         figures(args.output,summary,data,anytime)
     elif args.population=='fresh':
         learning_curves(args.raw.parent,args.output)
+    elif args.population=='serial-timing':
+        parallel = flatten(read_lines(args.raw.parent/'native.jsonl'),refs)
+        write_table(args.output/'paired_contention.csv',contention_table(rows,parallel))
 
 
 if __name__=='__main__':
@@ -356,7 +378,7 @@ if __name__=='__main__':
     f.add_argument('--selectors',type=Path,required=True)
     f.add_argument('--output',type=Path,required=True)
     a = modes.add_parser('analyze')
-    a.add_argument('population',choices=('development','native','fresh'))
+    a.add_argument('population',choices=('development','native','fresh','serial-timing'))
     a.add_argument('--raw',type=Path,required=True)
     a.add_argument('--freeze',type=Path,required=True)
     a.add_argument('--output',type=Path,required=True)

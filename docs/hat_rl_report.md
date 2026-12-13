@@ -41,6 +41,16 @@ On the 48 reserved large instances, R averaged 0.277% higher cost than B0 at 300
 
 R reproduced the previously archived 28.5623052073-hour result on `tc1c80s12cf2`. The fresh B0 rerun found 39.6764198221 hours on `tc0c80s12ct1` against the reviewed 39.72 hours. Both B0 and B2 found 29.8732688357 hours on `tc1c80s8ct2` against 29.88 hours. Both improvements over the reviewed uppers belong to classical runs. The Nafstad companion's 38.97 hours on `tc0c80s12ct1` is its dual bound. [Physical witnesses](../results/hat_rl/native_bound_witnesses.jsonl) · [Wang et al., Appendix](https://chairelogistique.hec.ca/wp-content/uploads/2024/01/HEVRP.pdf#page=48) · [Taverna, Table A.1](https://tesidottorato.depositolegale.it/bitstream/20.500.14242/300931/1/Tesi_Francesco_Taverna_finale.pdf#page=105) · [Nafstad et al., Table 15](https://publications.polymtl.ca/64567/2/2025_Nafstad_Branchpriceandcut_electric_vehicle_routing_problem_supp.pdf#page=20)
 
+## Fresh confirmation
+
+All 2,160 fresh trajectories returned validated covers at 10 and 60 seconds. The 60-second paired savings for full-return PPO were −0.029% against geography (95% interval −0.132% to +0.075%), +0.074% against resource-blind PPO (−0.036% to +0.185%), and +0.023% against myopic PPO (−0.073% to +0.122%). None met the adjusted superiority criterion. The profile and geometry-shift effects are included in the raw analysis. [Fresh primary contrasts](../results/hat_rl/fresh-analysis/primary.json) · [Learning curves](../results/hat_rl/fresh-analysis/validation_learning.pdf)
+
+## Serial timing and final verification
+
+The 60 serial runs covered 12 reserved large instances, five arms and one paired seed. Their 60-second results kept R behind B0 in the point estimate by 0.481%, with a descriptive 95% saving interval of −1.118% to +0.158%. R remained close to B2. Median exact pricing volume increased under serial execution across all arms. The reported serial/parallel comparisons use common cases and seeds. [Serial contrasts](../results/hat_rl/serial-analysis/primary.json) · [Matched contention results](../results/hat_rl/serial-analysis/paired_contention.csv)
+
+The native, fresh and timing matrices contained 3,480 trajectories and 9,192 registered checkpoints. Independent replay validated every saved schedule at 9,190 checkpoints. The two remaining checkpoints had no one-second incumbent. Separate analysis runs reproduced eight native and six fresh files byte for byte. All 40 regression tests passed. The timed development, confirmation and serial journals account for 159.01 aggregate solver-worker hours. The nine fits used an additional 64.02 hours of environment, checkpoint validation and optimizer work. [Independent replay](../results/hat_rl/physical_replay.json) · [Results tables](hat_rl_results.md) · [Release manifest](../results/hat_rl/release_manifest.json)
+
 ## Reproduction
 
 Run from the repository with Python 3.12, the `optimization` extra and PyTorch. Set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to `1`. Use a fresh output path. The benchmark accepts `--baseline` for a detached checkout at the pinned commit. Native and fresh evaluation require checkpoint hashes and a frozen analytical selector.
@@ -51,6 +61,8 @@ py -3.12 -m experiments.rl_train --all-fits --output replay/fits
 py -3.12 -m experiments.rl_benchmark dev-screen --workers 4 --output replay/development-selectors.jsonl
 py -3.12 -m experiments.rl_diagnostics --output replay/development-replay.jsonl
 py -3.12 -m experiments.rl_campaign --results replay
+py -3.12 -m experiments.rl_analysis analyze serial-timing --raw replay/serial-timing.jsonl --freeze replay/frozen.json --output replay/serial-analysis
+py -3.12 -m experiments.rl_verify --results replay --output replay/physical_replay.json
 py -3.12 -m experiments.rl_release_report --results replay --output replay/final_report.md
 py -3.12 -m experiments.rl_solve dataset/montoya-et-al-2017/tc0c80s8ct0.xml --checkpoint replay/weights-initial/R-0.pt --seconds 60
 ```

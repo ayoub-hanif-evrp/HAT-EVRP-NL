@@ -1,0 +1,30 @@
+{
+  "native": {
+    "trajectories": 1260,
+    "instances": 120,
+    "errors": 0,
+    "checkpoints": {
+      "FEASIBLE": 4750,
+      "NO_VALIDATED_COVER": 2
+    },
+    "raw_sha256": "ddef680180481039574c0fae48facd50b988a14d698a2d36599d37e984e35051"
+  },
+  "fresh": {
+    "trajectories": 2160,
+    "instances": 180,
+    "errors": 0,
+    "checkpoints": {
+      "FEASIBLE": 4320
+    },
+    "raw_sha256": "f59a4a49106d20ef9e2e96c04edcde4aaed6420525497c51cee2dac500142da2"
+  },
+  "serial-timing": {
+    "trajectories": 60,
+    "instances": 12,
+    "errors": 0,
+    "checkpoints": {
+      "FEASIBLE": 120
+    },
+    "raw_sha256": "c46391a1738bdad7c92c61a64c136621ddef3b3f6da4b8853f549af6e4a13f6f"
+  }
+}

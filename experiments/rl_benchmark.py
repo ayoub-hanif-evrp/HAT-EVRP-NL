@@ -138,8 +138,7 @@ def shared(i,seed,cuts,arm,model):
                                     'first_decision_h':session.first_cost}
 
 
-def check_checkpoints(i,result):
-    wh = None
+def check_checkpoints(i,result,*,wh=None):
     for record in result['checkpoints']:
         if record['status']!='FEASIBLE':
             continue

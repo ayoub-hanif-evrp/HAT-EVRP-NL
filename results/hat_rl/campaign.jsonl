@@ -4,3 +4,5 @@
 {"stage":"extension_comparison","initial":{"control":"B2","pairs":72,"joint":72,"only_r":0,"only_control":0,"neither":0,"instances":36,"gain_pct":0.005861196514402172,"ci95_low":-0.2125597484968673,"ci95_high":0.2188765713659585,"one_sided_p":0.48825117488251174,"wins":15,"ties":1,"losses":20,"fit_effects":{"30307":-0.18938758996578803,"50707":0.20110998299459237},"holm_p":0.48825117488251174},"extension":{"control":"B2","pairs":72,"joint":72,"only_r":0,"only_control":0,"neither":0,"instances":36,"gain_pct":-0.11795789162179612,"ci95_low":-0.36371442261239917,"ci95_high":0.12230399691572022,"one_sided_p":0.7876212378762124,"wins":18,"ties":3,"losses":15,"fit_effects":{"30307":-0.27281080779647443,"50707":0.03689502455288217},"holm_p":0.7876212378762124},"inference_set":"initial"}
 {"stage":"frozen_primary","strongest_shared":"B2"}
 {"stage":"native_complete","trajectories":1260}
+{"stage":"fresh_complete","trajectories":2160}
+{"stage":"serial-timing_complete","trajectories":60}
