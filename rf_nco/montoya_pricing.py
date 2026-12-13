@@ -26,7 +26,8 @@ class Route:
 
 
 class MontoyaPricing:
-    def __init__(self, instance, *, resource=True, prepared=True, endpoint_access=True, strict_status=False):
+    def __init__(self, instance, *, resource=True, prepared=True, endpoint_access=True,
+                 strict_status=False, energy_screen=None):
         if instance.mode != 'montoya' or instance.euclidean is None:
             raise ValueError('Expected the original symmetric Montoya model')
         self.i = instance
@@ -34,6 +35,7 @@ class MontoyaPricing:
         self.prepared = prepared
         self.endpoint_access = endpoint_access
         self.strict_status = strict_status
+        self.energy_screen = strict_status if energy_screen is None else energy_screen
         self.matrix = instance.travel_h
         self.service = tuple(node.service_h for node in instance.nodes)
         self.rate = instance.euclidean.energy_kwh_per_km * instance.euclidean.speed_kmph
@@ -198,6 +200,9 @@ class MontoyaPricing:
         checked=validate_route(self.i,stops,order=order)
         return Route(order,fsum((checked.travel_h,checked.charge_h)),stops)
 
+    def make_reference(self):
+        return FixedOrderReference(self.i, prepared=self.prepared, cache_misses=not self.strict_status)
+
     def price(self, order, deadline, *, recover=False):
         if perf_counter() >= deadline:
             self.counts['expired_requests'] += 1
@@ -219,7 +224,7 @@ class MontoyaPricing:
                 self.remember(order,value)
                 return value
         if self.reference is None:
-            self.reference = FixedOrderReference(self.i,prepared=self.prepared,cache_misses=not self.strict_status)
+            self.reference = self.make_reference()
         status = self.reference.solve(order, deadline=deadline)
         if status.status in (Status.ERROR, Status.UNKNOWN) and recover and perf_counter() < deadline:
             if self.frontier is None:

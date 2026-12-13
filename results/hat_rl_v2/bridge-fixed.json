@@ -1,0 +1,253 @@
+{
+  "baseline": "e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f",
+  "records": [
+    {
+      "id": "tc0c10s3cf1",
+      "fingerprint": "77ca4a92467a64dabea70ce952d12846a41418d525a28201cd85d5ef10c13ba3",
+      "seed": 45091,
+      "fixed_trials": 3,
+      "exact_replay": true,
+      "matches": {
+        "validated_objectives_h": true,
+        "pool_columns": true,
+        "pool_sha256": true,
+        "rng_sha256": true,
+        "counts": true,
+        "common_pricing_counters": true
+      },
+      "pinned": {
+        "validated_objectives_h": [
+          37.243265832485434,
+          28.35810996131769,
+          21.78720995814091,
+          20.649073297033517,
+          19.75311907467437
+        ],
+        "pool_columns": 39,
+        "pool_sha256": "b0e600b180063958ac324cbecabed6de4cc4543900c57aaa6ec59de5e7a432ec",
+        "rng_sha256": "21ab8785930d4b27244abb79458f28b711b7a2172b9dc3cfb5707de63539cfd4",
+        "counts": {
+          "savings_starts": 1,
+          "splits": 3,
+          "local_candidates": 2076,
+          "local_moves": 7
+        },
+        "pricing": {
+          "constructive_prices": 75,
+          "pricing_requests": 57,
+          "feasible": 26,
+          "gap_bounds": 760,
+          "direct_prices": 12,
+          "pricing_hits": 19,
+          "oracle_requests": 26,
+          "oracle_cache_hits": 0,
+          "oracle_solver_executions": 26,
+          "oracle_cheap_exact_checks": 26,
+          "oracle_cheap_exact_bypasses": 0,
+          "oracle_cheap_duration_rejections": 0
+        }
+      },
+      "bridge": {
+        "validated_objectives_h": [
+          37.243265832485434,
+          28.35810996131769,
+          21.78720995814091,
+          20.649073297033517,
+          19.75311907467437
+        ],
+        "pool_columns": 39,
+        "pool_sha256": "b0e600b180063958ac324cbecabed6de4cc4543900c57aaa6ec59de5e7a432ec",
+        "rng_sha256": "21ab8785930d4b27244abb79458f28b711b7a2172b9dc3cfb5707de63539cfd4",
+        "counts": {
+          "savings_starts": 1,
+          "splits": 3,
+          "local_candidates": 2076,
+          "local_moves": 7
+        },
+        "pricing": {
+          "constructive_prices": 75,
+          "pricing_requests": 57,
+          "feasible": 26,
+          "feasible_prices": 57,
+          "gap_bounds": 760,
+          "direct_prices": 12,
+          "pricing_hits": 19,
+          "oracle_requests": 26,
+          "oracle_cache_hits": 0,
+          "oracle_solver_executions": 26,
+          "oracle_cheap_exact_checks": 26,
+          "oracle_cheap_exact_bypasses": 0,
+          "oracle_cheap_duration_rejections": 0
+        }
+      }
+    },
+    {
+      "id": "tc0c20s3cf2",
+      "fingerprint": "bb97c36a9d9d407834070ab0525acdfd1813105808bcdfd6529f43130c5e97d5",
+      "seed": 45091,
+      "fixed_trials": 3,
+      "exact_replay": true,
+      "matches": {
+        "validated_objectives_h": true,
+        "pool_columns": true,
+        "pool_sha256": true,
+        "rng_sha256": true,
+        "counts": true,
+        "common_pricing_counters": true
+      },
+      "pinned": {
+        "validated_objectives_h": [
+          81.75715639075602,
+          46.022386172024184,
+          43.092593559682356,
+          30.43230585010823,
+          29.180646664924524,
+          29.031230624331137,
+          27.632630491273677
+        ],
+        "pool_columns": 193,
+        "pool_sha256": "f1febb5397c8d2c5bf14d6a179dd627bd6bd5922fd5180be1072043b2913e747",
+        "rng_sha256": "4a1ff708505bfde00f3378cb7d4ec05dc495973c53bb5910e396716a5cd6af70",
+        "counts": {
+          "savings_starts": 1,
+          "splits": 3,
+          "local_candidates": 12952,
+          "local_moves": 12
+        },
+        "pricing": {
+          "constructive_prices": 211,
+          "pricing_requests": 1043,
+          "feasible": 247,
+          "gap_bounds": 4338,
+          "unknown": 214,
+          "direct_prices": 22,
+          "pricing_hits": 560,
+          "oracle_requests": 461,
+          "oracle_cache_hits": 0,
+          "oracle_solver_executions": 461,
+          "oracle_cheap_exact_checks": 461,
+          "oracle_cheap_exact_bypasses": 0,
+          "oracle_cheap_duration_rejections": 0
+        }
+      },
+      "bridge": {
+        "validated_objectives_h": [
+          81.75715639075602,
+          46.022386172024184,
+          43.092593559682356,
+          30.43230585010823,
+          29.180646664924524,
+          29.031230624331137,
+          27.632630491273677
+        ],
+        "pool_columns": 193,
+        "pool_sha256": "f1febb5397c8d2c5bf14d6a179dd627bd6bd5922fd5180be1072043b2913e747",
+        "rng_sha256": "4a1ff708505bfde00f3378cb7d4ec05dc495973c53bb5910e396716a5cd6af70",
+        "counts": {
+          "savings_starts": 1,
+          "splits": 3,
+          "local_candidates": 12952,
+          "local_moves": 12
+        },
+        "pricing": {
+          "constructive_prices": 211,
+          "pricing_requests": 1043,
+          "feasible": 247,
+          "feasible_prices": 583,
+          "gap_bounds": 4338,
+          "unknown": 214,
+          "direct_prices": 22,
+          "pricing_hits": 560,
+          "oracle_requests": 461,
+          "oracle_cache_hits": 0,
+          "oracle_solver_executions": 461,
+          "oracle_cheap_exact_checks": 461,
+          "oracle_cheap_exact_bypasses": 0,
+          "oracle_cheap_duration_rejections": 0
+        }
+      }
+    },
+    {
+      "id": "tc0c40s8cf4",
+      "fingerprint": "bd4589345ad0bad3cc92a2d0a01547a525c26dedd61ebb0ae98a6d1a62e84b8a",
+      "seed": 45091,
+      "fixed_trials": 3,
+      "exact_replay": true,
+      "matches": {
+        "validated_objectives_h": true,
+        "pool_columns": true,
+        "pool_sha256": true,
+        "rng_sha256": true,
+        "counts": true,
+        "common_pricing_counters": true
+      },
+      "pinned": {
+        "validated_objectives_h": [
+          119.32494577884553,
+          42.51638673259486,
+          39.22414849751787,
+          34.714447472271814,
+          30.220127957609698
+        ],
+        "pool_columns": 312,
+        "pool_sha256": "6bc602d8a6912d3fb8b864f3b72ce88b824f77af5dc112abec895b0adc7310b7",
+        "rng_sha256": "fb45596ce20f851c656c58046dbeb7ed6a8c88e0d906c2463c17c3e6c98834e8",
+        "counts": {
+          "savings_starts": 1,
+          "splits": 3,
+          "local_candidates": 34787,
+          "local_moves": 12
+        },
+        "pricing": {
+          "constructive_prices": 411,
+          "pricing_requests": 349,
+          "feasible": 237,
+          "gap_bounds": 9431,
+          "unknown": 35,
+          "direct_prices": 47,
+          "pricing_hits": 30,
+          "oracle_requests": 272,
+          "oracle_cache_hits": 0,
+          "oracle_solver_executions": 272,
+          "oracle_cheap_exact_checks": 272,
+          "oracle_cheap_exact_bypasses": 0,
+          "oracle_cheap_duration_rejections": 0
+        }
+      },
+      "bridge": {
+        "validated_objectives_h": [
+          119.32494577884553,
+          42.51638673259486,
+          39.22414849751787,
+          34.714447472271814,
+          30.220127957609698
+        ],
+        "pool_columns": 312,
+        "pool_sha256": "6bc602d8a6912d3fb8b864f3b72ce88b824f77af5dc112abec895b0adc7310b7",
+        "rng_sha256": "fb45596ce20f851c656c58046dbeb7ed6a8c88e0d906c2463c17c3e6c98834e8",
+        "counts": {
+          "savings_starts": 1,
+          "splits": 3,
+          "local_candidates": 34787,
+          "local_moves": 12
+        },
+        "pricing": {
+          "constructive_prices": 411,
+          "pricing_requests": 349,
+          "feasible": 237,
+          "feasible_prices": 310,
+          "gap_bounds": 9431,
+          "unknown": 35,
+          "direct_prices": 47,
+          "pricing_hits": 30,
+          "oracle_requests": 272,
+          "oracle_cache_hits": 0,
+          "oracle_solver_executions": 272,
+          "oracle_cheap_exact_checks": 272,
+          "oracle_cheap_exact_bypasses": 0,
+          "oracle_cheap_duration_rejections": 0
+        }
+      }
+    }
+  ]
+}

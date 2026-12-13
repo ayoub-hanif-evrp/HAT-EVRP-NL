@@ -1,0 +1,47 @@
+{
+  "mode": "smoke",
+  "population": "replay_development",
+  "job_count": 3,
+  "settings": {
+    "draws": 3,
+    "sample_s": [
+      5
+    ],
+    "search_seeds": [
+      180211
+    ],
+    "branch_s": 1.0,
+    "workers": 1
+  },
+  "menu": [
+    "continue_b0",
+    "assemble",
+    "region_geo",
+    "region_resource",
+    "region_v1_greedy",
+    "region_v1_sample",
+    "region_random",
+    "region_extended",
+    "destroy",
+    "relocate",
+    "chain_greedy",
+    "chain_random",
+    "dual"
+  ],
+  "registry_sha256": "713e74ee698d195e1fe3b0f137bbf040f93b3a5b18f3970b9503b6b6dcd27c0a",
+  "source_files": {
+    "experiments/rl_v2_replay.py": "3607031d64836b7ce3ac3eeb6fdc1fe3ff0f563b967f46fb1238f3b347d0be9c",
+    "configs/hat_rl_v2.json": "f9c64e03332dcc93e2258fdee0fe0f69cbee8b4b71c7baca97bfcac4f4c3e917",
+    "configs/hat_rl_v2_replay.json": "b8daa1950de61dabcd04b6de4c642529adb28857add78defd372daed64904a9b",
+    "rf_nco/rl_v2/__init__.py": "53fb406aa79c5f63fb666126345ca798efadfe1e262020427dc6950563bb2fa7",
+    "rf_nco/rl_v2/actions.py": "a0263938f99d78ab5e0285a5f64e826bae50a34d2994b8d5c7a8c25dd3f42e98",
+    "rf_nco/rl_v2/chains.py": "c25d803847aa58194170b2b1a1cfbf2163463a763a71a02e4209fd60e48085ca",
+    "rf_nco/rl_v2/dual.py": "4a12dab3154239ad1a21395fcd0a407e05596cf40c8cca006a0524dceb2b179a",
+    "rf_nco/rl_v2/environment.py": "51db42005965613a692bcd934d563de3018b261d18bfca048468a9fd1e61d644",
+    "rf_nco/rl_v2/features.py": "7a0a450198977e8283fa70873f590dd55feff5e855a4060afa631bcfdc182265",
+    "rf_nco/rl_v2/policy.py": "453e1de85dda79f1d042ccae0253abacb851a85b163d8e630aff270da06493ff",
+    "rf_nco/rl_v2/pricing.py": "c229204f8bc64eb29c61ce6b39245bf523a7826680142e78de7445a7b2551738",
+    "rf_nco/rl_v2/region.py": "6582fce75c2629dd09c3f3013860a1faed8348717d5323e3eddb251a4d276688",
+    "rf_nco/rl_v2/state.py": "79050623d37de9dec99ccc87e6f6c285cf6ae069c5ff798ac12684a45c2ab283"
+  }
+}

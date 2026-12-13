@@ -1,0 +1,27 @@
+{
+  "master_seed": 111511,
+  "fit_seeds": [219703, 223741, 227807],
+  "registered": {
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip": 0.2,
+    "epochs": 3,
+    "minibatch_transitions": 32,
+    "learning_rate": 0.0003,
+    "entropy": 0.005,
+    "value_weight": 0.5,
+    "gradient_norm": 0.5,
+    "target_kl": 0.02
+  },
+  "smoke": {"episodes": 4, "horizons": [4, 5, 6], "rollout_episodes": 2, "worker_hours": 0.1},
+  "pilot": {"episodes": 1400, "horizons": [8, 14, 20, 30], "rollout_episodes": 6, "worker_hours": 4.0},
+  "curriculum": {
+    "full_300_every": 36,
+    "full_60_every": 8,
+    "late_snapshot_every": 12,
+    "long_context_s": 300,
+    "residual_start_s": [60, 150, 240],
+    "residual_budget_s": [8, 20, 45]
+  },
+  "decision_rule": "Smoke is implementation verification. Select the pilot arms on outcome-blind replay and held-out ranking evidence. Reserve all fresh evaluation outcomes until a fit and analysis freeze."
+}

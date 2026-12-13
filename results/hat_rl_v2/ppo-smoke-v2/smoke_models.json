@@ -1,0 +1,11 @@
+{
+  "development_gate_passed": false,
+  "models": {
+    "rl_full": [
+      [
+        "results/hat_rl_v2/ppo-smoke-v2/resume.pt",
+        "67426daa82f521686c5eb1f727940f64de51a657e236a7a4b93fa620938fb204"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "smoke": {"native_ids": ["tc0c80s12cf1", "tc0c160s16cf4", "tc1c320s24cf2"], "fresh": 0,
+            "seeds": [306407], "cuts_s": [1, 6], "workers": 1,
+            "arms": ["B0", "bridge", "analytic", "rl_full"]},
+  "development": {"native_sizes": [80, 160, 320], "fresh": 24, "seeds": [306407, 311449, 317471],
+                  "cuts_s": [1, 10, 60], "workers": 4,
+                  "arms": ["B0", "bridge", "analytic", "alns", "ucb", "random", "untrained", "warm_only",
+                           "rl_full", "rl_myopic", "rl_masked"]},
+  "confirmation": {"native_sizes": [80, 160, 320], "fresh": 90, "fresh_300_per_size": 12,
+                   "seeds": [319499, 323503, 331513], "cuts_s": [1, 10, 60, 300], "workers": 4,
+                   "arms": ["B0", "bridge", "analytic", "alns", "ucb", "random", "warm_only",
+                            "rl_full", "rl_myopic", "rl_masked"]},
+  "selection_seed": 289981,
+  "freeze_rule": "Confirmation requires a pre-outcome manifest with independently verified fit hashes and a passed equal-budget development gate."
+}

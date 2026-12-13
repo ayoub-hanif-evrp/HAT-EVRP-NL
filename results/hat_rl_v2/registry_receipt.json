@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "train": 36,
+    "replay_development": 24,
+    "replay_recheck": 12,
+    "evaluation": 90
+  },
+  "registry_sha256": "713e74ee698d195e1fe3b0f137bbf040f93b3a5b18f3970b9503b6b6dcd27c0a",
+  "bridge_protocol_sha256": "f9c64e03332dcc93e2258fdee0fe0f69cbee8b4b71c7baca97bfcac4f4c3e917",
+  "replay_protocol_sha256": "b8daa1950de61dabcd04b6de4c642529adb28857add78defd372daed64904a9b",
+  "locked": "Evaluation descriptors only. No objective or solver outcome generated."
+}

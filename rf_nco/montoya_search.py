@@ -393,7 +393,7 @@ class MontoyaSearch:
             if key in seen:
                 continue
             seen.add(key)
-            if self.p.strict_status and sum(self.p.energy_lower(order) for order in key)>=cost-EPS:
+            if self.p.energy_screen and sum(self.p.energy_lower(order) for order in key)>=cost-EPS:
                 self.counts['energy_screened']+=1
                 continue
             lower=sum(bound(order) for order in key)-cost

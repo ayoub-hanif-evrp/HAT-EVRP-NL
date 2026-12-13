@@ -1,0 +1,17 @@
+{
+  "smoke": {"draws": 3, "sample_s": [5], "search_seeds": [180211], "branch_s": 1.0, "workers": 1},
+  "development": {"draws": 24, "sample_s": [5, 20, 60, 150], "search_seeds": [180211, 192223], "branch_s": 2.0, "workers": 4},
+  "recheck": {"draws": 12, "sample_s": [20, 60, 150, 240], "search_seeds": [201307, 209307], "branch_s": 2.0, "workers": 4},
+  "train_labels": {"draws": 36, "sample_s": [5, 20, 60, 150], "search_seeds": [210319], "branch_s": 2.0, "workers": 4},
+  "locked_draws": 90,
+  "episode_context_s": 300,
+  "intervention_fraction": 0.45,
+  "return_margin_s": 0.025,
+  "racing_allowable_current_worsening_pct": 0.10,
+  "menu": ["continue_b0", "assemble", "region_geo", "region_resource",
+           "region_v1_greedy", "region_v1_sample", "region_random", "region_extended",
+           "destroy", "relocate", "chain_greedy", "chain_random", "dual"],
+  "independent_label_seed": 162857,
+  "initial_rollout_training_worker_hours": 12,
+  "learning_gate": "The development ranker and paired PPO pilot must improve over equally capable controls before freezing confirmation. No positive claim from inspected smoke results."
+}

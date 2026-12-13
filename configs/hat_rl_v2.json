@@ -1,0 +1,31 @@
+{
+  "spec_sha256": "29d60616fb173bc30b4fb2690d3808ac1967319b90a05b191502f80db2b81511",
+  "reference": "aaf27bd095c6bcfcdebec12b41d2829e70f9ec21",
+  "baseline": "e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f",
+  "bridge": {
+    "development": ["tc0c80s12cf1", "tc0c80s8ct0", "tc1c80s8cf2", "tc2c80s12cf3",
+                    "tc0c160s16cf4", "tc0c160s16ct4", "tc1c160s16ct0", "tc2c160s24cf1",
+                    "tc1c320s24cf2", "tc1c320s38cf2", "tc2c320s24ct4", "tc2c320s38ct4"],
+    "seeds": [45091, 59369, 66821],
+    "shuffle_seed": 54449,
+    "parallel_workers": 4,
+    "cuts_s": [1, 10, 60],
+    "serial_cases": ["tc0c80s12cf1", "tc0c160s16cf4", "tc1c320s24cf2"],
+    "arms": ["A0", "A1", "A2", "A3", "A4", "A5", "A6"],
+    "bootstrap_replicates": 10000,
+    "compatibility_margin_pct": 0.5,
+    "unresolved_retry_request_backoff": 24,
+    "region_interval_trials": 4,
+    "region_budget_s": 0.5
+  },
+  "draw_namespaces": {"train": 2471001, "replay_development": 2521001, "replay_recheck": 2541001, "evaluation": 2611001},
+  "primary": {
+    "sizes": [160, 320],
+    "cut_s": 300,
+    "minimum_mean_relative_saving_pct": 0.5,
+    "important_controls": ["B0", "same_portfolio_analytic", "warm_start_only", "myopic_ppo", "descriptor_masked_ppo"],
+    "resampling_unit": "instance",
+    "comparison": "paired feasibility first, followed by common-cover objective",
+    "status": "targets registered; exact confirmation jobs and candidate will be frozen after development"
+  }
+}

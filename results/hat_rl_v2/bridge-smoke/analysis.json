@@ -1,0 +1,1458 @@
+{
+  "mode": "smoke",
+  "complete": true,
+  "registered": 21,
+  "completed": 21,
+  "errors": [],
+  "completed_worker_hours": 0.025550974027784022,
+  "completed_offline_validation_s": 0.34052289999090135,
+  "coverage_at_cuts": {
+    "1": {
+      "FEASIBLE": 21
+    },
+    "4": {
+      "FEASIBLE": 21
+    }
+  },
+  "paired": {
+    "80": [
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 6.668989082938171,
+        "ci95": [
+          6.668989082938171,
+          6.668989082938171
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 2.265608962337012,
+        "ci95": [
+          2.265608962337012,
+          2.265608962337012
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 2.265608962337012,
+        "ci95": [
+          2.265608962337012,
+          2.265608962337012
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -4.71802467082908,
+        "ci95": [
+          -4.71802467082908,
+          -4.71802467082908
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 5.206098558352558,
+        "ci95": [
+          5.206098558352558,
+          5.206098558352558
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -5.492018451795964,
+        "ci95": [
+          -5.492018451795964,
+          -5.492018451795964
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 5.632232605049746,
+        "ci95": [
+          5.632232605049746,
+          5.632232605049746
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -5.968385986581192,
+        "ci95": [
+          -5.968385986581192,
+          -5.968385986581192
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -3.025102477479831,
+        "ci95": [
+          -3.025102477479831,
+          -3.025102477479831
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -0.2233666420215555,
+        "ci95": [
+          -0.2233666420215555,
+          -0.2233666420215555
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -2.926193112030382,
+        "ci95": [
+          -2.926193112030382,
+          -2.926193112030382
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.09600511241526785,
+        "ci95": [
+          0.09600511241526785,
+          0.09600511241526785
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -2.696802712348308,
+        "ci95": [
+          -2.696802712348308,
+          -2.696802712348308
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.07669038645915657,
+        "ci95": [
+          0.07669038645915657,
+          0.07669038645915657
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -0.6520409597193033,
+        "ci95": [
+          -0.6520409597193033,
+          -0.6520409597193033
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.2137739473444436,
+        "ci95": [
+          0.2137739473444436,
+          0.2137739473444436
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -0.7903139532068939,
+        "ci95": [
+          -0.7903139532068939,
+          -0.7903139532068939
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      }
+    ],
+    "160": [
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 3.5983090507409465,
+        "ci95": [
+          3.5983090507409465,
+          3.5983090507409465
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 3.8925315237936733,
+        "ci95": [
+          3.8925315237936733,
+          3.8925315237936733
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 2.52328484259293,
+        "ci95": [
+          2.52328484259293,
+          2.52328484259293
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -1.1151507795790165,
+        "ci95": [
+          -1.1151507795790165,
+          -1.1151507795790165
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -1.4247037227286166,
+        "ci95": [
+          -1.4247037227286166,
+          -1.4247037227286166
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 2.52328484259293,
+        "ci95": [
+          2.52328484259293,
+          2.52328484259293
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 2.3352939769986083,
+        "ci95": [
+          2.3352939769986083,
+          2.3352939769986083
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -12.90636956232219,
+        "ci95": [
+          -12.90636956232219,
+          -12.90636956232219
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 15.682040199856703,
+        "ci95": [
+          15.682040199856703,
+          15.682040199856703
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      }
+    ],
+    "320": [
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 1,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -1.370301518293256,
+        "ci95": [
+          -1.370301518293256,
+          -1.370301518293256
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 4.523416240812149,
+        "ci95": [
+          4.523416240812149,
+          4.523416240812149
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -0.7083273485579431,
+        "ci95": [
+          -0.7083273485579431,
+          -0.7083273485579431
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.6530257479956822,
+        "ci95": [
+          0.6530257479956822,
+          0.6530257479956822
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -5.479609118153679,
+        "ci95": [
+          -5.479609118153679,
+          -5.479609118153679
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -2.533366150365914,
+        "ci95": [
+          -2.533366150365914,
+          -2.533366150365914
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 1.6059307178003372,
+        "ci95": [
+          1.6059307178003372,
+          1.6059307178003372
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 3.0360247456330476,
+        "ci95": [
+          3.0360247456330476,
+          3.0360247456330476
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 4,
+        "joint_cases": 1,
+        "joint": 1,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -4.045601536761327,
+        "ci95": [
+          -4.045601536761327,
+          -4.045601536761327
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 1
+      }
+    ],
+    "pooled": [
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 3,
+        "losses": 0
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 2.22299636097939,
+        "ci95": [
+          0.0,
+          6.668989082938171
+        ],
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.7552029874456707,
+        "ci95": [
+          0.0,
+          2.265608962337012
+        ],
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.7552029874456707,
+        "ci95": [
+          0.0,
+          2.265608962337012
+        ],
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -1.57267489027636,
+        "ci95": [
+          -4.71802467082908,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 2,
+        "losses": 1
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 1.7353661861175194,
+        "ci95": [
+          0.0,
+          5.206098558352558
+        ],
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -1.8306728172653213,
+        "ci95": [
+          -5.492018451795964,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 2,
+        "losses": 1
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 1.8774108683499156,
+        "ci95": [
+          0.0,
+          5.632232605049746
+        ],
+        "wins": 1,
+        "ties": 2,
+        "losses": 0
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 1,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -1.989461995527064,
+        "ci95": [
+          -5.968385986581192,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 2,
+        "losses": 1
+      },
+      {
+        "treatment": "A1",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -0.26569831501071356,
+        "ci95": [
+          -3.0251024774798316,
+          3.5983090507409465
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 2
+      },
+      {
+        "treatment": "A2",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 2.7308603741947555,
+        "ci95": [
+          -0.2233666420215555,
+          4.523416240812149
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A3",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -0.3704118726651317,
+        "ci95": [
+          -2.9261931120303815,
+          2.52328484259293
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 2
+      },
+      {
+        "treatment": "A3",
+        "control": "A1",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -0.12203997305602214,
+        "ci95": [
+          -1.1151507795790165,
+          0.6530257479956822
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A3",
+        "control": "A2",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -3.2003718510768677,
+        "ci95": [
+          -5.479609118153679,
+          -1.4247037227286166
+        ],
+        "wins": 0,
+        "ties": 0,
+        "losses": 3
+      },
+      {
+        "treatment": "A4",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 0.022203026228724127,
+        "ci95": [
+          -2.533366150365914,
+          2.52328484259293
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A5",
+        "control": "A4",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 1.0963945783598807,
+        "ci95": [
+          -0.6520409597193033,
+          2.3352939769986083
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A6",
+        "control": "A0",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": -3.2188569564482328,
+        "ci95": [
+          -12.90636956232219,
+          3.0360247456330476
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "treatment": "A5",
+        "control": "A6",
+        "cut_s": 4,
+        "joint_cases": 3,
+        "joint": 3,
+        "only_treatment": 0,
+        "only_control": 0,
+        "neither": 0,
+        "saving_pct": 3.6153749032961606,
+        "ci95": [
+          -4.045601536761327,
+          15.682040199856703
+        ],
+        "wins": 1,
+        "ties": 0,
+        "losses": 2
+      }
+    ]
+  },
+  "arm_effort": {
+    "A0": {
+      "successful_runs": 3,
+      "max_overrun_s": 0.007116599997971207,
+      "median_effort": {
+        "constructive_prices": 1487,
+        "pricing_requests": 1132,
+        "pricing_hits": 208,
+        "unknown": 142,
+        "oracle_requests": 869,
+        "oracle_solver_executions": 869,
+        "oracle_cache_hits": 0,
+        "local_moves": 16,
+        "local_candidates": 75023,
+        "assemblies": 3,
+        "regional_assemblies": 2
+      }
+    },
+    "A1": {
+      "successful_runs": 3,
+      "max_overrun_s": 0.010219200019491836,
+      "median_effort": {
+        "constructive_prices": 1487,
+        "pricing_requests": 1091,
+        "pricing_hits": 144,
+        "unknown": 155,
+        "oracle_requests": 871,
+        "oracle_solver_executions": 871,
+        "oracle_cache_hits": 0,
+        "feasible_prices": 932,
+        "unresolved_deferred": 2,
+        "unresolved_retries": 26,
+        "local_moves": 12,
+        "local_candidates": 56919,
+        "assemblies": 4,
+        "regional_assemblies": 2
+      }
+    },
+    "A2": {
+      "successful_runs": 3,
+      "max_overrun_s": 0.02855640000780113,
+      "median_effort": {
+        "constructive_prices": 1487,
+        "pricing_requests": 1426,
+        "pricing_hits": 153,
+        "unknown": 308,
+        "oracle_requests": 1118,
+        "oracle_solver_executions": 1118,
+        "oracle_cache_hits": 0,
+        "feasible_prices": 1081,
+        "local_moves": 14,
+        "local_candidates": 73585,
+        "assemblies": 3,
+        "regional_assemblies": 2
+      }
+    },
+    "A3": {
+      "successful_runs": 3,
+      "max_overrun_s": 0.011292999988654628,
+      "median_effort": {
+        "constructive_prices": 1487,
+        "pricing_requests": 837,
+        "pricing_hits": 81,
+        "unknown": 129,
+        "oracle_requests": 696,
+        "oracle_solver_executions": 696,
+        "oracle_cache_hits": 0,
+        "feasible_prices": 704,
+        "unresolved_deferred": 1,
+        "unresolved_retries": 13,
+        "local_moves": 13,
+        "local_candidates": 63326,
+        "assemblies": 4,
+        "regional_assemblies": 2
+      }
+    },
+    "A4": {
+      "successful_runs": 3,
+      "max_overrun_s": 0.007588400010718033,
+      "median_effort": {
+        "constructive_prices": 1487,
+        "pricing_requests": 806,
+        "pricing_hits": 83,
+        "unknown": 113,
+        "oracle_requests": 663,
+        "oracle_solver_executions": 663,
+        "oracle_cache_hits": 0,
+        "feasible_prices": 680,
+        "local_moves": 12,
+        "local_candidates": 67307,
+        "assemblies": 3,
+        "regional_assemblies": 2
+      }
+    },
+    "A5": {
+      "successful_runs": 3,
+      "max_overrun_s": 0.01192550000268966,
+      "median_effort": {
+        "constructive_prices": 1487,
+        "pricing_requests": 876,
+        "pricing_hits": 125,
+        "unknown": 118,
+        "oracle_requests": 682,
+        "oracle_solver_executions": 682,
+        "oracle_cache_hits": 0,
+        "feasible_prices": 754,
+        "unresolved_deferred": 0,
+        "unresolved_retries": 27,
+        "local_moves": 12,
+        "local_candidates": 56946,
+        "assemblies": 3,
+        "regional_assemblies": 2,
+        "v2_region_attempts": 1,
+        "v2_region_improvements": 1
+      }
+    },
+    "A6": {
+      "successful_runs": 3,
+      "max_overrun_s": 0.013798699976177886,
+      "median_effort": {
+        "constructive_prices": 1487,
+        "pricing_requests": 716,
+        "pricing_hits": 52,
+        "unknown": 74,
+        "oracle_requests": 622,
+        "oracle_solver_executions": 622,
+        "oracle_cache_hits": 0,
+        "local_moves": 9,
+        "local_candidates": 50049,
+        "assemblies": 3,
+        "regional_assemblies": 2
+      }
+    }
+  },
+  "wall_compatibility_equivalence": false
+}

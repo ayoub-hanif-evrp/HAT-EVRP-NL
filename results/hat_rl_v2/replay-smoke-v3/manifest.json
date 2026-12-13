@@ -1,0 +1,49 @@
+{
+  "mode": "smoke",
+  "population": "replay_development",
+  "job_count": 3,
+  "settings": {
+    "draws": 3,
+    "sample_s": [
+      5
+    ],
+    "search_seeds": [
+      180211
+    ],
+    "branch_s": 1.0,
+    "workers": 1
+  },
+  "menu": [
+    "continue_b0",
+    "assemble",
+    "region_geo",
+    "region_resource",
+    "region_v1_greedy",
+    "region_v1_sample",
+    "region_random",
+    "region_extended",
+    "destroy",
+    "relocate",
+    "chain_greedy",
+    "chain_random",
+    "dual"
+  ],
+  "registry_sha256": "713e74ee698d195e1fe3b0f137bbf040f93b3a5b18f3970b9503b6b6dcd27c0a",
+  "source_files": {
+    "experiments/rl_v2_replay.py": "bab0257d0e98a82820e652f8c78431a57b3260fa2964d18acfb2f3cadbb1f1f5",
+    "configs/hat_rl_v2.json": "f9c64e03332dcc93e2258fdee0fe0f69cbee8b4b71c7baca97bfcac4f4c3e917",
+    "configs/hat_rl_v2_replay.json": "b8daa1950de61dabcd04b6de4c642529adb28857add78defd372daed64904a9b",
+    "rf_nco/rl_v2/__init__.py": "53fb406aa79c5f63fb666126345ca798efadfe1e262020427dc6950563bb2fa7",
+    "rf_nco/rl_v2/__main__.py": "74e01047d8b49a315190c9e64bb2c340c98c3a8d07e765de2a87774a89cc84f9",
+    "rf_nco/rl_v2/actions.py": "a4248eddfdad04d39c998ee36b6e7cebcc9f5cc690fde269b909f11d39c5de01",
+    "rf_nco/rl_v2/chains.py": "c25d803847aa58194170b2b1a1cfbf2163463a763a71a02e4209fd60e48085ca",
+    "rf_nco/rl_v2/dual.py": "81a76c2440a6dcd86af1025bde3ce35ada83e43906397d2eaab9da4c3009bebf",
+    "rf_nco/rl_v2/environment.py": "077cbf8b903c4b5333bbe948fc28ba0c3096fa9a20a47f7334f1b75e42914666",
+    "rf_nco/rl_v2/features.py": "7a0a450198977e8283fa70873f590dd55feff5e855a4060afa631bcfdc182265",
+    "rf_nco/rl_v2/master_worker.py": "d705c32ec4afbf24d542022c9c0bb5990a2338e71a13627e3b86ede0f0039bba",
+    "rf_nco/rl_v2/policy.py": "453e1de85dda79f1d042ccae0253abacb851a85b163d8e630aff270da06493ff",
+    "rf_nco/rl_v2/pricing.py": "c229204f8bc64eb29c61ce6b39245bf523a7826680142e78de7445a7b2551738",
+    "rf_nco/rl_v2/region.py": "6582fce75c2629dd09c3f3013860a1faed8348717d5323e3eddb251a4d276688",
+    "rf_nco/rl_v2/state.py": "79050623d37de9dec99ccc87e6f6c285cf6ae069c5ff798ac12684a45c2ab283"
+  }
+}

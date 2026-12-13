@@ -1,0 +1,12 @@
+{
+  "reason": "Development-only follow-up to archived kernel calibration and observed duplicate unresolved evaluations",
+  "sizes": [160, 320],
+  "seeds": [74441, 80473],
+  "arms": ["A0", "A1", "A4", "A7"],
+  "cuts_s": [1, 10, 60],
+  "shuffle_seed": 318211,
+  "workers": 4,
+  "a7_retry_request_backoff": 2048,
+  "target_diagnostics": ["objective at 60 seconds", "validated cover", "unresolved retries", "oracle executions", "local moves"],
+  "selection_rule": "Compare A7 to A1 and A0 on paired development coverage and objective. Select longer retry only if it materially reduces repeated unresolved work without a clear paired loss against A1. Preserve endpoint strengthening. Audit wall compatibility against the unchanged +/-0.5 percentage-point margin."
+}

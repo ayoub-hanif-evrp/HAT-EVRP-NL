@@ -1,0 +1,378 @@
+{
+  "mode": "smoke",
+  "jobs": 3,
+  "registered_jobs": 3,
+  "snapshots": 3,
+  "failures": [
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_geo",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_extended",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_v1_sample",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "continue_b0",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "relocate",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "chain_greedy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_random",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_v1_greedy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "chain_random",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_resource",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "destroy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "dual",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521002",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "assemble",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_resource",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_v1_sample",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "dual",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "continue_b0",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_geo",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_extended",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "chain_greedy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_random",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "chain_random",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_v1_greedy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "assemble",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "relocate",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521001",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "destroy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_extended",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_v1_sample",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_random",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "assemble",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_geo",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "continue_b0",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_v1_greedy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "chain_greedy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "relocate",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "destroy",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "chain_random",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "dual",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    },
+    {
+      "id": "generated-2521003",
+      "seed": 180211,
+      "snapshot": 5,
+      "action": "region_resource",
+      "error": "NameError(\"name 'before_partition' is not defined\")",
+      "counterfactual_advantage_pct": null
+    }
+  ],
+  "arms": {
+    "continue_b0": {
+      "completed": 0
+    },
+    "assemble": {
+      "completed": 0
+    },
+    "region_geo": {
+      "completed": 0
+    },
+    "region_resource": {
+      "completed": 0
+    },
+    "region_v1_greedy": {
+      "completed": 0
+    },
+    "region_v1_sample": {
+      "completed": 0
+    },
+    "region_random": {
+      "completed": 0
+    },
+    "region_extended": {
+      "completed": 0
+    },
+    "destroy": {
+      "completed": 0
+    },
+    "relocate": {
+      "completed": 0
+    },
+    "chain_greedy": {
+      "completed": 0
+    },
+    "chain_random": {
+      "completed": 0
+    },
+    "dual": {
+      "completed": 0
+    }
+  },
+  "sampled_menu_envelope_over_b0": {
+    "instances": 0,
+    "pct": null,
+    "ci95": [
+      null,
+      null
+    ]
+  },
+  "sampled_menu_envelope_over_geography": {
+    "instances": 0,
+    "pct": null,
+    "ci95": [
+      null,
+      null
+    ]
+  },
+  "envelope_interpretation": "Ex-post within-menu maximum. Includes selection noise and all work is charged per tested arm."
+}
