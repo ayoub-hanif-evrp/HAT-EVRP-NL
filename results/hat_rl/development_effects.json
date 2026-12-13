@@ -1,0 +1,840 @@
+{
+  "registered_development_trajectories": 1680,
+  "effects": {
+    "10": [
+      {
+        "control": "B0",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.2236091155920547,
+        "ci95_low": -0.366595228703429,
+        "ci95_high": -0.0834105328360529,
+        "one_sided_p": 0.9986001399860014,
+        "wins": 45,
+        "ties": 2,
+        "losses": 73,
+        "fit_effects": {
+          "30307": -0.15086540542496457,
+          "50707": -0.29635282575914484
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B1",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.04775254852648936,
+        "ci95_low": -0.11444195815304556,
+        "ci95_high": 0.21658387969915452,
+        "one_sided_p": 0.2950704929507049,
+        "wins": 68,
+        "ties": 5,
+        "losses": 47,
+        "fit_effects": {
+          "30307": 0.0800007446031996,
+          "50707": 0.015504352449779109
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B2",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.09238321451474464,
+        "ci95_low": -0.07633456594950883,
+        "ci95_high": 0.26265629127799706,
+        "one_sided_p": 0.1483851614838516,
+        "wins": 60,
+        "ties": 3,
+        "losses": 57,
+        "fit_effects": {
+          "30307": 0.1554105416339529,
+          "50707": 0.029355887395536365
+        },
+        "holm_p": 0.8903109689031097
+      },
+      {
+        "control": "B3b",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.0655835306831318,
+        "ci95_low": -0.12536976850019857,
+        "ci95_high": 0.2504077540890227,
+        "one_sided_p": 0.25707429257074293,
+        "wins": 63,
+        "ties": 4,
+        "losses": 53,
+        "fit_effects": {
+          "30307": 0.11794260200827061,
+          "50707": 0.013224459357992997
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "G",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.025015006463564547,
+        "ci95_low": -0.15682982897966224,
+        "ci95_high": 0.2094201341963914,
+        "one_sided_p": 0.3952604739526047,
+        "wins": 61,
+        "ties": 1,
+        "losses": 58,
+        "fit_effects": {
+          "30307": 0.0790850467653077,
+          "50707": -0.02905503383817859
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "M",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.09620620560694375,
+        "ci95_low": -0.08351778983738864,
+        "ci95_high": 0.27145357558559763,
+        "one_sided_p": 0.1588841115888411,
+        "wins": 71,
+        "ties": 3,
+        "losses": 46,
+        "fit_effects": {
+          "30307": 0.24994379192679214,
+          "50707": -0.057531380712904645
+        },
+        "holm_p": 0.8903109689031097
+      }
+    ],
+    "30": [
+      {
+        "control": "B0",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.33761545215512156,
+        "ci95_low": -0.5051965406755599,
+        "ci95_high": -0.1698201396424296,
+        "one_sided_p": 1.0,
+        "wins": 39,
+        "ties": 3,
+        "losses": 78,
+        "fit_effects": {
+          "30307": -0.3366643996219497,
+          "50707": -0.3385665046882934
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B1",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.04498133773150485,
+        "ci95_low": -0.1978615777412879,
+        "ci95_high": 0.10654261030066403,
+        "one_sided_p": 0.7011298870112989,
+        "wins": 55,
+        "ties": 3,
+        "losses": 62,
+        "fit_effects": {
+          "30307": -0.13216968026063616,
+          "50707": 0.04220700479762648
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B2",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.045478744390754174,
+        "ci95_low": -0.0838178927164123,
+        "ci95_high": 0.17752957151362586,
+        "one_sided_p": 0.2518748125187481,
+        "wins": 54,
+        "ties": 3,
+        "losses": 63,
+        "fit_effects": {
+          "30307": -0.04377143878171847,
+          "50707": 0.13472892756322682
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B3b",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.0038639559127273183,
+        "ci95_low": -0.12495273407004177,
+        "ci95_high": 0.12824695520878618,
+        "one_sided_p": 0.4747525247475253,
+        "wins": 58,
+        "ties": 3,
+        "losses": 59,
+        "fit_effects": {
+          "30307": 0.02741340445759836,
+          "50707": -0.01968549263214373
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "G",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.04763057847044293,
+        "ci95_low": -0.09276398372698867,
+        "ci95_high": 0.18441051330867653,
+        "one_sided_p": 0.25807419258074193,
+        "wins": 62,
+        "ties": 3,
+        "losses": 55,
+        "fit_effects": {
+          "30307": 0.04481579823816299,
+          "50707": 0.050445358702722855
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "M",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.036565884241331933,
+        "ci95_low": -0.10574836841471644,
+        "ci95_high": 0.17886000408571304,
+        "one_sided_p": 0.3130686931306869,
+        "wins": 62,
+        "ties": 4,
+        "losses": 54,
+        "fit_effects": {
+          "30307": -0.14893142968640238,
+          "50707": 0.22206319816906625
+        },
+        "holm_p": 1.0
+      }
+    ],
+    "60": [
+      {
+        "control": "B0",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.31716346539454193,
+        "ci95_low": -0.4916910023641732,
+        "ci95_high": -0.1471782994917711,
+        "one_sided_p": 0.9999000099990001,
+        "wins": 41,
+        "ties": 4,
+        "losses": 75,
+        "fit_effects": {
+          "30307": -0.34485822679144634,
+          "50707": -0.28946870399763747
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B1",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.1286976527745924,
+        "ci95_low": -0.28371975454426684,
+        "ci95_high": 0.022577995225253538,
+        "one_sided_p": 0.9448055194480552,
+        "wins": 50,
+        "ties": 4,
+        "losses": 66,
+        "fit_effects": {
+          "30307": -0.2567813003046422,
+          "50707": -0.0006140052445426053
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B2",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.05893629324190633,
+        "ci95_low": -0.19163339343807384,
+        "ci95_high": 0.07166417969029329,
+        "one_sided_p": 0.7924207579242076,
+        "wins": 48,
+        "ties": 5,
+        "losses": 67,
+        "fit_effects": {
+          "30307": -0.16924882539544242,
+          "50707": 0.051376238911629776
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B3b",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.05551225567654179,
+        "ci95_low": -0.2125742454483234,
+        "ci95_high": 0.09085145536543188,
+        "one_sided_p": 0.7551244875512448,
+        "wins": 65,
+        "ties": 5,
+        "losses": 50,
+        "fit_effects": {
+          "30307": -0.082389125215601,
+          "50707": -0.028635386137482573
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "G",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": -0.007297984466152465,
+        "ci95_low": -0.15806292852692966,
+        "ci95_high": 0.14595205314140397,
+        "one_sided_p": 0.5378462153784621,
+        "wins": 61,
+        "ties": 4,
+        "losses": 55,
+        "fit_effects": {
+          "30307": -0.06319776804331215,
+          "50707": 0.04860179911100721
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "M",
+        "pairs": 240,
+        "joint": 240,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 120,
+        "gain_pct": 0.0014775775780834705,
+        "ci95_low": -0.13701317346135763,
+        "ci95_high": 0.1453228368767235,
+        "one_sided_p": 0.49605039496050396,
+        "wins": 54,
+        "ties": 5,
+        "losses": 61,
+        "fit_effects": {
+          "30307": -0.24512751011788675,
+          "50707": 0.2480826652740537
+        },
+        "holm_p": 1.0
+      }
+    ]
+  },
+  "size_60s_descriptive": {
+    "80": [
+      {
+        "control": "B0",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.3459153438730981,
+        "ci95_low": -0.6350635233811578,
+        "ci95_high": -0.05910637777407855,
+        "one_sided_p": 0.9866013398660134,
+        "wins": 13,
+        "ties": 4,
+        "losses": 23,
+        "fit_effects": {
+          "30307": -0.3232856475164558,
+          "50707": -0.3685450402297404
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B1",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": 0.020829631262811447,
+        "ci95_low": -0.16175307773159608,
+        "ci95_high": 0.20727668173807826,
+        "one_sided_p": 0.42315768423157685,
+        "wins": 16,
+        "ties": 4,
+        "losses": 20,
+        "fit_effects": {
+          "30307": -0.11633488217193828,
+          "50707": 0.15799414469756118
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B2",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": 0.1636168151185063,
+        "ci95_low": -0.07135470964859296,
+        "ci95_high": 0.41141626505443646,
+        "one_sided_p": 0.1202879712028797,
+        "wins": 16,
+        "ties": 5,
+        "losses": 19,
+        "fit_effects": {
+          "30307": 0.0542847075323939,
+          "50707": 0.2729489227046187
+        },
+        "holm_p": 0.7217278272172782
+      },
+      {
+        "control": "B3b",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": 0.1154962353331395,
+        "ci95_low": -0.1513540701926639,
+        "ci95_high": 0.38943279545207166,
+        "one_sided_p": 0.20357964203579643,
+        "wins": 21,
+        "ties": 5,
+        "losses": 14,
+        "fit_effects": {
+          "30307": -0.010091872213041666,
+          "50707": 0.24108434287932065
+        },
+        "holm_p": 0.928907109289071
+      },
+      {
+        "control": "G",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": 0.12728216044935386,
+        "ci95_low": -0.12695890010081465,
+        "ci95_high": 0.4022717021736378,
+        "one_sided_p": 0.1857814218578142,
+        "wins": 19,
+        "ties": 4,
+        "losses": 17,
+        "fit_effects": {
+          "30307": 0.035471210311744564,
+          "50707": 0.21909311058696318
+        },
+        "holm_p": 0.928907109289071
+      },
+      {
+        "control": "M",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.006065350071755692,
+        "ci95_low": -0.16593173206677272,
+        "ci95_high": 0.16258839259935023,
+        "one_sided_p": 0.5288471152884712,
+        "wins": 16,
+        "ties": 5,
+        "losses": 19,
+        "fit_effects": {
+          "30307": -0.3580961688789852,
+          "50707": 0.3459654687354738
+        },
+        "holm_p": 1.0
+      }
+    ],
+    "160": [
+      {
+        "control": "B0",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.404706359543822,
+        "ci95_low": -0.804459699054225,
+        "ci95_high": -0.02377404920456728,
+        "one_sided_p": 0.9745025497450255,
+        "wins": 15,
+        "ties": 0,
+        "losses": 25,
+        "fit_effects": {
+          "30307": -0.4930551378073526,
+          "50707": -0.31635758128029134
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B1",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.2907562802782543,
+        "ci95_low": -0.6738469971263351,
+        "ci95_high": 0.07434880917540294,
+        "one_sided_p": 0.924007599240076,
+        "wins": 17,
+        "ties": 0,
+        "losses": 23,
+        "fit_effects": {
+          "30307": -0.40902289218306076,
+          "50707": -0.17248966837344779
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B2",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.18921484041274234,
+        "ci95_low": -0.46415940964204416,
+        "ci95_high": 0.07359578690873243,
+        "one_sided_p": 0.8999100089991001,
+        "wins": 17,
+        "ties": 0,
+        "losses": 23,
+        "fit_effects": {
+          "30307": -0.2485583363663223,
+          "50707": -0.12987134445916237
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B3b",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.25680839438162706,
+        "ci95_low": -0.574239931171452,
+        "ci95_high": 0.03825316933355244,
+        "one_sided_p": 0.942005799420058,
+        "wins": 23,
+        "ties": 0,
+        "losses": 17,
+        "fit_effects": {
+          "30307": -0.1708087989423805,
+          "50707": -0.3428079898208736
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "G",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.1757508068869418,
+        "ci95_low": -0.49964376828876167,
+        "ci95_high": 0.14082147310585924,
+        "one_sided_p": 0.8524147585241476,
+        "wins": 20,
+        "ties": 0,
+        "losses": 20,
+        "fit_effects": {
+          "30307": -0.1272648263997682,
+          "50707": -0.22423678737411543
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "M",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.011367463204680852,
+        "ci95_low": -0.33846311780604693,
+        "ci95_high": 0.328810153911296,
+        "one_sided_p": 0.523947605239476,
+        "wins": 16,
+        "ties": 0,
+        "losses": 24,
+        "fit_effects": {
+          "30307": -0.34915843260604873,
+          "50707": 0.32642350619668703
+        },
+        "holm_p": 1.0
+      }
+    ],
+    "320": [
+      {
+        "control": "B0",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.2008686927667057,
+        "ci95_low": -0.3622719261667307,
+        "ci95_high": -0.04229747362852014,
+        "one_sided_p": 0.9914008599140086,
+        "wins": 13,
+        "ties": 0,
+        "losses": 27,
+        "fit_effects": {
+          "30307": -0.2182338950505307,
+          "50707": -0.18350349048288064
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B1",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.11616630930833438,
+        "ci95_low": -0.2802592560692859,
+        "ci95_high": 0.0471130147858242,
+        "one_sided_p": 0.9103089691030897,
+        "wins": 17,
+        "ties": 0,
+        "losses": 23,
+        "fit_effects": {
+          "30307": -0.24498612655892754,
+          "50707": 0.012653507942258776
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B2",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.15121085443148294,
+        "ci95_low": -0.31722369773025116,
+        "ci95_high": 0.00722002388098156,
+        "one_sided_p": 0.957004299570043,
+        "wins": 15,
+        "ties": 0,
+        "losses": 25,
+        "fit_effects": {
+          "30307": -0.3134728473523989,
+          "50707": 0.011051138489433001
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "B3b",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": -0.02522460798113782,
+        "ci95_low": -0.22348095285391698,
+        "ci95_high": 0.15764126512522508,
+        "one_sided_p": 0.5912408759124088,
+        "wins": 21,
+        "ties": 0,
+        "losses": 19,
+        "fit_effects": {
+          "30307": -0.06626670449138088,
+          "50707": 0.01581748852910524
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "G",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": 0.026574693039130542,
+        "ci95_low": -0.15587777182714302,
+        "ci95_high": 0.20037430147326657,
+        "one_sided_p": 0.39136086391360864,
+        "wins": 22,
+        "ties": 0,
+        "losses": 18,
+        "fit_effects": {
+          "30307": -0.09779968804191282,
+          "50707": 0.1509490741201739
+        },
+        "holm_p": 1.0
+      },
+      {
+        "control": "M",
+        "pairs": 80,
+        "joint": 80,
+        "only_r": 0,
+        "only_control": 0,
+        "neither": 0,
+        "instances": 40,
+        "gain_pct": 0.021865546010686954,
+        "ci95_low": -0.15012953284688635,
+        "ci95_high": 0.2020316069446855,
+        "one_sided_p": 0.40715928407159285,
+        "wins": 22,
+        "ties": 0,
+        "losses": 18,
+        "fit_effects": {
+          "30307": -0.028127928868626362,
+          "50707": 0.07185902089000026
+        },
+        "holm_p": 1.0
+      }
+    ]
+  },
+  "effort": {
+    "B0": {
+      "trajectories": 240,
+      "validated_cutoffs": 720,
+      "mean_groups": 0,
+      "mean_feature_and_selection_s": 0,
+      "mean_regional_s": 0,
+      "median_pricing_calls": 2105.5,
+      "improving_group_fraction": null
+    },
+    "B1": {
+      "trajectories": 240,
+      "validated_cutoffs": 720,
+      "mean_groups": 15.725,
+      "mean_feature_and_selection_s": 0.11029619625320872,
+      "mean_regional_s": 2.344401940002596,
+      "median_pricing_calls": 2199.0,
+      "improving_group_fraction": 0.24085850556438793
+    },
+    "B2": {
+      "trajectories": 240,
+      "validated_cutoffs": 720,
+      "mean_groups": 15.704166666666667,
+      "mean_feature_and_selection_s": 0.10940513708483195,
+      "mean_regional_s": 2.5050595841682175,
+      "median_pricing_calls": 2194.0,
+      "improving_group_fraction": 0.18121517643937385
+    },
+    "B3b": {
+      "trajectories": 240,
+      "validated_cutoffs": 720,
+      "mean_groups": 15.704166666666667,
+      "mean_feature_and_selection_s": 0.10997859541566868,
+      "mean_regional_s": 2.5647027474960242,
+      "median_pricing_calls": 2165.5,
+      "improving_group_fraction": 0.16348195329087048
+    },
+    "R": {
+      "trajectories": 240,
+      "validated_cutoffs": 720,
+      "mean_groups": 15.733333333333333,
+      "mean_feature_and_selection_s": 0.16506209000544914,
+      "mean_regional_s": 2.117531166252957,
+      "median_pricing_calls": 2103.0,
+      "improving_group_fraction": 0.2341101694915254
+    },
+    "G": {
+      "trajectories": 240,
+      "validated_cutoffs": 720,
+      "mean_groups": 15.720833333333333,
+      "mean_feature_and_selection_s": 0.1649587320819895,
+      "mean_regional_s": 2.027945547085498,
+      "median_pricing_calls": 2168.5,
+      "improving_group_fraction": 0.22401908801696713
+    },
+    "M": {
+      "trajectories": 240,
+      "validated_cutoffs": 720,
+      "mean_groups": 15.6875,
+      "mean_feature_and_selection_s": 0.16382354876004684,
+      "mean_regional_s": 2.482715022084691,
+      "median_pricing_calls": 2222.0,
+      "improving_group_fraction": 0.1755644090305445
+    }
+  }
+}
