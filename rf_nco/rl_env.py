@@ -99,7 +99,7 @@ def classical_choice(observation, arm, rng, weights=(.55,.30,.15)):
             nxt = rng.choice(legal)
         elif arm in ('B2','B3'):
             # Geography plus scheduled exploration, with a resource and recent-return treatment for B3.
-            if stop and (len(chosen)>=3 or rng.random()<.15):
+            if stop and rng.random()<(.55 if len(chosen)==3 else .15):
                 break
             scores = routes[:,0]/np.maximum(.05,routes[:,4])-.085*routes[:,9]+.06*routes[:,10]
             if chosen:
