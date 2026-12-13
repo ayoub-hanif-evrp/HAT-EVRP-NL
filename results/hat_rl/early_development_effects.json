@@ -1,0 +1,171 @@
+{
+  "population": "fixed first 12 development cases, 3 paired seeds, 10 seconds; first PPO update only",
+  "arm_coverage": {
+    "B0": {
+      "trajectories": 36,
+      "valid": 36,
+      "mean_decisions": 0,
+      "mean_end_to_end_worker_s": 11.4614469277763,
+      "median_charging_h": 0.5676146093610026,
+      "mean_feature_s": 0,
+      "mean_selector_s": 0
+    },
+    "B2": {
+      "trajectories": 36,
+      "valid": 36,
+      "mean_decisions": 4.388888888888889,
+      "mean_end_to_end_worker_s": 10.073978772221986,
+      "median_charging_h": 0.46590840271508294,
+      "mean_feature_s": 0.03915134166163625,
+      "mean_selector_s": 0.0007771361092131378
+    },
+    "B3": {
+      "trajectories": 36,
+      "valid": 36,
+      "mean_decisions": 4.388888888888889,
+      "mean_end_to_end_worker_s": 10.07597766666893,
+      "median_charging_h": 0.5204118779800013,
+      "mean_feature_s": 0.03565714166729271,
+      "mean_selector_s": 0.0012888000015259928
+    },
+    "G": {
+      "trajectories": 36,
+      "valid": 36,
+      "mean_decisions": 4.5,
+      "mean_end_to_end_worker_s": 10.159006652775538,
+      "median_charging_h": 0.5256453931091595,
+      "mean_feature_s": 0.03798776667261134,
+      "mean_selector_s": 0.01567208055833665
+    },
+    "M": {
+      "trajectories": 36,
+      "valid": 36,
+      "mean_decisions": 4.444444444444445,
+      "mean_end_to_end_worker_s": 10.237359486113645,
+      "median_charging_h": 0.5193623297155336,
+      "mean_feature_s": 0.04038316388889345,
+      "mean_selector_s": 0.01594042222374507
+    },
+    "R": {
+      "trajectories": 36,
+      "valid": 36,
+      "mean_decisions": 4.333333333333333,
+      "mean_end_to_end_worker_s": 10.243390597223575,
+      "median_charging_h": 0.5532007901935346,
+      "mean_feature_s": 0.03803505278483499,
+      "mean_selector_s": 0.017174969441839494
+    }
+  },
+  "effects": [
+    {
+      "control": "B0",
+      "pairs": 36,
+      "joint": 36,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 12,
+      "gain_pct": -0.2682205159466684,
+      "ci95_low": -0.47156307214728077,
+      "ci95_high": -0.06487795974605602,
+      "one_sided_p": 0.9031096890310969,
+      "wins": 3,
+      "ties": 1,
+      "losses": 8,
+      "fit_effects": {
+        "30307": 0.02434786462141916,
+        "50707": -0.5984316766526058,
+        "70327": -0.23057773580881863
+      },
+      "holm_p": 1.0
+    },
+    {
+      "control": "B2",
+      "pairs": 36,
+      "joint": 36,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 12,
+      "gain_pct": -0.11476802283063406,
+      "ci95_low": -0.3781986294641238,
+      "ci95_high": 0.14866258380285569,
+      "one_sided_p": 0.6694330566943306,
+      "wins": 7,
+      "ties": 0,
+      "losses": 5,
+      "fit_effects": {
+        "30307": -0.24315299598595472,
+        "50707": -0.8198009394813812,
+        "70327": 0.7186498669754338
+      },
+      "holm_p": 1.0
+    },
+    {
+      "control": "B3",
+      "pairs": 36,
+      "joint": 36,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 12,
+      "gain_pct": -0.22171237881553066,
+      "ci95_low": -0.27141851787214893,
+      "ci95_high": -0.17200623975891238,
+      "one_sided_p": 0.9243075692430757,
+      "wins": 4,
+      "ties": 1,
+      "losses": 7,
+      "fit_effects": {
+        "30307": -0.07260020925778411,
+        "50707": -0.5166123273701161,
+        "70327": -0.0759245998186918
+      },
+      "holm_p": 1.0
+    },
+    {
+      "control": "G",
+      "pairs": 36,
+      "joint": 36,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 12,
+      "gain_pct": -0.1534049198722232,
+      "ci95_low": -0.19702350023679296,
+      "ci95_high": -0.10978633950765347,
+      "one_sided_p": 0.8483151684831517,
+      "wins": 4,
+      "ties": 0,
+      "losses": 8,
+      "fit_effects": {
+        "30307": -0.01809563327632433,
+        "50707": -0.6973067589034732,
+        "70327": 0.2551876325631278
+      },
+      "holm_p": 1.0
+    },
+    {
+      "control": "M",
+      "pairs": 36,
+      "joint": 36,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 12,
+      "gain_pct": 0.03558142396004774,
+      "ci95_low": -0.0855289988883386,
+      "ci95_high": 0.15669184680843407,
+      "one_sided_p": 0.43475652434756523,
+      "wins": 3,
+      "ties": 1,
+      "losses": 8,
+      "fit_effects": {
+        "30307": 0.017568123005966687,
+        "50707": -0.37683838841403694,
+        "70327": 0.4660145372882135
+      },
+      "holm_p": 1.0
+    }
+  ]
+}
