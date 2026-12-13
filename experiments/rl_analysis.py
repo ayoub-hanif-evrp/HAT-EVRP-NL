@@ -36,6 +36,7 @@ def flatten(runs, refs):
                        shifted=bool(row['draw'] and row['draw']['shifted_curves']),cut_s=record['cut_s'],
                        status=record['status'],objective_h=cost,time_to_best_s=record['time_to_best_s'],
                        wall_s=row['wall_s'],terminal_overrun_s=row['terminal_overrun_s'],
+                       peak_rss_bytes=row.get('peak_rss_bytes'),
                        end_to_end_worker_s=row['end_to_end_worker_s'],
                        charging_h=record.get('charging_h'),wh_objective_h=record.get('wh_objective_h'),
                        checked_gap_pct=100*(cost/ref-1) if cost is not None and ref else None)
@@ -110,6 +111,7 @@ def grouped_results(rows):
                            mean_regional_seconds=mean(r['regional_time_s'] for r in group),
                            mean_group_decisions=mean(r['group_decisions'] for r in group),
                            median_exact_prices=median(r['oracle_solver_executions']+r['continuous_calls'] for r in group),
+                           max_worker_peak_rss_bytes=max((r['peak_rss_bytes'] for r in group if r['peak_rss_bytes'] is not None),default=None),
                            max_terminal_overrun_s=max((r['terminal_overrun_s'] for r in group if r['terminal_overrun_s'] is not None),default=None)))
     return output
 

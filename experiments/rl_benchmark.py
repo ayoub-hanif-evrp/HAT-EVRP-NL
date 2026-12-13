@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict
 from functools import lru_cache
 from hashlib import sha256
+from inspect import getsource
 import json
 from math import fsum
 import os
@@ -47,7 +48,30 @@ def pack(result):
     return dict(checkpoints=checkpoints,effort=result.effort,history=result.history,wall_s=result.wall_s)
 
 
-PINNED_DRIVER = '''
+def peak_rss_bytes():
+    import sys
+
+    if sys.platform=='win32':
+        import ctypes as c
+        from ctypes import wintypes as w
+
+        class ProcessMemory(c.Structure):
+            _fields_ = [('bytes',w.DWORD),('faults',w.DWORD)] + [(name,c.c_size_t) for name in
+                ('peak_rss','rss','peak_paged','paged','peak_nonpaged','nonpaged','pagefile','peak_pagefile')]
+
+        process = c.WinDLL('kernel32',use_last_error=True).GetCurrentProcess
+        process.restype = w.HANDLE
+        measure = c.WinDLL('psapi',use_last_error=True).GetProcessMemoryInfo
+        measure.argtypes = (w.HANDLE,c.POINTER(ProcessMemory),w.DWORD)
+        counters = ProcessMemory()
+        counters.bytes = c.sizeof(counters)
+        return counters.peak_rss if measure(process(),c.byref(counters),counters.bytes) else None
+    import resource
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return peak if sys.platform=='darwin' else peak*1024
+
+
+PINNED_DRIVER = getsource(peak_rss_bytes) + '''
 import json, pickle, sys
 from rf_nco.montoya_search import MontoyaSearch
 i,seed,cuts=pickle.load(sys.stdin.buffer)
@@ -60,7 +84,7 @@ for cut,witness,effort in r.checkpoints:
         row.update(status='FEASIBLE',objective_h=value,time_to_best_s=elapsed,
                    schedules=[[(s.node,s.charge_kwh) for s in x.stops] for x in routes])
     rows.append(row)
-print(json.dumps(dict(checkpoints=rows,effort=r.effort,history=r.history,wall_s=r.wall_s),allow_nan=False))
+print(json.dumps(dict(checkpoints=rows,effort=r.effort,history=r.history,wall_s=r.wall_s,peak_rss_bytes=peak_rss_bytes()),allow_nan=False))
 '''
 
 
@@ -110,7 +134,7 @@ def shared(i,seed,cuts,arm,model):
                         classical_choice(observation,'B3' if arm in ANALYTICAL else arm,rng,ANALYTICAL.get(arm,(.55,.30,.15))))
             session.choice_time += perf_counter()-commenced
             session.advance(selected)
-    return pack(session.outcome()) | {'groups':session.search.attempts,'actions':session.selection_trace,
+    return pack(session.outcome()) | {'groups':session.search.attempts,'actions':session.selection_trace,'peak_rss_bytes':peak_rss_bytes(),
                                     'first_decision_h':session.first_cost}
 
 
