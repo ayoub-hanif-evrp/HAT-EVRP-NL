@@ -1,0 +1,73 @@
+{
+  "strongest_shared": "B2",
+  "strongest_resource": "B3b",
+  "selector_screen": {
+    "B1": {
+      "coverage": 36,
+      "ratio_to_geographical": 0.9968233408630448
+    },
+    "B2": {
+      "coverage": 36,
+      "ratio_to_geographical": 1.0
+    },
+    "B3": {
+      "coverage": 36,
+      "ratio_to_geographical": 0.9982473985051404
+    },
+    "B3a": {
+      "coverage": 36,
+      "ratio_to_geographical": 0.9955150083968642
+    },
+    "B3b": {
+      "coverage": 36,
+      "ratio_to_geographical": 0.9955087983404701
+    }
+  },
+  "models": {
+    "R": [
+      [
+        "results/hat_rl/weights-extension/R-0.pt",
+        "b353d320b6cb6e215b9962aa31c06a61ebf92b572794cc2cf53c9475c9326d5a"
+      ],
+      [
+        "results/hat_rl/weights-extension/R-1.pt",
+        "5d415c30896557da81a2f1a9557efa57630238ead9f15c5941d75b5fc6c4b51a"
+      ],
+      [
+        "results/hat_rl/weights-extension/R-2.pt",
+        "cdb0a6657937add0e0055d139381f3294c8356274bbf9861dd28c65c6ae3f253"
+      ]
+    ],
+    "G": [
+      [
+        "results/hat_rl/weights-extension/G-0.pt",
+        "849fbca4521b77814c21c8d5c587e17a528e6053a013b782611a24740bbe4ad8"
+      ],
+      [
+        "results/hat_rl/weights-extension/G-1.pt",
+        "cb05da64afbda839a047fc6b308a8718497a2f7d39fa552cf2b57ec8dc299d8c"
+      ],
+      [
+        "results/hat_rl/weights-extension/G-2.pt",
+        "89bd599429a7a5548a5180e43aa515a52f3fa09d614363427b14effa7e4363a6"
+      ]
+    ],
+    "M": [
+      [
+        "results/hat_rl/weights-extension/M-0.pt",
+        "ff4a0aadcf865330f5df82b92e14d0124ff68cda26a59ab03c3c22d126d3c60d"
+      ],
+      [
+        "results/hat_rl/weights-extension/M-1.pt",
+        "10c5e5a8bd472aa175ccf9caa36cfeecdec77fa3541d7d39ce625fb933f86488"
+      ],
+      [
+        "results/hat_rl/weights-extension/M-2.pt",
+        "3eb0d5db2046efe1e0d2b399b73cb9859ceadce0207579a9fa0d38683550ae7e"
+      ]
+    ]
+  },
+  "protocol_sha256": "63693ee872c216723ae80ae237aed5370ea0ec288ab4a4f88bdba6231f96e0dd",
+  "selector_record_sha256": "034bc6d433b0dea3e9f0e68700fd43692c13bc56d4f8fa8541117515530488a5",
+  "inference": "greedy joint path with registered per-run permutation and search seed"
+}

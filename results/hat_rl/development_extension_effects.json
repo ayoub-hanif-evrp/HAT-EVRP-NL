@@ -1,0 +1,156 @@
+{
+  "trajectories": 360,
+  "validated": 1080,
+  "direct_60s_continued_versus_initial": {
+    "R": {
+      "control": "initial",
+      "pairs": 72,
+      "joint": 72,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 36,
+      "gain_pct": 0.05501199912144863,
+      "ci95_low": -0.2036596781066106,
+      "ci95_high": 0.2985259945320533,
+      "one_sided_p": 0.36496350364963503,
+      "wins": 21,
+      "ties": 2,
+      "losses": 13,
+      "fit_effects": {
+        "30307": 0.060874245065268964,
+        "50707": 0.04914975317762828
+      },
+      "holm_p": 0.36496350364963503
+    },
+    "G": {
+      "control": "initial",
+      "pairs": 72,
+      "joint": 72,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 36,
+      "gain_pct": 0.057457508163930346,
+      "ci95_low": -0.18341349568808718,
+      "ci95_high": 0.3290740241155106,
+      "one_sided_p": 0.38196180381961803,
+      "wins": 17,
+      "ties": 2,
+      "losses": 17,
+      "fit_effects": {
+        "30307": -0.0711264389227871,
+        "50707": 0.18604145525064775
+      },
+      "holm_p": 0.38196180381961803
+    },
+    "M": {
+      "control": "initial",
+      "pairs": 72,
+      "joint": 72,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 36,
+      "gain_pct": 0.13075314827722695,
+      "ci95_low": -0.2030733372200082,
+      "ci95_high": 0.47083719634480714,
+      "one_sided_p": 0.2662733726627337,
+      "wins": 20,
+      "ties": 2,
+      "losses": 14,
+      "fit_effects": {
+        "30307": 0.01665185329311106,
+        "50707": 0.24485444326134284
+      },
+      "holm_p": 0.2662733726627337
+    }
+  },
+  "new_control_comparisons_60s": [
+    {
+      "control": "B0",
+      "pairs": 72,
+      "joint": 72,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 36,
+      "gain_pct": -0.23999494271959343,
+      "ci95_low": -0.4374017639405626,
+      "ci95_high": -0.04202244139174732,
+      "one_sided_p": 0.965003499650035,
+      "wins": 13,
+      "ties": 3,
+      "losses": 20,
+      "fit_effects": {
+        "30307": -0.4353577471684059,
+        "50707": -0.04463213827078092
+      },
+      "holm_p": 1.0
+    },
+    {
+      "control": "B2",
+      "pairs": 72,
+      "joint": 72,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 36,
+      "gain_pct": -0.11795789162179612,
+      "ci95_low": -0.36371442261239917,
+      "ci95_high": 0.12230399691572022,
+      "one_sided_p": 0.7876212378762124,
+      "wins": 18,
+      "ties": 3,
+      "losses": 15,
+      "fit_effects": {
+        "30307": -0.27281080779647443,
+        "50707": 0.03689502455288217
+      },
+      "holm_p": 1.0
+    },
+    {
+      "control": "G",
+      "pairs": 72,
+      "joint": 72,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 36,
+      "gain_pct": 0.019791708810978,
+      "ci95_low": -0.19237882456403754,
+      "ci95_high": 0.22573107072893556,
+      "one_sided_p": 0.43375662433756623,
+      "wins": 19,
+      "ties": 3,
+      "losses": 14,
+      "fit_effects": {
+        "30307": -0.004492056338708709,
+        "50707": 0.04407547396066469
+      },
+      "holm_p": 1.0
+    },
+    {
+      "control": "M",
+      "pairs": 72,
+      "joint": 72,
+      "only_r": 0,
+      "only_control": 0,
+      "neither": 0,
+      "instances": 36,
+      "gain_pct": -0.03202546614012255,
+      "ci95_low": -0.27023475861976426,
+      "ci95_high": 0.22687896257746765,
+      "one_sided_p": 0.5823417658234177,
+      "wins": 18,
+      "ties": 2,
+      "losses": 16,
+      "fit_effects": {
+        "30307": -0.25114252979102886,
+        "50707": 0.18709159751078377
+      },
+      "holm_p": 1.0
+    }
+  ],
+  "selected_set": "initial"
+}

@@ -1,0 +1,43 @@
+{
+  "external_archive": "%LOCALAPPDATA%/HAT-EVRP-NL/research-archives/e2d969d-pre-hat-rl/extended-hat-rl-optimizer-state.zip",
+  "archive_sha256": "f326cfbdac3cfb71c3a9bb73241006b0a3d8181364a85456e093e2b440e1f8e9",
+  "bytes": 9719402,
+  "verified_members": {
+    "G-11497/resume.pt": {
+      "bytes": 1191635,
+      "sha256": "46c245299e9cf20902176b3344769a0e9a6a5db0fb8a8d06362ba3020b95dccd"
+    },
+    "G-1837/resume.pt": {
+      "bytes": 1191763,
+      "sha256": "1912d15934656bdbbcbf1718c7e23fd28fbedf857b01e85f8ba3d4968e78a696"
+    },
+    "G-6173/resume.pt": {
+      "bytes": 1191699,
+      "sha256": "c87fc4acf9ac58ac0486f7226b93796440606372a5743e1247160c722d140e52"
+    },
+    "M-11497/resume.pt": {
+      "bytes": 1191635,
+      "sha256": "1a2bf7401aec7b689734b79fca38dccf9d36499eee5c2c0e1d1ec9527694fc7e"
+    },
+    "M-1837/resume.pt": {
+      "bytes": 1191763,
+      "sha256": "8c982bd89f82023a0eb276f729e496541e2c71e404a407b7a957a949a549916d"
+    },
+    "M-6173/resume.pt": {
+      "bytes": 1191699,
+      "sha256": "4578d6d3f88582bc5764cb97129c52b2b0aa5f89f22983231a89cb86fe0fb91f"
+    },
+    "R-11497/resume.pt": {
+      "bytes": 1191635,
+      "sha256": "600f1e656cffb3b43e3e63d10b4b140350e62dbe3f573ac68765356c0920c773"
+    },
+    "R-1837/resume.pt": {
+      "bytes": 1191763,
+      "sha256": "598956eacd36f71f234d88d10fae0110caa9b464879d179e39f486d65ca4cdf0"
+    },
+    "R-6173/resume.pt": {
+      "bytes": 1191699,
+      "sha256": "d504200926190f508ec622985a8cd4bfa42aa37cc96e9a5b528fda13bde1db2d"
+    }
+  }
+}
