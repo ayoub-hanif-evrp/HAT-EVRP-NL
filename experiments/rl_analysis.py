@@ -170,7 +170,7 @@ def write_table(path,data):
     if not data:
         return
     with path.open('x',encoding='utf-8',newline='') as stream:
-        writer = csv.DictWriter(stream,fieldnames=list(data[0]))
+        writer = csv.DictWriter(stream,fieldnames=list(data[0]),lineterminator='\n')
         writer.writeheader()
         writer.writerows(data)
 
