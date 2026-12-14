@@ -14,3 +14,6 @@
 {"stage":"bridge_wall_gate","status":"failed","fixed_work_and_coverage":true,"registered_margin_pct":0.5,"a4_saving_pct":-0.24350611334207126,"ci95_pct":[-0.5913138433358166,0.07369224558457543],"evidence":"bridge-selection.json"}
 {"stage":"optimized_kernel","status":"verified","orders":405,"numerical_differences":0,"fixed_work_pinned_cases":3,"regression_tests_passed":50,"evidence":"endpoint-optimized-recheck.jsonl"}
 {"stage":"optimized_bridge","status":"running","registered_trajectories":72,"protocol":"configs/hat_rl_v2_bridge_optimized.json","unchanged_gate_margin_pct":0.5}
+{"stage":"optimized_bridge","status":"complete","trajectories":72,"validated_checkpoints":216,"errors":0,"actual_worker_hours":1.2067066334167127,"evidence":"bridge-optimized/analysis.json"}
+{"stage":"optimized_bridge_wall_gate","status":"failed","registered_margin_pct":0.5,"a8_saving_pct":0.18257029800019473,"ci95_pct":[-0.20854094302284704,0.5721781381285024],"evidence":"bridge-selection-optimized.json"}
+{"stage":"optimized_bridge_precision","status":"running","registered_trajectories":48,"pooling":"Only identical A8 and pinned A0 with disjoint seeds","protocol":"configs/hat_rl_v2_bridge_precision.json","unchanged_gate_margin_pct":0.5}

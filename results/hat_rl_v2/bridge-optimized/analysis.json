@@ -1,0 +1,190 @@
+{
+  "contrasts": [
+    {
+      "treatment": "A8",
+      "control": "A0",
+      "cut_s": 1,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": 0.18094941949160467,
+      "ci95": [
+        -0.084900207946077,
+        0.5193927131327075
+      ],
+      "wins": 3,
+      "ties": 8,
+      "losses": 1
+    },
+    {
+      "treatment": "A9",
+      "control": "A0",
+      "cut_s": 1,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": -0.2226639039836451,
+      "ci95": [
+        -0.6031144458751115,
+        0.0288296299258284
+      ],
+      "wins": 1,
+      "ties": 8,
+      "losses": 3
+    },
+    {
+      "treatment": "A9",
+      "control": "A8",
+      "cut_s": 1,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": -0.45018259502349417,
+      "ci95": [
+        -1.0612231777662884,
+        -0.023085111339086042
+      ],
+      "wins": 0,
+      "ties": 8,
+      "losses": 4
+    },
+    {
+      "treatment": "A8",
+      "control": "A0",
+      "cut_s": 10,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": 0.37415752525666773,
+      "ci95": [
+        -0.38305878190524273,
+        0.9416345046176807
+      ],
+      "wins": 10,
+      "ties": 0,
+      "losses": 2
+    },
+    {
+      "treatment": "A9",
+      "control": "A0",
+      "cut_s": 10,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": 0.4691866400572909,
+      "ci95": [
+        -0.05910778462753574,
+        1.0018823503442003
+      ],
+      "wins": 9,
+      "ties": 0,
+      "losses": 3
+    },
+    {
+      "treatment": "A9",
+      "control": "A8",
+      "cut_s": 10,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": 0.07587964257127922,
+      "ci95": [
+        -0.4739587398319825,
+        0.6726824558395013
+      ],
+      "wins": 5,
+      "ties": 0,
+      "losses": 7
+    },
+    {
+      "treatment": "A8",
+      "control": "A0",
+      "cut_s": 60,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": 0.18257029800019473,
+      "ci95": [
+        -0.20854094302284704,
+        0.5721781381285024
+      ],
+      "wins": 8,
+      "ties": 1,
+      "losses": 3
+    },
+    {
+      "treatment": "A9",
+      "control": "A0",
+      "cut_s": 60,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": 0.05363406203786384,
+      "ci95": [
+        -0.206260741647428,
+        0.37722938540694806
+      ],
+      "wins": 4,
+      "ties": 0,
+      "losses": 8
+    },
+    {
+      "treatment": "A9",
+      "control": "A8",
+      "cut_s": 60,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": -0.141299578809328,
+      "ci95": [
+        -0.5775778011273693,
+        0.26297520865945184
+      ],
+      "wins": 4,
+      "ties": 0,
+      "losses": 8
+    }
+  ],
+  "median_effort": {
+    "A0": {
+      "unresolved_deferred": 0.0,
+      "unresolved_retries": 0.0,
+      "oracle_solver_executions": 21846.0,
+      "local_moves": 572.5
+    },
+    "A8": {
+      "unresolved_deferred": 0.0,
+      "unresolved_retries": 0.0,
+      "oracle_solver_executions": 21594.5,
+      "local_moves": 549.0
+    },
+    "A9": {
+      "unresolved_deferred": 10679.5,
+      "unresolved_retries": 3339.5,
+      "oracle_solver_executions": 23627.0,
+      "local_moves": 478.5
+    }
+  },
+  "errors": [],
+  "completed": 72,
+  "validated_checkpoints": 216,
+  "worker_hours": 1.2067066334167127
+}

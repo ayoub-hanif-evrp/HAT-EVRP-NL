@@ -17,6 +17,7 @@ from experiments.rl_v2_bridge_analysis import paired
 
 CONFIG = ROOT / 'configs/hat_rl_v2_retry.json'
 OPTIMIZED = ROOT / 'configs/hat_rl_v2_bridge_optimized.json'
+PRECISION = ROOT / 'configs/hat_rl_v2_bridge_precision.json'
 
 
 def run(job):
@@ -30,8 +31,8 @@ def run(job):
     return run_original((row, seed, arm, cuts, pin, primary))
 
 
-def execute(output, *, optimized=False):
-    protocol = OPTIMIZED if optimized else CONFIG
+def execute(output, *, optimized=False, precision=False):
+    protocol = PRECISION if precision else OPTIMIZED if optimized else CONFIG
     spec = json.loads(protocol.read_text(encoding='utf-8'))
     registered = json.loads(BRIDGE.read_text(encoding='utf-8'))
     primary = registered['bridge']
@@ -43,7 +44,7 @@ def execute(output, *, optimized=False):
     all_rows = read_lines(ROOT / 'results/montoya_search/registry.jsonl')
     native = [r for r in all_rows if r['id'] in primary['development']
               and r['split'] == 'development' and r['size'] in spec['sizes']]
-    if len(native) != (12 if optimized else 8):
+    if len(native) != (12 if optimized or precision else 8):
         raise ValueError('Unexpected count of registered development cases')
     blocks = [(row, seed) for row in native for seed in spec['seeds']]
     rng = Random(spec['shuffle_seed'])
@@ -80,8 +81,12 @@ def execute(output, *, optimized=False):
                 stream.write(json.dumps(row, separators=(',', ':'), allow_nan=False) + '\n')
                 stream.flush()
                 print(case['id'], seed, arm, row.get('error', 'complete'), flush=True)
-    contrasts = (('A8', 'A0'), ('A9', 'A0'), ('A9', 'A8')) if optimized else (
-        ('A7', 'A1'), ('A7', 'A0'), ('A4', 'A0'))
+    if precision:
+        contrasts = (('A8', 'A0'),)
+    elif optimized:
+        contrasts = (('A8', 'A0'), ('A9', 'A0'), ('A9', 'A8'))
+    else:
+        contrasts = (('A7', 'A1'), ('A7', 'A0'), ('A4', 'A0'))
     analyses = [paired(rows, a, b, cut, primary['bootstrap_replicates']) for cut in cuts
                 for a, b in contrasts]
     keys = ('unresolved_deferred', 'unresolved_retries', 'oracle_solver_executions', 'local_moves')
@@ -101,6 +106,8 @@ if __name__ == '__main__':
         os.environ[key] = '1'
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--optimized', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--optimized', action='store_true')
+    mode.add_argument('--precision', action='store_true')
     args = parser.parse_args()
-    execute(args.output, optimized=args.optimized)
+    execute(args.output, optimized=args.optimized, precision=args.precision)

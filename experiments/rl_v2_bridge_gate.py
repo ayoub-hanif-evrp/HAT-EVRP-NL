@@ -7,7 +7,7 @@ from pathlib import Path
 from experiments.rl_benchmark import read_lines
 from experiments.rl_v2_bridge import CONFIG
 from experiments.rl_v2_bridge_analysis import paired, summarize
-from experiments.rl_v2_retry_bridge import OPTIMIZED
+from experiments.rl_v2_retry_bridge import OPTIMIZED, PRECISION
 
 
 def gate(root, output):
@@ -65,11 +65,52 @@ def optimized_gate(root, output):
         stream.write('\n')
 
 
+def precision_gate(root, output):
+    spec = json.loads(PRECISION.read_text(encoding='utf-8'))
+    main, next_run = (root / name for name in ('bridge-optimized', 'bridge-precision'))
+    manifests = [json.loads((directory / 'manifest.json').read_text(encoding='utf-8'))
+                 for directory in (main, next_run)]
+    first, second = manifests
+    scientific_sources = ('experiments/rl_v2_bridge.py', 'rf_nco/montoya_pricing.py',
+                          'rf_nco/rl_v2/pricing.py', 'rf_nco/rl_v2/state.py')
+    if first['baseline'] != second['baseline'] or any(
+        first['source_files'][name] != second['source_files'][name] for name in scientific_sources
+    ):
+        raise ValueError('The timed bridge implementations differ between registrations')
+    if {key[2] for key in first['jobs']} & {key[2] for key in second['jobs']}:
+        raise ValueError('Independent bridge registrations overlap in execution seeds')
+    errors, rows = [], []
+    for directory, manifest in zip((main, next_run), manifests, strict=True):
+        raw = read_lines(directory / 'trials.jsonl')
+        expected = {(case, seed, arm) for case, _, seed, arm in manifest['jobs']}
+        actual = {(row['id'], row['seed'], row['arm']) for row in raw}
+        if actual != expected or len(raw) != len(expected):
+            raise ValueError('Bridge ledger differs from its registered trial matrix')
+        rows.extend(raw)
+        errors.extend(row for row in raw if 'error' in row)
+    cut = spec['cuts_s'][-1]
+    repetitions = json.loads(CONFIG.read_text(encoding='utf-8'))['bridge']['bootstrap_replicates']
+    comparison = paired(rows, 'A8', 'A0', cut, repetitions)
+    lower, upper = comparison['ci95']
+    margin = spec['compatibility_margin_pct']
+    fixed = json.loads((root / 'bridge-fixed-optimized.json').read_text(encoding='utf-8'))['records']
+    pairs = sum(arm == 'A8' for manifest in manifests for _, _, _, arm in manifest['jobs'])
+    passed = (not errors and all(record['exact_replay'] for record in fixed)
+              and comparison['joint'] == pairs and lower is not None and -margin <= lower <= upper <= margin)
+    result = {'passed': passed, 'margin_pct': margin, 'compatibility': comparison,
+              'safe_backoff': spec['retry_request_backoff'], 'errors': errors}
+    with output.open('x', encoding='utf-8') as stream:
+        json.dump(result, stream, indent=2, allow_nan=False)
+        stream.write('\n')
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--optimized', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--optimized', action='store_true')
+    mode.add_argument('--precision', action='store_true')
     args = parser.parse_args()
-    evaluate = optimized_gate if args.optimized else gate
+    evaluate = precision_gate if args.precision else optimized_gate if args.optimized else gate
     evaluate(args.root, args.output)

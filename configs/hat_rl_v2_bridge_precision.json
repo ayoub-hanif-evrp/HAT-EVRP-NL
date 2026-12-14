@@ -1,0 +1,12 @@
+{
+  "reason": "One final independent seed replication to resolve the optimized compatibility interval crossing the upper equivalence boundary",
+  "sizes": [80, 160, 320],
+  "seeds": [102149, 107309],
+  "arms": ["A0", "A8"],
+  "cuts_s": [1, 10, 60],
+  "shuffle_seed": 348709,
+  "workers": 4,
+  "retry_request_backoff": 2048,
+  "compatibility_margin_pct": 0.5,
+  "analysis": "Keep the 72-run result separately. Pool only identical A8 and pinned A0 implementations with disjoint seeds. Average within each of the same 12 instances and calculate the unchanged 95% paired instance interval. Require the full interval inside +/-0.5 percentage points, all 48 pairs covered at 60 seconds, and zero execution errors. No further amplitude or seed expansion is authorized by this registration."
+}
