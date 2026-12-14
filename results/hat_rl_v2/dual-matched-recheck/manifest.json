@@ -1,0 +1,55 @@
+{
+  "protocol_sha256": "eda18521f234c36c4588094d4434ba4ae977a80e2b30cf288000af2d7a523edf",
+  "registry_sha256": "713e74ee698d195e1fe3b0f137bbf040f93b3a5b18f3970b9503b6b6dcd27c0a",
+  "weights_sha256": "67426daa82f521686c5eb1f727940f64de51a657e236a7a4b93fa620938fb204",
+  "jobs": [
+    [
+      "5c0f0735067a8155d67f53b4f87f8b9dde7130b4c0aeeef50a38011e627f00e9",
+      201307
+    ],
+    [
+      "5c0f0735067a8155d67f53b4f87f8b9dde7130b4c0aeeef50a38011e627f00e9",
+      209307
+    ],
+    [
+      "e218fe3300d125aa7b4df140c10202da6e69d2905ec5c25b16d44789fcf51a11",
+      201307
+    ],
+    [
+      "e218fe3300d125aa7b4df140c10202da6e69d2905ec5c25b16d44789fcf51a11",
+      209307
+    ],
+    [
+      "b614b03a1db3a95714764dd1808decf8d829bd2707e930f4d66f143e1580f26d",
+      201307
+    ],
+    [
+      "b614b03a1db3a95714764dd1808decf8d829bd2707e930f4d66f143e1580f26d",
+      209307
+    ],
+    [
+      "0b5c51dbdc6c789007b3b72b01c00479a6e42869ac23711f8ec04d2806ede0de",
+      201307
+    ],
+    [
+      "0b5c51dbdc6c789007b3b72b01c00479a6e42869ac23711f8ec04d2806ede0de",
+      209307
+    ],
+    [
+      "78c692f00ce8efac7b583131676dae0aec82e329b1f0f38c4dc80bb71b102f62",
+      201307
+    ],
+    [
+      "78c692f00ce8efac7b583131676dae0aec82e329b1f0f38c4dc80bb71b102f62",
+      209307
+    ],
+    [
+      "b617de8b3678f2c35922dd2ab642468abd19607d31022d444aedc67dd94536d4",
+      201307
+    ],
+    [
+      "b617de8b3678f2c35922dd2ab642468abd19607d31022d444aedc67dd94536d4",
+      209307
+    ]
+  ]
+}
