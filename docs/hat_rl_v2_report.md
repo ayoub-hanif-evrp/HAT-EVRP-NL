@@ -61,3 +61,23 @@ The bridge uses the pre-RL detached worktree by default. Supply `--baseline` for
 ```powershell
 python -m rf_nco.rl_v2 dataset/montoya-et-al-2017/tc0c80s12cf1.xml --weights results/hat_rl_v2/ppo-smoke-v2/resume.pt --sha256 67426daa82f521686c5eb1f727940f64de51a657e236a7a4b93fa620938fb204 --seconds 3 --seed 306407
 ```
+
+## 14 December 2026
+
+- The separate charging-kernel recheck replayed 405 archived development orders, compared stock and prepared charging results, verified the deque against quadratic enumeration and found 30 finite cases where endpoint strengthening tightened the bound. No known physically feasible cost was below the strengthened bound in the audited orders. [Kernel recheck](../results/hat_rl_v2/endpoint-kernel-recheck.jsonl)
+- An exhaustive three-route PWL charging fixture establishes the reach of the deferred-repair operator under a native-style route horizon and no payload constraint. The initial objective was 4.780062 h, including 1.916779 h of charging. All 36 one-move completions were physically infeasible. The best of 24 feasible two-move completions cost 3.601934 h, while the best of 64 feasible three-move completions cost 1.665268 h. The continuous frontier priced every distinct order and certified infeasibility where needed. This is a controlled structural result. Competitive value still depends on finding such transitions from the incumbent states of the strong solver at the same time budget. [Fixture and enumeration](../experiments/rl_v2_chain_enumeration.py) · [Exact record](../results/hat_rl_v2/chain-enumeration.json)
+
+### Stage A parallel bridge
+
+The registered matrix completed 252 trajectories without an execution error. Both independent simulators agreed on all 756 returned checkpoints at 1, 10 and 60 seconds. Measured worker time was 4.219 hours across the four-worker block design. Both the original and resumable configurations produced a feasible cover at every cutoff. [Manifest](../results/hat_rl_v2/bridge-main/manifest.json) · [Raw timed trajectories](../results/hat_rl_v2/bridge-main/trials.jsonl)
+
+| Paired contrast at 60 s | Mean saving | 95% paired instance interval |
+| --- | ---: | ---: |
+| A1 strict cache versus pinned A0 | −0.478% | [−0.904%, −0.041%] |
+| A2 weaker endpoints versus pinned A0 | −0.207% | [−0.614%, +0.260%] |
+| A3 strict cache and weaker endpoints versus pinned A0 | −0.545% | [−1.036%, −0.208%] |
+| A4 explicit state versus pinned A0 | −0.069% | [−0.529%, +0.466%] |
+| A5 optional region versus matched strict A1 | +0.132% | [−0.146%, +0.475%] |
+| A6 V1 shared executor versus pinned A0 | −0.274% | [−0.696%, +0.130%] |
+
+Under the strict-cache-only treatment, median unresolved retries reached 6,346.5 and median exact kernel executions rose from 13,568 to 18,197.5. Median accepted local moves fell from 347.5 to 232. The strict-status retry factor accounts for a documented part of the earlier throughput loss. The endpoint-only estimate and the residual scheduling effects remain uncertain. The optional regional treatment did not show a clear gain over the same strict pricing treatment. The fixed-work gate passed, but the A4 wall interval crossed the registered −0.5% boundary. The serial sensitivity and separately registered retry follow-up extend the evidence without changing that margin. [Bridge analysis code](../experiments/rl_v2_bridge_analysis.py) · [Independent follow-up protocol](../configs/hat_rl_v2_retry.json)
