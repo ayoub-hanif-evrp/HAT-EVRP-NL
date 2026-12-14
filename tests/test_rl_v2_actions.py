@@ -1,10 +1,10 @@
+from importlib.util import find_spec
 from time import perf_counter
-from unittest import TestCase, mock
+from unittest import TestCase, mock, skipUnless
 
 from rf_nco.instance import Euclidean, Instance, Kind, Node
 from rf_nco.montoya_pricing import Route
 from rf_nco.rl_v2.chains import Chain, Move, commit
-from rf_nco.rl_v2.dual import lp_duals, reduced_cost
 from rf_nco.rl_v2.master_worker import InterventionWorker
 from rf_nco.rl_v2.state import BridgeSearch, SearchState
 
@@ -50,7 +50,10 @@ class InterventionTests(TestCase):
         self.assertEqual({tuple(sorted(r.order)) for r in state.best}, {(1, 2), (3, 4), (5, 6)})
         self.assertEqual(list(state.search.pool.origins.values()).count('ejection_chain'), 3)
 
+    @skipUnless(find_spec('scipy'), 'Install the optimization extra to run the restricted-master LP test')
     def test_master_dual_sign_and_complementary_slackness(self):
+        from rf_nco.rl_v2.dual import lp_duals, reduced_cost
+
         routes = (Route((1,), 2., ()), Route((2,), 2., ()), Route((1, 2), 3., ()))
         result = lp_duals((1, 2), routes, perf_counter() + 2.)
         self.assertIsNotNone(result)
