@@ -208,14 +208,29 @@ def main(args):
         raise ValueError('Registered counterfactual population incomplete')
     jobs = [(row, seed, args.mode, protocol, settings) for row in cases for seed in settings['search_seeds']]
     Random(protocol['independent_label_seed']).shuffle(jobs)
-    args.output.mkdir(parents=True, exist_ok=False)
-    files = [Path(__file__), BRIDGE, REPLAY, *sorted((ROOT / 'rf_nco/rl_v2').glob('*.py'))]
+    files = [Path(__file__), BRIDGE, REPLAY, ROOT / 'rf_nco/montoya_search.py',
+             ROOT / 'rf_nco/montoya_pricing.py', *sorted((ROOT / 'rf_nco/rl_v2').glob('*.py'))]
+    plan = [[case['fingerprint'], seed] for case, seed, *_ in jobs]
     note = {'mode': args.mode, 'population': population, 'job_count': len(jobs),
+            'jobs': plan,
             'settings': settings, 'menu': protocol['menu'], 'retry_backoff': args.retry_backoff,
             'registry_sha256': sha256(args.registry.read_bytes()).hexdigest(),
             'source_files': {file.relative_to(ROOT).as_posix(): sha256(file.read_bytes()).hexdigest() for file in files}}
-    (args.output / 'manifest.json').write_text(json.dumps(note, indent=2) + '\n', encoding='utf-8')
-    with (args.output / 'trials.jsonl').open('x', encoding='utf-8', newline='\n') as stream:
+    manifest, trials = args.output / 'manifest.json', args.output / 'trials.jsonl'
+    if args.resume:
+        if json.loads(manifest.read_text(encoding='utf-8')) != note:
+            raise ValueError('Resume requires an identical replay plan and solver implementation')
+        records = read_lines(trials) if trials.exists() else []
+        completed = {(row['draw']['fingerprint'], row['seed']) for row in records}
+        if len(completed) != len(records) or completed - set(map(tuple, plan)):
+            raise ValueError('Existing replay ledger does not match the registered jobs')
+        jobs = [job for job in jobs if (job[0]['fingerprint'], job[1]) not in completed]
+        if not jobs:
+            return
+    else:
+        args.output.mkdir(parents=True, exist_ok=False)
+        manifest.write_text(json.dumps(note, indent=2) + '\n', encoding='utf-8')
+    with trials.open('a' if args.resume else 'x', encoding='utf-8', newline='\n') as stream:
         with ProcessPoolExecutor(settings['workers']) as pool:
             pending = {pool.submit(run, job): job for job in jobs}
             for future in as_completed(pending):
@@ -236,5 +251,6 @@ if __name__ == '__main__':
     parser.add_argument('--mode', required=True, choices=('smoke', 'development', 'recheck', 'train_labels'))
     parser.add_argument('--registry', type=Path, default=ROOT / 'results/hat_rl_v2/registry.jsonl')
     parser.add_argument('--retry-backoff', type=int, default=24, choices=(24, 2048))
+    parser.add_argument('--resume', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     main(parser.parse_args())

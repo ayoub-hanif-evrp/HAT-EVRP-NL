@@ -17,3 +17,6 @@
 {"stage":"optimized_bridge","status":"complete","trajectories":72,"validated_checkpoints":216,"errors":0,"actual_worker_hours":1.2067066334167127,"evidence":"bridge-optimized/analysis.json"}
 {"stage":"optimized_bridge_wall_gate","status":"failed","registered_margin_pct":0.5,"a8_saving_pct":0.18257029800019473,"ci95_pct":[-0.20854094302284704,0.5721781381285024],"evidence":"bridge-selection-optimized.json"}
 {"stage":"optimized_bridge_precision","status":"running","registered_trajectories":48,"pooling":"Only identical A8 and pinned A0 with disjoint seeds","protocol":"configs/hat_rl_v2_bridge_precision.json","unchanged_gate_margin_pct":0.5}
+{"stage":"optimized_bridge_precision","status":"complete","trajectories":48,"validated_checkpoints":144,"errors":0,"evidence":"bridge-precision/analysis.json"}
+{"stage":"bridge_wall_gate","status":"passed","registered_margin_pct":0.5,"matched_pairs":48,"instances":12,"a8_saving_pct":0.034707352278457705,"ci95_pct":[-0.26764674694684415,0.28642161150384216],"evidence":"bridge-selection-precision.json"}
+{"stage":"development_replay","status":"running","registered_jobs":48,"retry_backoff_requests":2048,"fit_and_confirmation_pending":true,"manifest":"replay-development/manifest.json"}

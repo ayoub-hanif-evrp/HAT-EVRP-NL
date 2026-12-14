@@ -97,3 +97,13 @@ The 405-order replay returned identical certified bounds, physical prices and st
 The optimized study completed 72 trajectories and validated all 216 checkpoints without errors in 1.207 worker-hours. A8 averaged +0.183% savings against B0, with a 95% interval [−0.209%, +0.572%]. The upper endpoint crosses the registered equivalence margin. A9, which uses strict status and the longer retry backoff, averaged +0.054% against B0, with interval [−0.206%, +0.377%]. This secondary comparison does not replace the A8 gate. It shows no objective superiority for A9. [Optimized study](../results/hat_rl_v2/bridge-optimized/analysis.json) · [Gate record](../results/hat_rl_v2/bridge-selection-optimized.json)
 
 One final seed replication adds 24 matched A8/B0 pairs on the same native development instances. It leaves the code and ±0.5% margin fixed and averages within instance. The pooled analysis accepts only disjoint execution seeds and verified implementation hashes. Full counterfactual replay is queued behind this check. [Replication protocol](../configs/hat_rl_v2_bridge_precision.json)
+
+### Stage A gate passed
+
+The final replication completed 48 trajectories and validated all 144 checkpoints in 0.806 worker-hours. Its stand-alone A8 estimate was −0.113% with interval [−0.650%, +0.430%]. The registered pool of both optimized studies gave +0.035% with interval [−0.268%, +0.286%] across 48 matched pairs and 12 instances. With the pinned fixed-work checks and all validated covers, the pooled interval met the original margin. The strict executor uses the selected 2,048-request retry backoff for the development replay. Its effectiveness remains a separate empirical question. [Independent replication](../results/hat_rl_v2/bridge-precision/analysis.json) · [Final bridge gate](../results/hat_rl_v2/bridge-selection-precision.json)
+
+The first full counterfactual experiment is registered on 24 fresh development draws with two execution seeds. Every branch includes worker startup, intervention overhead, useful continuation and a deadline margin. On interruption, the replay can resume with the original manifest and keep completed and failed records.
+
+```powershell
+python -m experiments.rl_v2_replay --mode development --retry-backoff 2048 --output results/hat_rl_v2/replay-development --resume
+```

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "margin_pct": 0.5,
+  "compatibility": {
+    "treatment": "A8",
+    "control": "A0",
+    "cut_s": 60,
+    "joint_cases": 12,
+    "joint": 48,
+    "only_treatment": 0,
+    "only_control": 0,
+    "neither": 0,
+    "saving_pct": 0.034707352278457705,
+    "ci95": [
+      -0.26764674694684415,
+      0.28642161150384216
+    ],
+    "wins": 8,
+    "ties": 1,
+    "losses": 3
+  },
+  "safe_backoff": 2048,
+  "errors": []
+}

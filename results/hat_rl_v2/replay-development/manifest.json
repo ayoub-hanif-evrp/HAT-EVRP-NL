@@ -1,0 +1,250 @@
+{
+  "mode": "development",
+  "population": "replay_development",
+  "job_count": 48,
+  "jobs": [
+    [
+      "eafc709c7b1f0d3914d987d7f74b8bba08e6b31b2182207b9cf0edadfdb7afae",
+      192223
+    ],
+    [
+      "3be9cfc3c546d3f2ab44c9b6500b25c99e61f838d464fc058615aadbee48324c",
+      192223
+    ],
+    [
+      "6813ce2e1c822f32a68fac906c3b05943b74d6aae2ee9f87f27a812e4b2e273b",
+      180211
+    ],
+    [
+      "8cc16a87a81a4af57e565cb77f9279c94a65730a0c09c6786b7b9f985ae1b9e9",
+      192223
+    ],
+    [
+      "78cdc7390fa0e67a9b48e4ed77a0723763807cdf12cc4603cf92d29921002d4f",
+      180211
+    ],
+    [
+      "38a4fa0e5cd520a9cc96e41514586ee4f946e79db838b12bf2592197f3c798cc",
+      180211
+    ],
+    [
+      "eddccb623faea8a9a43e20bb56f33523a41d33b754f740545bedc808096bad51",
+      180211
+    ],
+    [
+      "279cf671f8255f1d31a7fcc16f7c78bbe6d4a4a5a40de5ca7c7ac71668b2bc87",
+      192223
+    ],
+    [
+      "6503c0292a20ad8e85beb821413531e3ac50644c0a290930d4e352c74a2297fc",
+      180211
+    ],
+    [
+      "8e46438d7d06a66ede7a721caf0b74044e525a6f5755450d0af76331b6dda431",
+      192223
+    ],
+    [
+      "8cc16a87a81a4af57e565cb77f9279c94a65730a0c09c6786b7b9f985ae1b9e9",
+      180211
+    ],
+    [
+      "b84641552d41c9392db86313114350a64b4818adb75917aca15cf6637c78f8e4",
+      192223
+    ],
+    [
+      "666171331b88b20ac742119f1f983ddf57d0c839dc05e0078e41094a78bcc21c",
+      180211
+    ],
+    [
+      "666171331b88b20ac742119f1f983ddf57d0c839dc05e0078e41094a78bcc21c",
+      192223
+    ],
+    [
+      "29f844ec30f3630dbf3d29c7d0be22c049d58bb01c20da0325060b18568fac20",
+      180211
+    ],
+    [
+      "8e46438d7d06a66ede7a721caf0b74044e525a6f5755450d0af76331b6dda431",
+      180211
+    ],
+    [
+      "c394e7bbd7e5d1f4d7dfb989df4e3ce4f5175c1982560382b61844a951a79f50",
+      192223
+    ],
+    [
+      "6503c0292a20ad8e85beb821413531e3ac50644c0a290930d4e352c74a2297fc",
+      192223
+    ],
+    [
+      "78cdc7390fa0e67a9b48e4ed77a0723763807cdf12cc4603cf92d29921002d4f",
+      192223
+    ],
+    [
+      "b0c57313d6cfe4c00fd279094a8c4c015230bc89d3174f79fc3159b88ced2ee8",
+      192223
+    ],
+    [
+      "eddccb623faea8a9a43e20bb56f33523a41d33b754f740545bedc808096bad51",
+      192223
+    ],
+    [
+      "b0c57313d6cfe4c00fd279094a8c4c015230bc89d3174f79fc3159b88ced2ee8",
+      180211
+    ],
+    [
+      "29f844ec30f3630dbf3d29c7d0be22c049d58bb01c20da0325060b18568fac20",
+      192223
+    ],
+    [
+      "657e61a5f00688ba4bb0713427b9b5e049d1fac4d206423a20f1bb358fb62647",
+      192223
+    ],
+    [
+      "ed23e9d6095f58e0cfefd811dbe35bef17a124b3821b5bb2bb6763bd1ec5e728",
+      192223
+    ],
+    [
+      "a0e4b08cf755e9ea95d72622c0c6b3e2e442e4b1e0b5ec4416c70ded344bd83b",
+      192223
+    ],
+    [
+      "7006c37d15abdf1ed4a867f42e93efabe2e71d4257521cfbf40ca518239c82ac",
+      192223
+    ],
+    [
+      "c394e7bbd7e5d1f4d7dfb989df4e3ce4f5175c1982560382b61844a951a79f50",
+      180211
+    ],
+    [
+      "b84641552d41c9392db86313114350a64b4818adb75917aca15cf6637c78f8e4",
+      180211
+    ],
+    [
+      "38a4fa0e5cd520a9cc96e41514586ee4f946e79db838b12bf2592197f3c798cc",
+      192223
+    ],
+    [
+      "4e3933b8781c438027624795dba6b87d14aaeb07a3087d0a9b4f5706a061aca7",
+      180211
+    ],
+    [
+      "7006c37d15abdf1ed4a867f42e93efabe2e71d4257521cfbf40ca518239c82ac",
+      180211
+    ],
+    [
+      "85c5f9cbefaf78f001a60272bf50ac8b625b9adc84c35f2afca685d6dcbb40da",
+      180211
+    ],
+    [
+      "ed23e9d6095f58e0cfefd811dbe35bef17a124b3821b5bb2bb6763bd1ec5e728",
+      180211
+    ],
+    [
+      "3be9cfc3c546d3f2ab44c9b6500b25c99e61f838d464fc058615aadbee48324c",
+      180211
+    ],
+    [
+      "a0e4b08cf755e9ea95d72622c0c6b3e2e442e4b1e0b5ec4416c70ded344bd83b",
+      180211
+    ],
+    [
+      "4e3933b8781c438027624795dba6b87d14aaeb07a3087d0a9b4f5706a061aca7",
+      192223
+    ],
+    [
+      "657e61a5f00688ba4bb0713427b9b5e049d1fac4d206423a20f1bb358fb62647",
+      180211
+    ],
+    [
+      "18bf8be4a350397ad94146ef4856622ab9d973b3d1f40d061f2bb1cfec65f605",
+      192223
+    ],
+    [
+      "6813ce2e1c822f32a68fac906c3b05943b74d6aae2ee9f87f27a812e4b2e273b",
+      192223
+    ],
+    [
+      "279cf671f8255f1d31a7fcc16f7c78bbe6d4a4a5a40de5ca7c7ac71668b2bc87",
+      180211
+    ],
+    [
+      "18bf8be4a350397ad94146ef4856622ab9d973b3d1f40d061f2bb1cfec65f605",
+      180211
+    ],
+    [
+      "eafc709c7b1f0d3914d987d7f74b8bba08e6b31b2182207b9cf0edadfdb7afae",
+      180211
+    ],
+    [
+      "ebb08687ddb8c267ac9583804e8abe9c3e9cd24c62ca047c81e01b2b4ba77296",
+      180211
+    ],
+    [
+      "ebb08687ddb8c267ac9583804e8abe9c3e9cd24c62ca047c81e01b2b4ba77296",
+      192223
+    ],
+    [
+      "cc0e02f3e06971d924e6f67968f9ca5f4e2315afab38d5d6b63556776f482e35",
+      180211
+    ],
+    [
+      "cc0e02f3e06971d924e6f67968f9ca5f4e2315afab38d5d6b63556776f482e35",
+      192223
+    ],
+    [
+      "85c5f9cbefaf78f001a60272bf50ac8b625b9adc84c35f2afca685d6dcbb40da",
+      192223
+    ]
+  ],
+  "settings": {
+    "draws": 24,
+    "sample_s": [
+      5,
+      20,
+      60,
+      150
+    ],
+    "search_seeds": [
+      180211,
+      192223
+    ],
+    "branch_s": 2.0,
+    "workers": 4
+  },
+  "menu": [
+    "continue_b0",
+    "assemble",
+    "region_geo",
+    "region_resource",
+    "region_v1_greedy",
+    "region_v1_sample",
+    "region_random",
+    "region_extended",
+    "destroy",
+    "relocate",
+    "chain_greedy",
+    "chain_random",
+    "dual"
+  ],
+  "retry_backoff": 2048,
+  "registry_sha256": "713e74ee698d195e1fe3b0f137bbf040f93b3a5b18f3970b9503b6b6dcd27c0a",
+  "source_files": {
+    "experiments/rl_v2_replay.py": "6c35c1455a5c8ca20cea76b83195a1def0058e8e8c2c42247ccba26a240f63bb",
+    "configs/hat_rl_v2.json": "f9c64e03332dcc93e2258fdee0fe0f69cbee8b4b71c7baca97bfcac4f4c3e917",
+    "configs/hat_rl_v2_replay.json": "b8daa1950de61dabcd04b6de4c642529adb28857add78defd372daed64904a9b",
+    "rf_nco/montoya_search.py": "94786516a54ead03b4baf604d449c5a160cb7bed161976881735967e75e285e4",
+    "rf_nco/montoya_pricing.py": "7cce3f1904a95d7b10b2959a007fa787151a0de420fd5db23c6ff8d7bca4d620",
+    "rf_nco/rl_v2/__init__.py": "53fb406aa79c5f63fb666126345ca798efadfe1e262020427dc6950563bb2fa7",
+    "rf_nco/rl_v2/__main__.py": "b002c04e526a44d61896148c41a5261768e2589f0819153af2c76af33076d9f0",
+    "rf_nco/rl_v2/actions.py": "a4248eddfdad04d39c998ee36b6e7cebcc9f5cc690fde269b909f11d39c5de01",
+    "rf_nco/rl_v2/chains.py": "c25d803847aa58194170b2b1a1cfbf2163463a763a71a02e4209fd60e48085ca",
+    "rf_nco/rl_v2/dual.py": "81a76c2440a6dcd86af1025bde3ce35ada83e43906397d2eaab9da4c3009bebf",
+    "rf_nco/rl_v2/environment.py": "6529d54f275c29886f53f18226a3b081388ea580235ea74574014d3fd1392a58",
+    "rf_nco/rl_v2/features.py": "7a0a450198977e8283fa70873f590dd55feff5e855a4060afa631bcfdc182265",
+    "rf_nco/rl_v2/master_worker.py": "d705c32ec4afbf24d542022c9c0bb5990a2338e71a13627e3b86ede0f0039bba",
+    "rf_nco/rl_v2/policy.py": "453e1de85dda79f1d042ccae0253abacb851a85b163d8e630aff270da06493ff",
+    "rf_nco/rl_v2/pricing.py": "7aefe68249c3aca31504b46554ba17c46ce982645be94eacd117ef15c09928a2",
+    "rf_nco/rl_v2/region.py": "6582fce75c2629dd09c3f3013860a1faed8348717d5323e3eddb251a4d276688",
+    "rf_nco/rl_v2/state.py": "79050623d37de9dec99ccc87e6f6c285cf6ae069c5ff798ac12684a45c2ab283"
+  }
+}

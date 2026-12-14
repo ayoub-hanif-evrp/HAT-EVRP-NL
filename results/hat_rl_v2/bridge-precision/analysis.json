@@ -1,0 +1,76 @@
+{
+  "contrasts": [
+    {
+      "treatment": "A8",
+      "control": "A0",
+      "cut_s": 1,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": -0.4733286346744396,
+      "ci95": [
+        -1.6975409033415427,
+        0.23690278411468815
+      ],
+      "wins": 2,
+      "ties": 8,
+      "losses": 2
+    },
+    {
+      "treatment": "A8",
+      "control": "A0",
+      "cut_s": 10,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": -0.6533660514244312,
+      "ci95": [
+        -1.3275350587664152,
+        -0.05628421534134599
+      ],
+      "wins": 4,
+      "ties": 0,
+      "losses": 8
+    },
+    {
+      "treatment": "A8",
+      "control": "A0",
+      "cut_s": 60,
+      "joint_cases": 12,
+      "joint": 24,
+      "only_treatment": 0,
+      "only_control": 0,
+      "neither": 0,
+      "saving_pct": -0.11315559344327931,
+      "ci95": [
+        -0.6498465066755537,
+        0.42957877673465467
+      ],
+      "wins": 5,
+      "ties": 1,
+      "losses": 6
+    }
+  ],
+  "median_effort": {
+    "A0": {
+      "unresolved_deferred": 0.0,
+      "unresolved_retries": 0.0,
+      "oracle_solver_executions": 22469.5,
+      "local_moves": 564.0
+    },
+    "A8": {
+      "unresolved_deferred": 0.0,
+      "unresolved_retries": 0.0,
+      "oracle_solver_executions": 21636.0,
+      "local_moves": 571.5
+    }
+  },
+  "errors": [],
+  "completed": 48,
+  "validated_checkpoints": 144,
+  "worker_hours": 0.8064629364166629
+}
