@@ -28,10 +28,10 @@ class Menu:
     targets: tuple
 
 
-def _features(state, telemetry, phase):
+def _features(state, telemetry, phase, decision_deadline=None):
     s = state.search
     elapsed = max(0., perf_counter() - state.started)
-    remaining = max(0., state.end - perf_counter())
+    remaining = max(0., (state.end if decision_deadline is None else decision_deadline) - perf_counter())
     first, last = state.history[0], state.history[-1]
     distinct_support = len(s.pool.columns) / len(s.customers)
     requested = max(1, s.p.counts['pricing_requests'])
@@ -66,14 +66,14 @@ def _menu(rows, locations, operators, effort_masks, context, targets):
 
 
 def macro_menu(state, telemetry, *, allow_dual=True, closure_search=False, effort_seconds=None,
-               screened_closure=False):
+               screened_closure=False, decision_deadline=None):
     s, inst = state.search, state.search.i
     horizon = inst.horizon_h
     travel = inst.travel_h
     origin = inst.nodes[0]
     scale = inst.euclidean.speed_kmph * horizon
     rows, locations, operators, effort_masks, targets = [], [], [], [], []
-    remaining = max(0., state.end - perf_counter())
+    remaining = max(0., (state.end if decision_deadline is None else decision_deadline) - perf_counter())
 
     def append(op, target, point, desc=(), physical=(), efforts=(True, True, True)):
         if effort_seconds is not None:
@@ -125,10 +125,11 @@ def macro_menu(state, telemetry, *, allow_dual=True, closure_search=False, effor
             append('assemble', True, (0., 0.), (.5,), efforts=(True, remaining >= .4, remaining >= .75))
         if allow_dual and remaining >= .45:
             append('dual', None, (0., 0.), efforts=(True, remaining >= .85, remaining >= 1.45))
-    return _menu(rows, locations, operators, effort_masks, _features(state, telemetry, 0.), targets)
+    context = _features(state, telemetry, 0., decision_deadline)
+    return _menu(rows, locations, operators, effort_masks, context, targets)
 
 
-def pointer_menu(state, telemetry, draft, proposals):
+def pointer_menu(state, telemetry, draft, proposals, *, decision_deadline=None):
     inst = state.search.i
     horizon = inst.horizon_h
     pending = draft.pending[0] if isinstance(draft.pending, tuple) else draft.pending
@@ -156,11 +157,11 @@ def pointer_menu(state, telemetry, draft, proposals):
     rows.append(stop)
     positions.append((0., 0.))
     return _menu(rows, positions, [OPERATORS.index('inside_chain')] * len(rows),
-                 [(True, False, False)] * len(rows), _features(state, telemetry, 1.),
+                 [(True, False, False)] * len(rows), _features(state, telemetry, 1., decision_deadline),
                  (*range(len(proposals)), None))
 
 
-def column_menu(state, telemetry, order, moves):
+def column_menu(state, telemetry, order, moves, *, decision_deadline=None):
     inst = state.search.i
     horizon = inst.horizon_h
     origin = inst.nodes[order[-1]]
@@ -179,5 +180,5 @@ def column_menu(state, telemetry, order, moves):
     rows.append(stop)
     positions.append((0., 0.))
     return _menu(rows, positions, [OPERATORS.index('inside_dual')] * len(rows),
-                 [(True, False, False)] * len(rows), _features(state, telemetry, 2.),
+                 [(True, False, False)] * len(rows), _features(state, telemetry, 2., decision_deadline),
                  (*range(len(moves)), None))

@@ -123,6 +123,7 @@ def evaluate(instance, snapshot, spec, path, seed):
                           expose_choices=True, retry_backoff=spec['retry_backoff'],
                           respect_residual_horizon=(spec.get('respect_residual_horizon', False)
                                                     and arm != 'ppo-sampled-parent-clock'),
+                          observation_clock_only=spec.get('observation_clock_only', False),
                           screened_closure=arm.endswith('-screened'))
         checked = checked_cover(instance, run.result.routes, run.result.objective_h,
                                 max(0., run.result.history[-1][0]-snapshot.elapsed), cut)
@@ -185,10 +186,11 @@ def main(args):
                                             r['arms']['legacy-beam']['saving_pct']] for r in valid})
     elif valid:
         large = [r for r in valid if r['size'] >= 160]
-        for arm in spec['decoders'][1:]:
-            quant[arm] = paired_interval({r['id']: [100*(r['arms']['continue']['verified']['objective_h'] -
-                r['arms'][arm]['verified']['objective_h'])/r['arms']['continue']['verified']['objective_h']]
-                                          for r in large})
+        if 'continue' in spec['decoders']:
+            for arm in (arm for arm in spec['decoders'] if arm != 'continue'):
+                quant[arm] = paired_interval({r['id']: [100*(r['arms']['continue']['verified']['objective_h'] -
+                    r['arms'][arm]['verified']['objective_h'])/r['arms']['continue']['verified']['objective_h']]
+                                              for r in large})
         analytical = [name for name in spec['decoders'] if name.startswith('analytic')]
         learned = [name for name in spec['decoders'] if name.startswith('ppo')]
         for arm in learned:

@@ -106,8 +106,9 @@ class InterventionTests(TestCase):
 
     def test_residual_effort_menu_masks_options_that_cannot_fit(self):
         state = self.setup_chain()
-        with mock.patch('rf_nco.rl_v2.features.perf_counter', return_value=state.end-.32):
-            menu = macro_menu(state, {}, closure_search=True, effort_seconds=CLOSURE_SECONDS)
+        with mock.patch('rf_nco.rl_v2.features.perf_counter', return_value=state.end-1.32):
+            menu = macro_menu(state, {}, closure_search=True, effort_seconds=CLOSURE_SECONDS,
+                              decision_deadline=state.end-1.)
         self.assertAlmostEqual(expm1(6*float(menu.context[1])), .32, places=6)
         self.assertNotIn(OPERATORS.index('dual'), menu.operators)
         self.assertIn(OPERATORS.index('chain'), menu.operators)

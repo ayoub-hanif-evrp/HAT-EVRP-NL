@@ -1,0 +1,18 @@
+{
+  "comparisons": {
+    "corrected vs parent clock": {
+      "instances": 1,
+      "pct": 0.7192596210366387,
+      "ci95": [
+        0.7192596210366387,
+        0.7192596210366387
+      ],
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    }
+  },
+  "jobs": 1,
+  "errors": [],
+  "worker_s": 51.52174430002924
+}

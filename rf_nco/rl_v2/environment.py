@@ -132,7 +132,8 @@ def learned_selector(model, generator, *, greedy=False):
 
 
 def _transition(state, worker, until, decision_start, selection, menu, decide, telemetry, deterioration,
-                closure_search=False, chain_decoder='sequence', screened_closure=False):
+                closure_search=False, chain_decoder='sequence', screened_closure=False,
+                decision_deadline=None):
     op, target_index, effort = selection.action
     option = OPERATORS[op]
     target = menu.targets[target_index]
@@ -147,14 +148,15 @@ def _transition(state, worker, until, decision_start, selection, menu, decide, t
         status = 'incumbent' if intervene_region(state, target, switch, worker) else 'complete'
     elif option == 'chain':
         def choose(draft, proposals):
-            pointer = pointer_menu(state, telemetry, draft, proposals)
+            pointer = pointer_menu(state, telemetry, draft, proposals, decision_deadline=decision_deadline)
             micro = decide(pointer, telemetry)
             record.append((pointer, micro))
             return pointer.targets[micro.action[1]]
 
         if closure_search:
             def score(draft, proposals):
-                values = decide.pointer_scores(pointer_menu(state, telemetry, draft, proposals))
+                pointer = pointer_menu(state, telemetry, draft, proposals, decision_deadline=decision_deadline)
+                values = decide.pointer_scores(pointer)
                 return values[:len(proposals)]
 
             status = segment_action(state, target, (2, 3, 4)[effort], switch,
@@ -169,7 +171,7 @@ def _transition(state, worker, until, decision_start, selection, menu, decide, t
         status = 'incumbent' if explicit_assembly(state, switch, worker, regional=target) else 'complete'
     elif option == 'dual' and perf_counter() < switch:
         def choose_column(order, candidates):
-            pointer = column_menu(state, telemetry, order, candidates)
+            pointer = column_menu(state, telemetry, order, candidates, decision_deadline=decision_deadline)
             micro = decide(pointer, telemetry)
             record.append((pointer, micro))
             return pointer.targets[micro.action[1]]
@@ -184,7 +186,7 @@ def _transition(state, worker, until, decision_start, selection, menu, decide, t
 def run_episode(instance, seed, cuts, decide, *, collect=False, allow_dual=True, snapshot=None,
                 remaining_limit=None, deterioration=.001, retry_backoff=DEPLOYMENT_RETRY_BACKOFF,
                 closure_search=False, chain_decoder='sequence', expose_choices=False,
-                respect_residual_horizon=False, screened_closure=False):
+                respect_residual_horizon=False, screened_closure=False, observation_clock_only=False):
     if collect and chain_decoder != 'sequence':
         raise ValueError('On-policy likelihood requires the sampled sequence decoder')
     optimization_dependencies()
@@ -196,8 +198,9 @@ def run_episode(instance, seed, cuts, decide, *, collect=False, allow_dual=True,
         state = SearchState.restore(snapshot, now=started)
     end = state.end if remaining_limit is None else min(state.end, started + remaining_limit)
     until = end - RETURN_MARGIN
-    if respect_residual_horizon:
+    if respect_residual_horizon and not observation_clock_only:
         state.end = until
+    decision_deadline = until if respect_residual_horizon else None
     effort_seconds = (CLOSURE_SECONDS if closure_search else SECONDS) if respect_residual_horizon else None
     worker = InterventionWorker()
     trace, telemetry, counts = [], {}, Counter()
@@ -212,11 +215,12 @@ def run_episode(instance, seed, cuts, decide, *, collect=False, allow_dual=True,
         while state.best and perf_counter() < until:
             began = perf_counter()
             menu = macro_menu(state, telemetry, allow_dual=allow_dual, closure_search=closure_search,
-                              effort_seconds=effort_seconds, screened_closure=screened_closure)
+                              effort_seconds=effort_seconds, screened_closure=screened_closure,
+                              decision_deadline=decision_deadline)
             selected = decide(menu, telemetry)
             op, status, immediate, before, path = _transition(
                 state, worker, until, began, selected, menu, decide, telemetry, deterioration,
-                closure_search, chain_decoder, screened_closure,
+                closure_search, chain_decoder, screened_closure, decision_deadline,
             )
             delta = 100 * (before - state.value) / first_h
             if delta < -1e-9:

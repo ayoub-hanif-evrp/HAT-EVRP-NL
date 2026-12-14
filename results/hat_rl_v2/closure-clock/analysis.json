@@ -1,0 +1,161 @@
+{
+  "comparisons": {
+    "analytic-beam": {
+      "instances": 4,
+      "pct": -0.009975909352146525,
+      "ci95": [
+        -0.2105040162144549,
+        0.1805762881580153
+      ],
+      "wins": 1,
+      "ties": 2,
+      "losses": 1
+    },
+    "ppo-sampled": {
+      "instances": 4,
+      "pct": -0.323762029347753,
+      "ci95": [
+        -0.879571995240833,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 2,
+      "losses": 2
+    },
+    "ppo-sampled-parent-clock": {
+      "instances": 4,
+      "pct": -0.08918488140227468,
+      "ci95": [
+        -0.17836976280454936,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 2,
+      "losses": 2
+    },
+    "analytic-beam-screened": {
+      "instances": 4,
+      "pct": -0.07586840542859845,
+      "ci95": [
+        -0.4081815044438106,
+        0.1805762881580153
+      ],
+      "wins": 1,
+      "ties": 2,
+      "losses": 1
+    },
+    "ppo-sampled-screened": {
+      "instances": 4,
+      "pct": -0.2515457289132654,
+      "ci95": [
+        -0.6677391886712756,
+        0.0032107298226037475
+      ],
+      "wins": 1,
+      "ties": 1,
+      "losses": 2
+    },
+    "ppo-sampled vs analytic-beam": {
+      "instances": 4,
+      "pct": -0.31338096690867734,
+      "ci95": [
+        -0.6671953483539994,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 2,
+      "losses": 2
+    },
+    "ppo-sampled vs analytic-beam-screened": {
+      "instances": 4,
+      "pct": -0.24726214169454863,
+      "ci95": [
+        -0.49452428338909726,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 2,
+      "losses": 2
+    },
+    "ppo-sampled-parent-clock vs analytic-beam": {
+      "instances": 4,
+      "pct": -0.07946036863535899,
+      "ci95": [
+        -0.2729475523720326,
+        0.034566446465955636
+      ],
+      "wins": 1,
+      "ties": 2,
+      "losses": 1
+    },
+    "ppo-sampled-parent-clock vs analytic-beam-screened": {
+      "instances": 4,
+      "pct": -0.013954750574476926,
+      "ci95": [
+        -0.2729475523720326,
+        0.23108330064860183
+      ],
+      "wins": 1,
+      "ties": 2,
+      "losses": 1
+    },
+    "ppo-sampled-screened vs analytic-beam": {
+      "instances": 4,
+      "pct": -0.2413622969210355,
+      "ci95": [
+        -0.48593532366467684,
+        0.00321072982260584
+      ],
+      "wins": 1,
+      "ties": 1,
+      "losses": 2
+    },
+    "ppo-sampled-screened vs analytic-beam-screened": {
+      "instances": 4,
+      "pct": -0.17542805546171547,
+      "ci95": [
+        -0.3540668407460368,
+        0.00321072982260584
+      ],
+      "wins": 1,
+      "ties": 1,
+      "losses": 2
+    },
+    "corrected vs parent clock": {
+      "instances": 4,
+      "pct": -0.2340284587025121,
+      "ci95": [
+        -0.7020853761075363,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 3,
+      "losses": 1
+    },
+    "ppo-sampled-screened vs ppo-sampled": {
+      "instances": 4,
+      "pct": 0.0713978008065802,
+      "ci95": [
+        0.0,
+        0.20937730768583185
+      ],
+      "wins": 2,
+      "ties": 2,
+      "losses": 0
+    },
+    "analytic-beam-screened vs analytic-beam": {
+      "instances": 4,
+      "pct": -0.06570807190267591,
+      "ci95": [
+        -0.19712421570802774,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 3,
+      "losses": 1
+    }
+  },
+  "jobs": 4,
+  "errors": [],
+  "worker_s": 290.9665372999734
+}

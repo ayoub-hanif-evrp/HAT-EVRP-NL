@@ -1,0 +1,11 @@
+{
+  "native_covers": 96,
+  "mature_training_covers": 36,
+  "validators": [
+    "kWh physical replay",
+    "Wh physical replay"
+  ],
+  "checkpoint_sha256": "c29b815494e4a2866b78988856f4a3ef53ba92dc7a027ddcb8f61dcd6530d908",
+  "worker_s": 1791.2742597998586,
+  "locked_confirmation_opened": false
+}

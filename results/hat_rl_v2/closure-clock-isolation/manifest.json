@@ -1,0 +1,20 @@
+{
+  "protocol_sha256": "63d10750957af38164fa3ce6acd0ff934aa8e921f6c2b9b3873590002604b901",
+  "mode": "transfer",
+  "weights_sha256": "c29b815494e4a2866b78988856f4a3ef53ba92dc7a027ddcb8f61dcd6530d908",
+  "code_sha256": {
+    "rf_nco/rl_v2/closure.py": "7ece60f89be732dc682e38dad889223183eaa11fd09029ac225dfabf1bcd332a",
+    "rf_nco/rl_v2/environment.py": "33c892699c98fdf430d3af02c3f4c0906a1c29fb20cb972530f8fadae44ffe12",
+    "rf_nco/rl_v2/features.py": "10c3896821611e76a3a272554634a5f34cf7d623171209982df726cc4304609a",
+    "experiments/rl_v2_closure_study.py": "aaa62a1d76f82ccbe92730a23e7b1127fa299fd955c55188bdf1e54e5580d355"
+  },
+  "seed_by_case": {
+    "tc1c320s24cf2": 759923
+  },
+  "cases": [
+    [
+      "tc1c320s24cf2",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ]
+  ]
+}

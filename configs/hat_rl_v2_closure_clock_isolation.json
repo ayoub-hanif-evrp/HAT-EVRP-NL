@@ -1,0 +1,13 @@
+{
+  "scope": "Single-case 320-customer developmental diagnosis without changing the classical scheduler.",
+  "retry_backoff": 2048,
+  "source_seconds": 35,
+  "residual_seconds": 6,
+  "workers": 1,
+  "transfer_cases": ["tc1c320s24cf2"],
+  "search_seed": 759923,
+  "respect_residual_horizon": true,
+  "observation_clock_only": true,
+  "decoders": ["ppo-sampled", "ppo-sampled-parent-clock"],
+  "primary": "Correct only the policy observations and effort masks. Compare verified objectives under shared scheduler, checkpoint, routing seed and six-second residual window. The single-pair result is diagnostic."
+}
