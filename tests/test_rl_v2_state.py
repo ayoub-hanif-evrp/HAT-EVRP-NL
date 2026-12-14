@@ -135,6 +135,9 @@ class BridgeStateTests(TestCase):
         second = branch.reference._oracle._adapter.prepared
         self.assertIsNot(first.pair.entries, second.pair.entries)
         self.assertEqual(tuple(first.pair.entries), tuple(second.pair.entries))
+        one, two = next(iter(second.pair.entries.values()))
+        self.assertFalse(one.flags.writeable)
+        self.assertFalse(two.flags.writeable)
 
     def test_late_candidate_does_not_change_any_incumbent(self):
         instance = native_fixture()

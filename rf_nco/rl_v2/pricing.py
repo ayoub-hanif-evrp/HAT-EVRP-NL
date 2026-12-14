@@ -15,14 +15,27 @@ class BoundCache:
         self.capacity = capacity
         self.entries = OrderedDict(entries)
 
-    def __call__(self, *key):
-        if key in self.entries:
-            self.entries.move_to_end(key)
-            return self.entries[key]
-        value = self.entries[key] = self.function(*key)
-        if len(self.entries) > self.capacity:
-            self.entries.popitem(last=False)
+    def __call__(self, first, second):
+        entries = self.entries
+        key = first, second
+        value = entries.get(key)
+        if value is not None:
+            entries.move_to_end(key)
+            return value
+        value = entries[key] = self.function(first, second)
+        if len(entries) > self.capacity:
+            entries.popitem(last=False)
         return value
+
+
+def _pair_cache(graph, entries=()):
+    def immutable_pair(first, second):
+        one, two = graph._pair(first, second)
+        one.setflags(write=False)
+        two.setflags(write=False)
+        return one, two
+
+    return BoundCache(immutable_pair, 1024, entries)
 
 
 def _clone_reference(reference):
@@ -36,7 +49,7 @@ def _clone_reference(reference):
         if graph is not None:
             # Prepared graph data and the arrays returned by _pair are read-only.
             clone = oracle._adapter.prepared = copy(graph)
-            clone.pair = BoundCache(clone._pair, graph.pair.capacity, graph.pair.entries)
+            clone.pair = _pair_cache(clone, graph.pair.entries)
     return target
 
 
@@ -60,10 +73,12 @@ class BridgePricing(MontoyaPricing):
         reference = super().make_reference()
         if reference._oracle._adapter is not None:
             graph = reference._oracle._adapter.prepared
-            graph.pair = BoundCache(graph._pair, 1024)
+            graph.pair = _pair_cache(graph)
         return reference
 
     def price(self, order, deadline, *, recover=False):
+        if not self.strict_status:
+            return MontoyaPricing.price(self, order, deadline, recover=recover)
         if perf_counter() >= deadline:
             return super().price(order, deadline, recover=recover)
         self.requests += 1
@@ -78,7 +93,7 @@ class BridgePricing(MontoyaPricing):
         route = super().price(order, deadline, recover=recover)
         if route is not None:
             self.counts['feasible_prices'] += 1
-        elif self.strict_status and (
+        elif (
             self.counts['unknown'] + self.counts['error'] + self.counts['timeout'] > unresolved
         ):
             self.retry_queue[order] = self.requests + self.backoff

@@ -69,11 +69,15 @@ class MontoyaPricing:
                                             for row,ranking in zip(self.matrix,self.station_ranks,strict=True))
 
     def _endpoint(self, source, target):
-        row = self.matrix[source]
+        matrix = self.matrix
+        row = matrix[source]
+        direct = row[target]
         best = inf
         record = []
         for s in self.station_ranks[source]:
-            best = min(best,max(0.,row[s]+self.matrix[s][target]-row[target]))
+            candidate = row[s]+matrix[s][target]-direct
+            if candidate < best:
+                best = max(0., candidate)
             record.append(best)
         return tuple(record)
 
@@ -128,14 +132,18 @@ class MontoyaPricing:
         self.counts['gap_bounds'] += 1
         self.prepare_gaps()
         seq = (0,*order,0)
-        access, detour = self.access, self.detour
+        access, detour, matrix = self.access, self.detour, self.matrix
         prefix = [0.]
         for a,b in zip(seq,seq[1:]):
-            prefix.append(prefix[-1] + self.matrix[a][b])
+            prefix.append(prefix[-1] + matrix[a][b])
         reach = self.range+self.range_slack
         end = prefix[-1]
         arrival = deque()
         best = inf
+        use_endpoints = self.endpoint_access
+        if use_endpoints:
+            limits, endpoint = self.station_limits, self.endpoint
+            stations = len(self.i.stations)
         for gap,(a,b) in enumerate(zip(seq,seq[1:])):
             first = prefix[gap]+access[a]
             threshold = first-reach
@@ -143,12 +151,21 @@ class MontoyaPricing:
                 arrival.popleft()
             incoming = arrival[0][1] if arrival else inf
             middle = detour[a][b]
-            if self.endpoint_access:
-                begin = self.admissible_endpoint(a,b,reach-prefix[gap]) if first<=reach else inf
-                tail = self.admissible_endpoint(b,a,reach-end+prefix[gap+1]) if end-prefix[gap+1]+access[b]<=reach else inf
-            else:
-                begin = middle if first<=reach else inf
-                tail = middle if end-prefix[gap+1]+access[b]<=reach else inf
+            begin = tail = inf
+            if first <= reach:
+                if use_endpoints:
+                    at = bisect_right(limits[a], reach-prefix[gap])
+                    if at:
+                        begin = middle if at == stations else endpoint(a,b)[at-1]
+                else:
+                    begin = middle
+            if end-prefix[gap+1]+access[b] <= reach:
+                if use_endpoints:
+                    at = bisect_right(limits[b], reach-end+prefix[gap+1])
+                    if at:
+                        tail = detour[b][a] if at == stations else endpoint(b,a)[at-1]
+                else:
+                    tail = middle
             value = min(begin,incoming+middle)
             best = min(best,incoming+tail,max(begin,tail))
             if value < best:

@@ -1,0 +1,160 @@
+{
+  "mode": "serial",
+  "cuts": [
+    1,
+    10,
+    60
+  ],
+  "workers": 1,
+  "source_commit": "e3baa48f87c53edc4b4aa544f58474bdf48f5513",
+  "source_diff_sha256": "19f8a6891b8f1589f872bac91a46e0f195618060d68f0b97532d417c532da643",
+  "source_files": {
+    "experiments/rl_v2_bridge.py": "3134e88346c9e6494246f54fdfa2350fa3eac84cf26e6b6560540a21ee64b061",
+    "rf_nco/montoya_search.py": "94786516a54ead03b4baf604d449c5a160cb7bed161976881735967e75e285e4",
+    "rf_nco/montoya_pricing.py": "0967d65d75c5714be09b901b508a73b669051d29f8d754f788806d57edc2d0a4",
+    "rf_nco/rl_v2/__init__.py": "53fb406aa79c5f63fb666126345ca798efadfe1e262020427dc6950563bb2fa7",
+    "rf_nco/rl_v2/__main__.py": "b002c04e526a44d61896148c41a5261768e2589f0819153af2c76af33076d9f0",
+    "rf_nco/rl_v2/actions.py": "a4248eddfdad04d39c998ee36b6e7cebcc9f5cc690fde269b909f11d39c5de01",
+    "rf_nco/rl_v2/chains.py": "c25d803847aa58194170b2b1a1cfbf2163463a763a71a02e4209fd60e48085ca",
+    "rf_nco/rl_v2/dual.py": "81a76c2440a6dcd86af1025bde3ce35ada83e43906397d2eaab9da4c3009bebf",
+    "rf_nco/rl_v2/environment.py": "6529d54f275c29886f53f18226a3b081388ea580235ea74574014d3fd1392a58",
+    "rf_nco/rl_v2/features.py": "7a0a450198977e8283fa70873f590dd55feff5e855a4060afa631bcfdc182265",
+    "rf_nco/rl_v2/master_worker.py": "d705c32ec4afbf24d542022c9c0bb5990a2338e71a13627e3b86ede0f0039bba",
+    "rf_nco/rl_v2/policy.py": "453e1de85dda79f1d042ccae0253abacb851a85b163d8e630aff270da06493ff",
+    "rf_nco/rl_v2/pricing.py": "c229204f8bc64eb29c61ce6b39245bf523a7826680142e78de7445a7b2551738",
+    "rf_nco/rl_v2/region.py": "6582fce75c2629dd09c3f3013860a1faed8348717d5323e3eddb251a4d276688",
+    "rf_nco/rl_v2/state.py": "79050623d37de9dec99ccc87e6f6c285cf6ae069c5ff798ac12684a45c2ab283"
+  },
+  "baseline": "e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f",
+  "protocol_sha256": "f9c64e03332dcc93e2258fdee0fe0f69cbee8b4b71c7baca97bfcac4f4c3e917",
+  "python": "3.12.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "jobs": [
+    [
+      "tc0c160s16cf4",
+      45091,
+      "A3",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc0c160s16cf4",
+      45091,
+      "A4",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc0c160s16cf4",
+      45091,
+      "A5",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc0c160s16cf4",
+      45091,
+      "A6",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc0c160s16cf4",
+      45091,
+      "A1",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc0c160s16cf4",
+      45091,
+      "A2",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc0c160s16cf4",
+      45091,
+      "A0",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc0c80s12cf1",
+      45091,
+      "A1",
+      "8cbb90fdc6b3057153890daf840e03fe6d2579e93fb0504ce6cb49278ed4434a"
+    ],
+    [
+      "tc0c80s12cf1",
+      45091,
+      "A4",
+      "8cbb90fdc6b3057153890daf840e03fe6d2579e93fb0504ce6cb49278ed4434a"
+    ],
+    [
+      "tc0c80s12cf1",
+      45091,
+      "A2",
+      "8cbb90fdc6b3057153890daf840e03fe6d2579e93fb0504ce6cb49278ed4434a"
+    ],
+    [
+      "tc0c80s12cf1",
+      45091,
+      "A5",
+      "8cbb90fdc6b3057153890daf840e03fe6d2579e93fb0504ce6cb49278ed4434a"
+    ],
+    [
+      "tc0c80s12cf1",
+      45091,
+      "A3",
+      "8cbb90fdc6b3057153890daf840e03fe6d2579e93fb0504ce6cb49278ed4434a"
+    ],
+    [
+      "tc0c80s12cf1",
+      45091,
+      "A6",
+      "8cbb90fdc6b3057153890daf840e03fe6d2579e93fb0504ce6cb49278ed4434a"
+    ],
+    [
+      "tc0c80s12cf1",
+      45091,
+      "A0",
+      "8cbb90fdc6b3057153890daf840e03fe6d2579e93fb0504ce6cb49278ed4434a"
+    ],
+    [
+      "tc1c320s24cf2",
+      45091,
+      "A1",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ],
+    [
+      "tc1c320s24cf2",
+      45091,
+      "A3",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ],
+    [
+      "tc1c320s24cf2",
+      45091,
+      "A5",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ],
+    [
+      "tc1c320s24cf2",
+      45091,
+      "A6",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ],
+    [
+      "tc1c320s24cf2",
+      45091,
+      "A4",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ],
+    [
+      "tc1c320s24cf2",
+      45091,
+      "A0",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ],
+    [
+      "tc1c320s24cf2",
+      45091,
+      "A2",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ]
+  ]
+}

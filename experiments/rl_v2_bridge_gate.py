@@ -7,6 +7,7 @@ from pathlib import Path
 from experiments.rl_benchmark import read_lines
 from experiments.rl_v2_bridge import CONFIG
 from experiments.rl_v2_bridge_analysis import paired, summarize
+from experiments.rl_v2_retry_bridge import OPTIMIZED
 
 
 def gate(root, output):
@@ -42,9 +43,33 @@ def gate(root, output):
         stream.write('\n')
 
 
+def optimized_gate(root, output):
+    spec = json.loads(OPTIMIZED.read_text(encoding='utf-8'))
+    timed = json.loads((root / 'bridge-optimized' / 'analysis.json').read_text(encoding='utf-8'))
+    manifest = json.loads((root / 'bridge-optimized' / 'manifest.json').read_text(encoding='utf-8'))
+    fixed = json.loads((root / 'bridge-fixed-optimized.json').read_text(encoding='utf-8'))
+    compatibility = next(row for row in timed['contrasts'] if row['treatment'] == 'A8'
+                         and row['control'] == 'A0' and row['cut_s'] == spec['cuts_s'][-1])
+    lo, hi = compatibility['ci95']
+    margin = spec['compatibility_margin_pct']
+    jobs = len(manifest['jobs'])
+    passed = (not timed['errors'] and timed['completed'] == jobs
+              and timed['validated_checkpoints'] == jobs * len(spec['cuts_s'])
+              and all(row['exact_replay'] for row in fixed['records'])
+              and compatibility['joint'] * len(spec['arms']) == jobs
+              and lo is not None and -margin <= lo <= hi <= margin)
+    selection = {'passed': passed, 'margin_pct': margin, 'compatibility': compatibility,
+                 'safe_backoff': spec['retry_request_backoff']}
+    with output.open('x', encoding='utf-8') as stream:
+        json.dump(selection, stream, indent=2, allow_nan=False)
+        stream.write('\n')
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--optimized', action='store_true')
     args = parser.parse_args()
-    gate(args.root, args.output)
+    evaluate = optimized_gate if args.optimized else gate
+    evaluate(args.root, args.output)

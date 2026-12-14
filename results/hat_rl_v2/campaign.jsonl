@@ -1,0 +1,16 @@
+{"stage":"audit","status":"complete","reference_commit":"aaf27bd095c6bcfcdebec12b41d2829e70f9ec21","baseline_commit":"e2d969d8b0541c24d27f3c2660b8c6e0ac084b9f","journal":"docs/hat_rl_v2_report.md"}
+{"stage":"bridge_fixed_work","status":"complete","exact_pinned_replays":3,"evidence":"bridge-fixed.json"}
+{"stage":"bridge_parallel","status":"complete","trajectories":252,"validated_checkpoints":756,"errors":0,"actual_worker_hours":4.218844896666641,"manifest":"bridge-main/manifest.json","evidence":"bridge-main/trials.jsonl"}
+{"stage":"bridge_wall_gate","status":"pending","initial_a4_relative_saving_pct":-0.0687,"initial_ci95_pct":[-0.5285,0.4659],"registered_margin_pct":0.5,"next_evidence":["bridge-serial","bridge-retry"]}
+{"stage":"pricing_retry_calibration","status":"complete","backoff_24_executions":230,"backoff_2048_executions":148,"feasible_requests_in_each_arm":1200,"evidence":"pricing-retry-calibration.json","follow_up_protocol":"configs/hat_rl_v2_retry.json"}
+{"stage":"replay_pipeline","status":"verified","failed_initial_rows":"replay-smoke/trials.jsonl","first_corrected":"replay-smoke-v2/analysis.json","timing_repair":"replay-smoke-v3/analysis.json","timing_repair_validated_branches":39,"timing_repair_late_branches":1,"development_replay_pending":true}
+{"stage":"chain_enumeration","status":"complete","scope":"one fixture, exhaustive restricted neighborhoods","initial_h":4.780062069732686,"best_two_moves_h":3.6019341848215785,"best_three_moves_h":1.665267518154912,"evidence":"chain-enumeration.json"}
+{"stage":"ppo_smoke","status":"complete","episodes":4,"transitions":15,"optimizer_steps":6,"evidence":"ppo-smoke-v2/training.jsonl","resumable_checkpoint":"ppo-smoke-v2/resume.pt"}
+{"stage":"warmed_dual_pointer_probe","status":"complete","pointer_decisions":72,"new_negative_reduced_cost_columns":2,"integer_incumbent_improvements":2,"evidence":"dual-warm-probe.jsonl","comparative_attribution":"pending"}
+{"stage":"matched_solver_smoke","status":"complete","trajectories":12,"validated_checkpoints":24,"errors":0,"evidence":"benchmark-smoke-v2/analysis/summary.json"}
+{"stage":"locked_evaluation","status":"reserved","fresh_cases":90,"outcomes_generated":0,"evidence":"registry_receipt.json"}
+{"stage":"bridge_serial","status":"complete","trajectories":21,"validated_checkpoints":63,"evidence":"bridge-serial/analysis.json"}
+{"stage":"bridge_retry","status":"complete","trajectories":64,"validated_checkpoints":192,"errors":0,"evidence":"bridge-retry/analysis.json"}
+{"stage":"bridge_wall_gate","status":"failed","fixed_work_and_coverage":true,"registered_margin_pct":0.5,"a4_saving_pct":-0.24350611334207126,"ci95_pct":[-0.5913138433358166,0.07369224558457543],"evidence":"bridge-selection.json"}
+{"stage":"optimized_kernel","status":"verified","orders":405,"numerical_differences":0,"fixed_work_pinned_cases":3,"regression_tests_passed":50,"evidence":"endpoint-optimized-recheck.jsonl"}
+{"stage":"optimized_bridge","status":"running","registered_trajectories":72,"protocol":"configs/hat_rl_v2_bridge_optimized.json","unchanged_gate_margin_pct":0.5}

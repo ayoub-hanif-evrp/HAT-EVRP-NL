@@ -59,8 +59,11 @@ def run(job):
                               endpoint_access=arm == 'A1',
                               backoff=spec['unresolved_retry_request_backoff'])
         record = pack(search.solve(cuts))
-    elif arm == 'A4':
+    elif arm in ('A4', 'A8'):
         record = pack(run_bridge(instance, seed, cuts))
+    elif arm == 'A9':
+        record = pack(run_bridge(instance, seed, cuts, strict_status=True,
+                                 backoff=spec['unresolved_retry_request_backoff']))
     elif arm == 'A5':
         record = pack(extended_bridge(instance, seed, cuts, spec))
     else:

@@ -1,0 +1,12 @@
+{
+  "reason": "Independent timed check of the optimized charging-bound cache and unchanged explicit trial schedule",
+  "sizes": [80, 160, 320],
+  "seeds": [86263, 90373],
+  "arms": ["A0", "A8", "A9"],
+  "cuts_s": [1, 10, 60],
+  "shuffle_seed": 327281,
+  "workers": 4,
+  "retry_request_backoff": 2048,
+  "compatibility_margin_pct": 0.5,
+  "gate": "A8 versus pinned A0. Require fixed-work equivalence, full validated coverage, zero errors, and a 95% paired instance interval wholly inside the original +/-0.5 percentage-point margin. Do not pool with the older bridge version. A9 separately measures the optimized strict architecture against A0 and A8."
+}

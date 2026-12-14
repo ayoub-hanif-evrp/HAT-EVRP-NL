@@ -11,6 +11,7 @@ from random import Random
 import subprocess
 from time import perf_counter
 
+from experiments.rl_analysis import ref_rows
 from experiments.rl_benchmark import BASELINE_PATH, ROOT, baseline, check_checkpoints, pack, read_lines
 from experiments.rl_v2_registry import BRIDGE
 from rf_nco.data import parse_montoya
@@ -20,6 +21,7 @@ from rf_nco.rl_v2.state import run_bridge
 
 
 CONFIG = ROOT / 'configs/hat_rl_v2_benchmark.json'
+REFERENCES = ROOT / 'results/montoya_final/analysis/references.csv'
 LEARNED = ('rl_full', 'rl_myopic', 'rl_masked', 'warm_only')
 ANALYTICAL = {'analytic': 'fixed', 'alns': 'alns', 'ucb': 'ucb', 'random': 'random'}
 
@@ -86,7 +88,8 @@ def run(job):
                      'population': case.get('population', 'native'), 'mode': mode, 'fingerprint': case['fingerprint'],
                      'retry_backoff': retry_backoff,
                      'checkpoint_file_sha256': weights[1] if weights else None,
-                     'published_upper_h': case.get('pinned_upper_h'),
+                     'published_upper_h': case.get('reviewed_upper_h'),
+                     'legacy_pinned_upper_h': case.get('pinned_upper_h'),
                      'solver_deadline_s': cuts[-1], 'preprocessing_and_model_s': detected - start,
                      'solve_and_process_s': ended - detected, 'full_worker_s': ended - start,
                      'offline_validation_s': perf_counter() - ended,
@@ -109,7 +112,9 @@ def run_campaign(args):
         ['git', 'status', '--porcelain', '--untracked-files=no'], cwd=pin
     ):
         raise ValueError('Pinned B0 worktree differs from the registered reference')
-    native = read_lines(ROOT / 'results/montoya_search/registry.jsonl')
+    references = ref_rows()
+    native = [row | {'reviewed_upper_h': references[row['id']]['reviewed_upper_h']}
+              for row in read_lines(ROOT / 'results/montoya_search/registry.jsonl')]
     if args.mode == 'smoke':
         cases = [row for row in native if row['id'] in choices['native_ids'] and row['split'] == 'development']
         fresh = []
@@ -147,6 +152,7 @@ def run_campaign(args):
                 'retry_backoff': retry_backoff,
                 'protocol_sha256': sha256(CONFIG.read_bytes()).hexdigest(),
                 'frozen_sha256': sha256(args.models.read_bytes()).hexdigest(),
+                'published_reference_sha256': sha256(REFERENCES.read_bytes()).hexdigest(),
                 'cases': {case['fingerprint']: {'population': case.get('population', 'native'),
                                               'size': case['descriptor']['customers'] if 'descriptor' in case else case['size']}
                           for case in (*cases, *fresh)},
