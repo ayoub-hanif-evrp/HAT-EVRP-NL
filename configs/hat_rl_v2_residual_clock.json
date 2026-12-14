@@ -1,0 +1,13 @@
+{
+  "scope": "Paired development-only residual-clock test with the same frozen trained actor and independent routing seeds.",
+  "retry_backoff": 2048,
+  "source_seconds": 35,
+  "residual_seconds": 6,
+  "workers": 2,
+  "transfer_cases": ["tc1c160s16ct0", "tc0c160s16cf4", "tc1c320s24cf2", "tc2c320s38ct4"],
+  "search_seed": 747541,
+  "respect_residual_horizon": true,
+  "decoders": ["continue", "analytic-beam", "ppo-sampled", "ppo-sampled-parent-clock",
+               "analytic-beam-screened", "ppo-sampled-screened"],
+  "primary": "Same frozen sampled actor with corrected vs parent clock. Also compare the screened support for PPO and analytical beam, each against its original support and continued B0. No model selection on confirmation."
+}

@@ -17,6 +17,7 @@ from experiments.rl_v2_registry import BRIDGE
 from rf_nco.data import parse_montoya
 from rf_nco.rl_env import NativeDraw, generated
 from rf_nco.rl_v2.environment import AnalyticalPolicy, learned_selector, run_episode
+from rf_nco.rl_v2.pricing import DEPLOYMENT_RETRY_BACKOFF, LEGACY_RETRY_BACKOFF
 from rf_nco.rl_v2.state import run_bridge
 
 
@@ -27,7 +28,7 @@ ANALYTICAL = {'analytic': 'fixed', 'alns': 'alns', 'ucb': 'ucb', 'random': 'rand
 
 
 @lru_cache(maxsize=10)
-def policy(weights, checksum, arm, seed):
+def policy(weights, checksum, arm, seed, retry_backoff):
     import torch
     from rf_nco.rl_v2.policy import EjectionActorCritic
 
@@ -39,10 +40,13 @@ def policy(weights, checksum, arm, seed):
         if sha256(path.read_bytes()).hexdigest() != checksum:
             raise ValueError('Model checkpoint differs from the freeze manifest')
         state = torch.load(path, weights_only=True)
-        declared = state.get('metadata', {}).get('protocol', {}).get('arm')
+        protocol = state.get('metadata', {}).get('protocol', {})
+        declared = protocol.get('arm')
         expected = arm.removeprefix('rl_')
         if arm != 'warm_only' and declared != expected:
             raise ValueError('Learned control checkpoint was assigned to the wrong arm')
+        if protocol.get('retry_backoff', LEGACY_RETRY_BACKOFF) != retry_backoff:
+            raise ValueError('Checkpoint retry cadence differs from the frozen experiment')
         model.load_state_dict(state['model'])
     model.eval()
     return model
@@ -70,7 +74,7 @@ def run(job):
         import torch
 
         file, digest = weights if weights else (None, None)
-        choice = learned_selector(policy(file, digest, arm, seed),
+        choice = learned_selector(policy(file, digest, arm, seed, retry_backoff),
                                   torch.Generator().manual_seed(seed + 197567), greedy=True)
     detected = perf_counter()
     if arm == 'B0':
@@ -100,8 +104,8 @@ def run_campaign(args):
     configuration = json.loads(CONFIG.read_text(encoding='utf-8'))
     choices = configuration[args.mode]
     frozen = json.loads(args.models.read_text(encoding='utf-8'))
-    retry_backoff = frozen.get('retry_backoff', 24)
-    if retry_backoff not in (24, 2048):
+    retry_backoff = frozen.get('retry_backoff', LEGACY_RETRY_BACKOFF)
+    if retry_backoff not in (LEGACY_RETRY_BACKOFF, DEPLOYMENT_RETRY_BACKOFF):
         raise ValueError('Unexpected frozen retry cadence')
     if args.mode == 'confirmation' and frozen.get('development_gate_passed') is not True:
         raise ValueError('No frozen confirmation candidate with a passed development gate')

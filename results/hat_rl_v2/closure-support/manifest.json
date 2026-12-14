@@ -1,0 +1,27 @@
+{
+  "protocol_sha256": "71a4965b22ae4af8288a7d766897e0ff2af4e284216d391d45858089116856ee",
+  "mode": "support",
+  "weights_sha256": null,
+  "cases": [
+    [
+      "tc0c160s16ct4",
+      "5ea9c912c86eb6135f71e7d8ebe71c3fbe1b4c9ee8e83a1747dd9e6b05ff3ea9"
+    ],
+    [
+      "tc0c80s8ct0",
+      "aebc1984c6153b51c112cd9f19adb53ea7bc8c825a8e9b6072c04768d5acfde7"
+    ],
+    [
+      "tc1c320s38cf2",
+      "27c14ed31292612bcda6e43dbb2081534d6f7af9fc298ccab7568e956d4800a1"
+    ],
+    [
+      "tc2c160s24cf1",
+      "fe80723f29dad4f3377e50e5a52d1ba6fab56903c3f241703633660dd03bc929"
+    ],
+    [
+      "tc2c320s24ct4",
+      "7c81c38040da163438c5748096698e73182605f735e076f477775a5ef54a06dd"
+    ]
+  ]
+}

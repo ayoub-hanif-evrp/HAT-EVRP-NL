@@ -198,7 +198,7 @@ def column_moves(search, order, prices, seen, deadline):
     return tuple(dict.fromkeys((*travel_quota, *reduced_quota)))
 
 
-def sequential_columns(state, dual, deadline, choose):
+def sequential_columns(state, dual, deadline, choose, *, retain_intermediate=False):
     search, prices = state.search, dual.amounts()
     existing = set(search.pool.columns)
     root_candidates = sorted(search.customers, key=lambda j: (-prices[j], j))[:5]
@@ -213,27 +213,33 @@ def sequential_columns(state, dual, deadline, choose):
         proposal_deadline = began + .62 * slot
         order = (root,)
         seen = {order}
+        completed = {}
         for _ in range(7):
             choices = column_moves(search, order, prices, seen, proposal_deadline)
             if not choices:
                 break
-            selected = choose(order, choices)
+            selected = (choose(order, choices) if choose is not None else
+                        min(range(len(choices)), key=lambda j: choices[j].reduced_lower_h))
             steps += 1
             if selected is None:
                 break
-            order = choices[selected].order
+            move = choices[selected]
+            order = move.order
+            completed[order] = move.reduced_lower_h
             seen.add(order)
-        key = sum(1 << j for j in order)
-        if key in existing:
-            continue
-        valid = exact_column(search, order, prices, min(deadline, provisional_deadline),
-                             retain_diversity=(index == 0))
-        if valid is None:
-            continue
-        route, rc = valid
-        existing.add(key)
-        search.pool.add(route)
-        new += 1
-        negative += int(rc < -TIME_TOL_H)
-        diverse += int(rc >= -TIME_TOL_H)
+        ranked = (sorted(completed, key=completed.__getitem__)[:4] if retain_intermediate else (order,))
+        for candidate in ranked:
+            key = sum(1 << j for j in candidate)
+            if key in existing:
+                continue
+            valid = exact_column(search, candidate, prices, min(deadline, provisional_deadline),
+                                 retain_diversity=(index == 0 and (not retain_intermediate or diverse == 0)))
+            if valid is None:
+                continue
+            route, rc = valid
+            existing.add(key)
+            search.pool.add(route)
+            new += 1
+            negative += int(rc < -TIME_TOL_H)
+            diverse += int(rc >= -TIME_TOL_H)
     return {'new': new, 'negative': negative, 'diversity': diverse, 'column_steps': steps}

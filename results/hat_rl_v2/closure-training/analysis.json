@@ -1,0 +1,61 @@
+{
+  "protocol": {
+    "arm": "full",
+    "closure_search": true,
+    "retry_backoff": 2048
+  },
+  "fixture_study_sha256": "71a4965b22ae4af8288a7d766897e0ff2af4e284216d391d45858089116856ee",
+  "actor_sha256": "0658e00ba9294c17aa96ab3cbc2c0b0936215f50453ee99e56b9354b292dd666",
+  "worker_s": 533.358640099992,
+  "updates": [
+    {
+      "actor_loss": -0.04109736035267512,
+      "value_error": 1.4160621464252472,
+      "entropy": 10.579637289047241,
+      "gradient_norm": 39.518852392832436,
+      "approx_kl": 0.007810979926337798,
+      "clip_fraction": 0.15340909361839294,
+      "gradient_steps": 6,
+      "transitions": 43,
+      "path_decisions": 207,
+      "replay_max_logp_error": 1.52587890625e-05,
+      "nonzero_reward_fraction": 0.3488372093023256,
+      "mean_reward_pct": 0.03794622533943073,
+      "advantage_sd": 0.112052783370018,
+      "value_scale": 0.11197131127119064
+    },
+    {
+      "actor_loss": -0.01217621099203825,
+      "value_error": 1.2599073946475983,
+      "entropy": 14.470491250356039,
+      "gradient_norm": 26.270740429560345,
+      "approx_kl": 0.015698816219810396,
+      "clip_fraction": 0.06676136453946431,
+      "gradient_steps": 6,
+      "transitions": 43,
+      "path_decisions": 236,
+      "replay_max_logp_error": 7.62939453125e-06,
+      "nonzero_reward_fraction": 0.32558139534883723,
+      "mean_reward_pct": 0.040624267366386295,
+      "advantage_sd": 0.11130782216787338,
+      "value_scale": 0.10384786128997803
+    },
+    {
+      "actor_loss": 0.06136438421284159,
+      "value_error": 0.8745942264795303,
+      "entropy": 7.958105166753133,
+      "gradient_norm": 27.88708957036336,
+      "approx_kl": 0.0019744018791243434,
+      "clip_fraction": 0.005208333333333333,
+      "gradient_steps": 6,
+      "transitions": 38,
+      "path_decisions": 140,
+      "replay_max_logp_error": 7.62939453125e-06,
+      "nonzero_reward_fraction": 0.23684210526315788,
+      "mean_reward_pct": 0.020923115858523963,
+      "advantage_sd": 0.06518971920013428,
+      "value_scale": 0.06489615887403488
+    }
+  ],
+  "checkpoint_sha256": "c29b815494e4a2866b78988856f4a3ef53ba92dc7a027ddcb8f61dcd6530d908"
+}

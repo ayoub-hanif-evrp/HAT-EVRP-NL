@@ -10,8 +10,10 @@ from ..montoya_assembly import optimization_dependencies
 from ..montoya_search import SearchResult
 from ..validate import TIME_TOL_H, validate_solution
 from .actions import chain_action, column_action, explicit_assembly
+from .closure import segment_action
 from .features import OPERATORS, column_menu, macro_menu, pointer_menu
 from .master_worker import InterventionWorker
+from .pricing import DEPLOYMENT_RETRY_BACKOFF
 from .region import intervene_region
 from .state import BridgeSearch, SearchState
 
@@ -23,6 +25,7 @@ SECONDS = {
     'assemble': (.18, .38, .72),
     'dual': (.40, .80, 1.40),
 }
+CLOSURE_SECONDS = SECONDS | {'chain': (.20, .45, .95), 'dual': (.65, 1.30, 2.30)}
 RETURN_MARGIN = .025
 
 
@@ -93,8 +96,12 @@ class AnalyticalPolicy:
             legal = [j for j in choices if menu.targets[j] is not None]
             continuing = [j for j in legal if menu.rows[j, 4] > 0.]
             closing = [j for j in legal if menu.rows[j, 4] == 0.]
-            preferred = continuing if menu.rows[legal[0], 5] < 2 / 6 and continuing else closing or continuing
-            target = min(preferred, key=lambda j: (menu.rows[j, 12], menu.rows[j, 0], j))
+            if menu.rows[legal[0], 7] > 0.:
+                target = min(legal, key=lambda j: (menu.rows[j, 18] if menu.rows[j, 19]
+                                                    else menu.rows[j, 17]+.05, j))
+            else:
+                preferred = continuing if menu.rows[legal[0], 5] < 2 / 6 and continuing else closing or continuing
+                target = min(preferred, key=lambda j: (menu.rows[j, 12], menu.rows[j, 0], j))
         elif op == 2:
             target = max(choices, key=lambda j: (menu.rows[j, 4] + .6 * menu.rows[j, 12], -j))
         elif op == OPERATORS.index('inside_dual'):
@@ -116,18 +123,25 @@ def learned_selector(model, generator, *, greedy=False):
             action, logp, _, value = model(pack_menus((menu,)), greedy=greedy, generator=generator)
         return Decision(tuple(int(j) for j in action[0]), logp[0].item(), value[0].item())
 
+    def score(menu):
+        with torch.inference_mode():
+            return model.pointer_log_probabilities(pack_menus((menu,)), OPERATORS.index('inside_chain'))[0].tolist()
+
+    select.pointer_scores = score
     return select
 
 
-def _transition(state, worker, until, decision_start, selection, menu, decide, telemetry, deterioration):
+def _transition(state, worker, until, decision_start, selection, menu, decide, telemetry, deterioration,
+                closure_search=False, chain_decoder='sequence', screened_closure=False):
     op, target_index, effort = selection.action
     option = OPERATORS[op]
     target = menu.targets[target_index]
     record = [(menu, selection)]
     initial = state.value
-    switch = min(until, decision_start + SECONDS[option][effort])
+    seconds = (CLOSURE_SECONDS if closure_search else SECONDS)[option][effort]
+    switch = min(until, decision_start + seconds)
     # Cheap interventions leave the balance of the transition for the baseline.
-    interval = min(until, decision_start + max(.52, 1.75 * SECONDS[option][effort]))
+    interval = min(until, decision_start + max(.52, 1.75 * seconds))
     status = 'continued'
     if option == 'region':
         status = 'incumbent' if intervene_region(state, target, switch, worker) else 'complete'
@@ -138,8 +152,19 @@ def _transition(state, worker, until, decision_start, selection, menu, decide, t
             record.append((pointer, micro))
             return pointer.targets[micro.action[1]]
 
-        status = chain_action(state, target, (1, 2, 4)[effort], switch, choose,
-                              deterioration=deterioration)['status']
+        if closure_search:
+            def score(draft, proposals):
+                values = decide.pointer_scores(pointer_menu(state, telemetry, draft, proposals))
+                return values[:len(proposals)]
+
+            status = segment_action(state, target, (2, 3, 4)[effort], switch,
+                                    choose=choose if chain_decoder == 'sequence' else None,
+                                    score=score if chain_decoder == 'neural-beam' else None,
+                                    width=1 if chain_decoder == 'sequence' else 4,
+                                    screened=screened_closure)['status']
+        else:
+            status = chain_action(state, target, (1, 2, 4)[effort], switch, choose,
+                                  deterioration=deterioration)['status']
     elif option == 'assemble':
         status = 'incumbent' if explicit_assembly(state, switch, worker, regional=target) else 'complete'
     elif option == 'dual' and perf_counter() < switch:
@@ -149,7 +174,7 @@ def _transition(state, worker, until, decision_start, selection, menu, decide, t
             record.append((pointer, micro))
             return pointer.targets[micro.action[1]]
 
-        status = column_action(state, switch, worker, choose_column)['status']
+        status = column_action(state, switch, worker, choose_column, matched_support=closure_search)['status']
     after_action = state.value
     # Stop between original trials. The global deadline still bounds all work.
     state.advance(worker, until=interval, deadline=until)
@@ -157,7 +182,11 @@ def _transition(state, worker, until, decision_start, selection, menu, decide, t
 
 
 def run_episode(instance, seed, cuts, decide, *, collect=False, allow_dual=True, snapshot=None,
-                remaining_limit=None, deterioration=.001, retry_backoff=24):
+                remaining_limit=None, deterioration=.001, retry_backoff=DEPLOYMENT_RETRY_BACKOFF,
+                closure_search=False, chain_decoder='sequence', expose_choices=False,
+                respect_residual_horizon=False, screened_closure=False):
+    if collect and chain_decoder != 'sequence':
+        raise ValueError('On-policy likelihood requires the sampled sequence decoder')
     optimization_dependencies()
     started = perf_counter()
     if snapshot is None:
@@ -167,6 +196,9 @@ def run_episode(instance, seed, cuts, decide, *, collect=False, allow_dual=True,
         state = SearchState.restore(snapshot, now=started)
     end = state.end if remaining_limit is None else min(state.end, started + remaining_limit)
     until = end - RETURN_MARGIN
+    if respect_residual_horizon:
+        state.end = until
+    effort_seconds = (CLOSURE_SECONDS if closure_search else SECONDS) if respect_residual_horizon else None
     worker = InterventionWorker()
     trace, telemetry, counts = [], {}, Counter()
     first_h = None
@@ -179,10 +211,12 @@ def run_episode(instance, seed, cuts, decide, *, collect=False, allow_dual=True,
             first_h = state.value
         while state.best and perf_counter() < until:
             began = perf_counter()
-            menu = macro_menu(state, telemetry, allow_dual=allow_dual)
+            menu = macro_menu(state, telemetry, allow_dual=allow_dual, closure_search=closure_search,
+                              effort_seconds=effort_seconds, screened_closure=screened_closure)
             selected = decide(menu, telemetry)
             op, status, immediate, before, path = _transition(
                 state, worker, until, began, selected, menu, decide, telemetry, deterioration,
+                closure_search, chain_decoder, screened_closure,
             )
             delta = 100 * (before - state.value) / first_h
             if delta < -1e-9:
@@ -192,6 +226,10 @@ def run_episode(instance, seed, cuts, decide, *, collect=False, allow_dual=True,
             observed = 100 * (before - immediate) / first_h
             telemetry[op] = (n + 1, gain + (observed - gain) / (n + 1), duration + took)
             counts[op + ':' + status] += 1
+            if expose_choices:
+                counts[f'effort:{selected.action[2]}'] += 1
+                counts['root_and_operator_decisions'] += 1
+                counts['pointer_decisions'] += len(path)-1
             if collect:
                 trace.append(Transition(path, fsum(p.logp for _, p in path), selected.value, delta, took))
         if collect and trace and abs(fsum(t.reward for t in trace) - 100 * (first_h - state.value) / first_h) > 1e-8:

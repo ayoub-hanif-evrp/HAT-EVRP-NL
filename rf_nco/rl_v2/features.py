@@ -7,6 +7,7 @@ from time import perf_counter
 import numpy as np
 
 from .chains import roots
+from .closure import diverse_roots
 from .region import geographical_group
 
 
@@ -64,7 +65,8 @@ def _menu(rows, locations, operators, effort_masks, context, targets):
                 np.asarray(effort_masks, dtype=bool), tuple(targets))
 
 
-def macro_menu(state, telemetry, *, allow_dual=True):
+def macro_menu(state, telemetry, *, allow_dual=True, closure_search=False, effort_seconds=None,
+               screened_closure=False):
     s, inst = state.search, state.search.i
     horizon = inst.horizon_h
     travel = inst.travel_h
@@ -74,6 +76,11 @@ def macro_menu(state, telemetry, *, allow_dual=True):
     remaining = max(0., state.end - perf_counter())
 
     def append(op, target, point, desc=(), physical=(), efforts=(True, True, True)):
+        if effort_seconds is not None:
+            durations = effort_seconds[op]
+            if op != 'continue' and remaining < durations[0]:
+                return
+            efforts = tuple(j == 0 or remaining >= seconds for j, seconds in enumerate(durations))
         operators.append(OPERATORS.index(op))
         targets.append(target)
         locations.append(point)
@@ -83,21 +90,26 @@ def macro_menu(state, telemetry, *, allow_dual=True):
 
     append('continue', None, (0., 0.), efforts=(True, remaining >= .9, remaining >= 1.7))
     if len(state.current) >= 2 and remaining >= .11:
-        for rid, customer in roots(s, state.current, limit=12):
+        donors = (diverse_roots(s, state.current, mixed_lengths=screened_closure) if closure_search else
+                  tuple((r, (j,)) for r,j in roots(s, state.current, limit=12)))
+        for rid, segment in donors:
             route = state.current[rid]
+            customer = segment[0]
             at = route.order.index(customer)
-            a, b = (0, *route.order)[at], (*route.order, 0)[at + 1]
+            end = at + len(segment)
+            walk = (0, *route.order, 0)
             # Access features describe observed physics, not predicted feasibility.
             drive, service = s.p.direct(route.order)
             actual_travel = fsum(travel[x.node][y.node] for x, y in zip(route.stops, route.stops[1:]))
             actual_charge = max(0., route.cost - actual_travel)
             access = min((travel[customer][z] for z in inst.stations), default=0.)
-            direct_delete = travel[a][customer] + travel[customer][b] - travel[a][b]
+            direct_delete = fsum(travel[a][b] for a,b in zip(walk[at:end+1], walk[at+1:end+2])) - travel[walk[at]][walk[end+1]]
             place = inst.nodes[customer]
             point = ((place.x_km-origin.x_km)/scale, (place.y_km-origin.y_km)/scale)
-            append('chain', (rid, customer), point,
+            append('chain', (rid, segment if closure_search else customer), point,
                    (route.cost/horizon, drive/horizon, service/horizon, len(route.order)/20,
-                    direct_delete/horizon, travel[0][customer]/horizon, at/len(route.order)),
+                    direct_delete/horizon, travel[0][customer]/horizon, at/len(route.order),
+                    len(segment)/3 if closure_search else 0.),
                    (actual_charge/horizon, (actual_travel-drive)/horizon, access/horizon,
                     drive/s.p.range, float(bool(inst.stations))),
                    (True, remaining >= .18, remaining >= .30))
@@ -119,17 +131,24 @@ def macro_menu(state, telemetry, *, allow_dual=True):
 def pointer_menu(state, telemetry, draft, proposals):
     inst = state.search.i
     horizon = inst.horizon_h
-    origin = inst.nodes[draft.pending]
+    pending = draft.pending[0] if isinstance(draft.pending, tuple) else draft.pending
+    origin = inst.nodes[pending]
     scale = inst.euclidean.speed_kmph * horizon
     rows, positions = [], []
     for p in proposals:
-        target = inst.nodes[p.move.ejected] if p.move.ejected is not None else inst.nodes[draft.original[p.move.recipient].order[0]]
+        ejected = p.move.ejected[0] if isinstance(p.move.ejected, tuple) else p.move.ejected
+        target = inst.nodes[ejected if ejected is not None else draft.original[p.move.recipient].order[0]]
         positions.append(((target.x_km-origin.x_km)/scale, (target.y_km-origin.y_km)/scale))
         generic = (p.travel_delta_h/horizon, p.customer_distance_h/horizon, p.recipient_size/20,
                    p.move.position/max(1, p.recipient_size), float(p.move.ejected is not None),
                    len(draft.recipients)/6, float(p.move.recipient == draft.source))
         physics = (p.lower_delta_h/horizon, p.old_charge_h/horizon, p.range_excess_h,
                    p.horizon_slack_h/horizon, p.gap_detour_h/horizon)
+        if hasattr(p, 'joint_h'):
+            generic += (p.segment_size/3, float(p.move.reverse), len(p.move.ejected or ())/3)
+            physics += (p.joint_h/horizon if np.isfinite(p.joint_h) else 0.,
+                        p.source_close_h/horizon if p.source_close_known else 0.,
+                        float(p.source_close_known), float(np.isfinite(p.joint_h)))
         rows.append((*generic, *([0.] * (ROW_GENERIC - len(generic))),
                      *physics, *([0.] * (ROW_WIDTH - ROW_GENERIC - len(physics)))))
     stop = [0.] * ROW_WIDTH

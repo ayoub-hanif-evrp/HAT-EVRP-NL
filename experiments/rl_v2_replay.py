@@ -18,6 +18,7 @@ from rf_nco.rl_v2.actions import analytical_chain, chain_action, column_action, 
 from rf_nco.rl_v2.chains import roots
 from rf_nco.rl_v2.features import macro_menu
 from rf_nco.rl_v2.master_worker import InterventionWorker
+from rf_nco.rl_v2.pricing import DEPLOYMENT_RETRY_BACKOFF, LEGACY_RETRY_BACKOFF
 from rf_nco.rl_v2.region import intervene_region
 from rf_nco.rl_v2.state import BridgeSearch, SearchState
 from rf_nco.validate import TIME_TOL_H, validate_solution
@@ -250,7 +251,8 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--mode', required=True, choices=('smoke', 'development', 'recheck', 'train_labels'))
     parser.add_argument('--registry', type=Path, default=ROOT / 'results/hat_rl_v2/registry.jsonl')
-    parser.add_argument('--retry-backoff', type=int, default=24, choices=(24, 2048))
+    parser.add_argument('--retry-backoff', type=int, default=DEPLOYMENT_RETRY_BACKOFF,
+                        choices=(LEGACY_RETRY_BACKOFF, DEPLOYMENT_RETRY_BACKOFF))
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     main(parser.parse_args())

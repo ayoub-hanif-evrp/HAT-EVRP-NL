@@ -6,6 +6,9 @@ from time import perf_counter
 
 from ..montoya_pricing import MontoyaPricing
 
+DEPLOYMENT_RETRY_BACKOFF = 2048
+LEGACY_RETRY_BACKOFF = 24
+
 
 class BoundCache:
     """LRU with inspectable contents so snapshots retain cache warmth."""

@@ -1,0 +1,60 @@
+{
+  "protocol_sha256": "eb651df6c680de3856df013dd8cf48bf73e5a16fac60e48f506b93732ce3681e",
+  "code_sha256": {
+    "rf_nco/rl_v2/closure.py": "7ece60f89be732dc682e38dad889223183eaa11fd09029ac225dfabf1bcd332a",
+    "experiments/rl_v2_closure_followup.py": "5ec196654d6943077fc31e26889c5746c44b991c5e147d700c8e1f9687a097e6",
+    "experiments/rl_v2_closure_study.py": "d7142f0f9b3f2619d6ada9f7f7e7d8dbff64095752e048b28dddd8a42a8d6703"
+  },
+  "jobs": [
+    [
+      "tc0c160s16ct4",
+      "5ea9c912c86eb6135f71e7d8ebe71c3fbe1b4c9ee8e83a1747dd9e6b05ff3ea9",
+      738092
+    ],
+    [
+      "tc0c160s16ct4",
+      "5ea9c912c86eb6135f71e7d8ebe71c3fbe1b4c9ee8e83a1747dd9e6b05ff3ea9",
+      738108
+    ],
+    [
+      "tc0c80s8ct0",
+      "aebc1984c6153b51c112cd9f19adb53ea7bc8c825a8e9b6072c04768d5acfde7",
+      738091
+    ],
+    [
+      "tc0c80s8ct0",
+      "aebc1984c6153b51c112cd9f19adb53ea7bc8c825a8e9b6072c04768d5acfde7",
+      738107
+    ],
+    [
+      "tc1c320s38cf2",
+      "27c14ed31292612bcda6e43dbb2081534d6f7af9fc298ccab7568e956d4800a1",
+      738094
+    ],
+    [
+      "tc1c320s38cf2",
+      "27c14ed31292612bcda6e43dbb2081534d6f7af9fc298ccab7568e956d4800a1",
+      738110
+    ],
+    [
+      "tc2c160s24cf1",
+      "fe80723f29dad4f3377e50e5a52d1ba6fab56903c3f241703633660dd03bc929",
+      738093
+    ],
+    [
+      "tc2c160s24cf1",
+      "fe80723f29dad4f3377e50e5a52d1ba6fab56903c3f241703633660dd03bc929",
+      738109
+    ],
+    [
+      "tc2c320s24ct4",
+      "7c81c38040da163438c5748096698e73182605f735e076f477775a5ef54a06dd",
+      738095
+    ],
+    [
+      "tc2c320s24ct4",
+      "7c81c38040da163438c5748096698e73182605f735e076f477775a5ef54a06dd",
+      738111
+    ]
+  ]
+}

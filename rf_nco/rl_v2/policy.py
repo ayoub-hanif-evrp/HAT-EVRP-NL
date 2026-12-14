@@ -91,3 +91,12 @@ class EjectionActorCritic(nn.Module):
                                                       greedy=greedy, generator=generator)
         return (torch.stack((chosen_op, target, effort), 1),
                 op_logp + target_logp + effort_logp, op_entropy + target_entropy + effort_entropy, value)
+
+    def pointer_log_probabilities(self, inputs, operator):
+        """Score a single legal pointer menu without sampling an action."""
+        x, context, avg, _, _, _ = self.encode(inputs)
+        group = inputs[3]
+        op = self.operator.weight[operator].expand(x.size(0), -1)
+        query = self.target_query(torch.cat((context, avg, op), -1))
+        scores = (self.target_key(x) * query[:, None]).sum(-1) / sqrt(x.size(-1))
+        return scores.masked_fill(group != operator, -torch.inf).log_softmax(1)

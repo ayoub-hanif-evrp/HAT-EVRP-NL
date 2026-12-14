@@ -20,6 +20,7 @@ from rf_nco.montoya_assembly import AssemblyWorker, optimization_dependencies
 from rf_nco.rl_env import NativeDraw, generated
 from rf_nco.rl_v2.environment import learned_selector, run_episode
 from rf_nco.rl_v2.policy import EjectionActorCritic, pack_menus
+from rf_nco.rl_v2.pricing import DEPLOYMENT_RETRY_BACKOFF, LEGACY_RETRY_BACKOFF
 from rf_nco.rl_v2.state import BridgeSearch, SearchState
 
 
@@ -67,6 +68,7 @@ def ppo(model, optimizer, episodes, parameters, *, gamma, rng):
         raise ValueError('No real policy decisions were collected')
     a, v = torch.as_tensor(advantages, dtype=torch.float32), torch.as_tensor(targets, dtype=torch.float32)
     old = torch.as_tensor([t.logp for t in records], dtype=torch.float32)
+    value_scale = max(.05, float(v.std(unbiased=False))) if parameters.get('normalize_value') else 1.
     a_std = float(a.std(unbiased=False))
     a = (a - a.mean()) / max(1e-8, a_std)
     metrics = []
@@ -85,7 +87,7 @@ def ppo(model, optimizer, episodes, parameters, *, gamma, rng):
             ratio = log_ratio.exp()
             clip = parameters['clip']
             actor = -torch.minimum(a[indices] * ratio, a[indices] * ratio.clamp(1 - clip, 1 + clip)).mean()
-            critic = (value - v[indices]).square().mean()
+            critic = ((value - v[indices])/value_scale).square().mean()
             loss = actor + parameters['value_weight'] * critic - parameters['entropy'] * entropy.mean()
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -104,7 +106,7 @@ def ppo(model, optimizer, episodes, parameters, *, gamma, rng):
         'gradient_steps': len(metrics), 'transitions': len(records),
         'path_decisions': sum(len(t.path) for t in records), 'replay_max_logp_error': max_replay_error,
         'nonzero_reward_fraction': mean(t.reward > 1e-8 for t in records), 'mean_reward_pct': mean(t.reward for t in records),
-        'advantage_sd': a_std,
+        'advantage_sd': a_std, 'value_scale': value_scale,
     }
 
 
@@ -166,7 +168,7 @@ def train(args):
     if args.resume:
         existing = torch.load(args.output / 'resume.pt', weights_only=True)
         metadata = existing['metadata']
-        prior = {'retry_backoff': 24} | metadata['protocol']
+        prior = {'retry_backoff': LEGACY_RETRY_BACKOFF} | metadata['protocol']
         if prior != protocol:
             raise ValueError('Resume treatment or research protocol differs')
         model.load_state_dict(existing['model'])
@@ -241,7 +243,8 @@ if __name__ == '__main__':
     parser.add_argument('--seed', required=True, type=int)
     parser.add_argument('--registry', type=Path, default=ROOT / 'results/hat_rl_v2/registry.jsonl')
     parser.add_argument('--warm-start', type=Path)
-    parser.add_argument('--retry-backoff', type=int, default=24, choices=(24, 2048))
+    parser.add_argument('--retry-backoff', type=int, default=DEPLOYMENT_RETRY_BACKOFF,
+                        choices=(LEGACY_RETRY_BACKOFF, DEPLOYMENT_RETRY_BACKOFF))
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     train(parser.parse_args())

@@ -1,0 +1,16 @@
+{
+  "comparisons": {
+    "instances": 5,
+    "pct": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "ties": 5,
+    "losses": 0
+  },
+  "jobs": 5,
+  "errors": [],
+  "worker_s": 181.10468280001078
+}

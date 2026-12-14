@@ -1,10 +1,15 @@
 from importlib.util import find_spec
+from math import expm1, fsum
 from time import perf_counter
+from types import SimpleNamespace
 from unittest import TestCase, mock, skipUnless
 
 from rf_nco.instance import Euclidean, Instance, Kind, Node
 from rf_nco.montoya_pricing import Route
 from rf_nco.rl_v2.chains import Chain, Move, commit
+from rf_nco.rl_v2.closure import SegmentDraft, SegmentMove, closure_proposals, diverse_roots
+from rf_nco.rl_v2.environment import CLOSURE_SECONDS
+from rf_nco.rl_v2.features import OPERATORS, macro_menu
 from rf_nco.rl_v2.master_worker import InterventionWorker
 from rf_nco.rl_v2.state import BridgeSearch, SearchState
 
@@ -49,6 +54,64 @@ class InterventionTests(TestCase):
         self.assertLess(state.value, cost)
         self.assertEqual({tuple(sorted(r.order)) for r in state.best}, {(1, 2), (3, 4), (5, 6)})
         self.assertEqual(list(state.search.pool.origins.values()).count('ejection_chain'), 3)
+
+    def test_segment_exchange_conserves_customers_until_transactional_commit(self):
+        state = self.setup_chain()
+        routes = state.current
+        draft = SegmentDraft.open(routes, (0, (1, 3)), 3)
+        with self.assertRaises(ValueError):
+            draft.move(SegmentMove(0, 0, None))
+        transferred = draft.move(SegmentMove(1, 0, (4, 5), reverse=True))
+        self.assertEqual(transferred.orders[1], (3, 1))
+        self.assertEqual(commit(state, transferred, state.end), 'incomplete')
+        self.assertEqual(state.current, routes)
+        closed = transferred.move(SegmentMove(2, 0, (2,))).move(SegmentMove(0, 0, None))
+        self.assertIsNone(closed.pending)
+        self.assertEqual(len(closed.changed), 3)
+        self.assertEqual(sorted(j for order in closed.orders for j in order), list(range(1, 7)))
+
+    def test_screened_proposals_use_the_same_joint_bound(self):
+        state = self.setup_chain()
+        roots = diverse_roots(state.search, state.current, limit=4, mixed_lengths=True)
+        self.assertTrue(any(len(segment) == 1 for _, segment in roots))
+        self.assertTrue(any(len(segment) > 1 for _, segment in roots))
+        draft = SegmentDraft.open(state.current, roots[0], 4)
+        for mode in (False, True):
+            proposals = closure_proposals(state.search, draft, state.end, screened=mode)
+            self.assertTrue(proposals)
+            for offer in proposals:
+                child = draft.move(offer.move)
+                reference = fsum(state.search.p.lower(child.orders[j])-state.current[j].cost
+                                 for j in child.changed)
+                self.assertAlmostEqual(offer.joint_h, reference)
+
+    def test_dual_generation_prices_an_earlier_completed_order(self):
+        from rf_nco.rl_v2.dual import ColumnMove, sequential_columns
+
+        pool = SimpleNamespace(columns={}, add=mock.Mock())
+        state = SimpleNamespace(search=SimpleNamespace(customers=(1,), pool=pool))
+        dual = SimpleNamespace(amounts=lambda: {1: 3., 2: 1., 3: 1.})
+        early = ColumnMove((1, 2), 2, False, 1., -1., 0., 4.)
+        late = ColumnMove((1, 2, 3), 3, False, 1., .4, 0., 5.)
+        for retain in (False, True):
+            with mock.patch('rf_nco.rl_v2.dual.column_moves', side_effect=[(early,), (late,), ()]), \
+                    mock.patch('rf_nco.rl_v2.dual.exact_column') as exact:
+                exact.side_effect = lambda search, order, prices, deadline, **settings: (
+                    (Route(order, 1., ()), -1.) if order == early.order else None)
+                result = sequential_columns(state, dual, perf_counter()+1., lambda order, moves: 0,
+                                            retain_intermediate=retain)
+                self.assertEqual(result['negative'], int(retain))
+                self.assertEqual([call.args[1] for call in exact.call_args_list],
+                                 [early.order, late.order] if retain else [late.order])
+
+    def test_residual_effort_menu_masks_options_that_cannot_fit(self):
+        state = self.setup_chain()
+        with mock.patch('rf_nco.rl_v2.features.perf_counter', return_value=state.end-.32):
+            menu = macro_menu(state, {}, closure_search=True, effort_seconds=CLOSURE_SECONDS)
+        self.assertAlmostEqual(expm1(6*float(menu.context[1])), .32, places=6)
+        self.assertNotIn(OPERATORS.index('dual'), menu.operators)
+        self.assertIn(OPERATORS.index('chain'), menu.operators)
+        self.assertTrue(all(tuple(mask) == (True, False, False) for mask in menu.efforts))
 
     @skipUnless(find_spec('scipy'), 'Install the optimization extra to run the restricted-master LP test')
     def test_master_dual_sign_and_complementary_slackness(self):

@@ -1,0 +1,77 @@
+{
+  "comparisons": {
+    "segment": {
+      "vs_segment": {
+        "instances": 5,
+        "pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 5,
+        "losses": 0
+      },
+      "counts": {
+        "price_requests": 45,
+        "proposals_seen": 1920,
+        "promising_closures": 54,
+        "completed_partitions": 36,
+        "status:no_promising_closure": 55,
+        "status:unresolved_or_infeasible": 4,
+        "status:nonimproving": 1,
+        "status:current": 3
+      }
+    },
+    "screened": {
+      "vs_segment": {
+        "instances": 5,
+        "pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 5,
+        "losses": 0
+      },
+      "counts": {
+        "price_requests": 49,
+        "proposals_seen": 2191,
+        "promising_closures": 81,
+        "completed_partitions": 49,
+        "status:no_promising_closure": 55,
+        "status:unresolved_or_infeasible": 4,
+        "status:nonimproving": 1,
+        "status:current": 3
+      }
+    },
+    "screened-mixed": {
+      "vs_segment": {
+        "instances": 5,
+        "pct": 0.02847737902133795,
+        "ci95": [
+          0.0,
+          0.06705826830559167
+        ],
+        "wins": 2,
+        "ties": 3,
+        "losses": 0
+      },
+      "counts": {
+        "price_requests": 59,
+        "proposals_seen": 2694,
+        "promising_closures": 87,
+        "completed_partitions": 55,
+        "status:no_promising_closure": 48,
+        "status:incumbent": 2,
+        "status:unresolved_or_infeasible": 6,
+        "status:nonimproving": 2,
+        "status:current": 2
+      }
+    }
+  },
+  "worker_s": 367.48022379988106,
+  "verified": 30,
+  "errors": []
+}

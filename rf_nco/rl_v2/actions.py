@@ -80,7 +80,7 @@ def explicit_assembly(state, deadline, worker, *, regional=False):
     return improved
 
 
-def column_action(state, deadline, worker, choose=None):
+def column_action(state, deadline, worker, choose=None, *, matched_support=False):
     from .dual import greedy_columns, pool_duals, sequential_columns
 
     s = state.search
@@ -92,8 +92,8 @@ def column_action(state, deadline, worker, choose=None):
     s.pool.origin = 'dual'
     try:
         until = start + .70 * remaining
-        additions = (greedy_columns(state, dual, until) if choose is None
-                     else sequential_columns(state, dual, until, choose))
+        additions = (greedy_columns(state, dual, until) if choose is None and not matched_support
+                     else sequential_columns(state, dual, until, choose, retain_intermediate=matched_support))
     finally:
         s.pool.origin = 'B0'
     improved = explicit_assembly(state, deadline, worker) if additions['new'] else False

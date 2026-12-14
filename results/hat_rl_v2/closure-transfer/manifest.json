@@ -1,0 +1,40 @@
+{
+  "protocol_sha256": "71a4965b22ae4af8288a7d766897e0ff2af4e284216d391d45858089116856ee",
+  "mode": "transfer",
+  "weights_sha256": "c29b815494e4a2866b78988856f4a3ef53ba92dc7a027ddcb8f61dcd6530d908",
+  "code_sha256": {
+    "rf_nco/rl_v2/closure.py": "7ece60f89be732dc682e38dad889223183eaa11fd09029ac225dfabf1bcd332a",
+    "rf_nco/rl_v2/environment.py": "6610d46ce6086545baaaef4e87814402a1c51f5b5d8623d7a38973ef1f005150",
+    "rf_nco/rl_v2/features.py": "f977e1f1641132f038a1bf7aee4eeb2f2049e28f19cf1add9dd1c9a36e392e97",
+    "experiments/rl_v2_closure_study.py": "75bceb403e0479014234de18e1e7a20aebb0bcfcdc162224fb34aa81d6e0edf4"
+  },
+  "seed_by_case": {
+    "tc2c80s12cf3": 722729,
+    "tc1c160s16ct0": 722730,
+    "tc0c160s16cf4": 722731,
+    "tc1c320s24cf2": 722732,
+    "tc2c320s38ct4": 722733
+  },
+  "cases": [
+    [
+      "tc0c160s16cf4",
+      "16b410007d07ae56a40ed666b0a446634fef084d19016ad83d979ab9cb292fe2"
+    ],
+    [
+      "tc1c160s16ct0",
+      "1558a7d8c0c4552d3d496708b8ac5150d59e0a211478117783d472fcad7abd30"
+    ],
+    [
+      "tc1c320s24cf2",
+      "5a736a31ff514cb566c61043d9259997fdb0cc3debdb166a9410c6599d6ace36"
+    ],
+    [
+      "tc2c320s38ct4",
+      "c7d66210a20b4c63480eb39095dc19e28a07b83a621506e065a7a347b9f611f1"
+    ],
+    [
+      "tc2c80s12cf3",
+      "03cb169843270768f517c8cbed0ad3b3a1ad45915962f679b9a9b3e46aacb0ea"
+    ]
+  ]
+}

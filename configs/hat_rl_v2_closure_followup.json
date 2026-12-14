@@ -1,0 +1,12 @@
+{
+  "scope": "Development mechanism diagnostic after the initial null support result. No transfer or confirmation cases.",
+  "hypothesis": "A cheap first pass, distinct closure and continuation lanes, and explicit singleton quotas yield more priceable and improving closures in the same intervention window.",
+  "cases": ["tc0c80s8ct0", "tc0c160s16ct4", "tc2c160s24cf1", "tc1c320s38cf2", "tc2c320s24ct4"],
+  "seeds": [738091, 738107],
+  "source_seconds": 35,
+  "seconds": 1.3,
+  "roots": 8,
+  "workers": 2,
+  "arms": ["segment", "screened", "screened-mixed"],
+  "primary": "Verified objective gain vs segment. Also report completed closures, exact requests, status and wall time."
+}

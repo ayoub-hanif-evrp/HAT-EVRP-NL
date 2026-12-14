@@ -36,3 +36,6 @@ configs/montoya_portfolio.json text eol=lf
 results/montoya_final/** -text
 configs/hat_rl.json text eol=lf
 results/hat_rl/** -text
+configs/hat_rl_v2_closure*.json text eol=lf
+configs/hat_rl_v2_residual_clock.json text eol=lf
+results/hat_rl_v2/closure-*/** -text whitespace=cr-at-eol
