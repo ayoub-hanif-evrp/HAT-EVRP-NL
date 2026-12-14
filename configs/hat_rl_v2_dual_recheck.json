@@ -1,0 +1,18 @@
+{
+  "population": "replay_recheck",
+  "cases": 6,
+  "search_seeds": [201307, 209307],
+  "sample_s": [20, 60],
+  "branch_s": 5.0,
+  "worker_ready_s": 1.4,
+  "intervention_s": 1.8,
+  "return_margin_s": 0.025,
+  "workers": 4,
+  "randomization_seed": 357047,
+  "arms": ["continue_b0", "assemble", "dual_greedy", "dual_ppo_probe", "dual_descriptor_masked_probe",
+           "chain_racing", "chain_bound_beam"],
+  "chain_beam_width": 8,
+  "chain_terminal_prices": 12,
+  "racing_allowable_current_worsening_pct": 0.10,
+  "purpose": "Independent diagnostic for cold dual workers and greedy chain paths that fail to close or fail the joint bound in two-second replay. Charge worker start, branch restore, waiting, intervention and continuation to each arm. Keep the original two-second evidence. The smoke policy arms measure reachable column proposals and are not confirmation of learning benefit."
+}

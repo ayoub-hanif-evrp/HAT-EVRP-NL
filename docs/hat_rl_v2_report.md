@@ -107,3 +107,7 @@ The first full counterfactual experiment is registered on 24 fresh development d
 ```powershell
 python -m experiments.rl_v2_replay --mode development --retry-backoff 2048 --output results/hat_rl_v2/replay-development --resume
 ```
+
+The first 416 branches of the timed replay had no recorded execution errors. None of those 32 dual calls returned verified duals before its deadline. This reprises the startup limitation and does not measure the value of a completed dual action. The separate five-second study reserves a common, charged readiness period and compares plain continuation, assembly, classical dual proposals and the frozen smoke actor with and without resource descriptors. It also compares the existing chain selector with a bounded classical beam that ranks whole pending paths by the sum of affected-route bounds before pricing closures. This targets the frequent incomplete paths and unsuccessful joint bounds in the two-second replay. It uses six draws from the independent replay-recheck namespace. The two-second matrix remains intact. [Independent intervention protocol](../configs/hat_rl_v2_dual_recheck.json)
+
+On the nonlinear enumeration fixture, the new chain control expanded 76 paths and found 24 promising complete closures. Its first accepted incumbent cost 1.675444 h, compared with the 1.665268 h exhaustive three-step result. This verifies the control on the fixture and preserves its observed suboptimality. [Bound-guided chain calibration](../results/hat_rl_v2/chain-beam-fixture.json)

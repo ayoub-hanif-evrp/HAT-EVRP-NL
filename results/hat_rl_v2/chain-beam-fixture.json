@@ -1,0 +1,14 @@
+{
+  "instance_fingerprint": "f5650f95f1527bc51fe3e9016c584cd4139da0b1a0cfe764be5ff9287149fcba",
+  "before_h": 4.780062069732686,
+  "after_h": 1.6754440565953443,
+  "elapsed_s": 0.0032372999703511596,
+  "outcome": {
+    "status": "incumbent",
+    "expanded": 76,
+    "completed_with_promising_bound": 24,
+    "terminal_statuses": [
+      "incumbent"
+    ]
+  }
+}
