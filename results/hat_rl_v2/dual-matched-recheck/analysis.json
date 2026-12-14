@@ -1,0 +1,101 @@
+{
+  "statuses": {
+    "assemble": {
+      "complete": 23,
+      "incumbent": 1
+    },
+    "continue_b0": {
+      "continue": 24
+    },
+    "dual_descriptor_masked_probe": {
+      "complete": 23,
+      "incumbent": 1
+    },
+    "chain_bound_beam": {
+      "no_promising_closure": 19,
+      "current": 4,
+      "nonimproving": 1
+    },
+    "dual_greedy": {
+      "complete": 23,
+      "incumbent": 1
+    },
+    "chain_racing": {
+      "bound": 11,
+      "incomplete": 13
+    },
+    "dual_ppo_probe": {
+      "complete": 23,
+      "incumbent": 1
+    }
+  },
+  "errors": [],
+  "paired_advantage": {
+    "assemble": {
+      "instances": 6,
+      "pct": -0.03228659548730747,
+      "ci95": [
+        -0.10792353523122299,
+        0.04336586619584629
+      ],
+      "wins": 2,
+      "ties": 0,
+      "losses": 4
+    },
+    "dual_greedy": {
+      "instances": 6,
+      "pct": -0.052782961222483306,
+      "ci95": [
+        -0.11043762338553213,
+        0.0049867831473087015
+      ],
+      "wins": 1,
+      "ties": 1,
+      "losses": 4
+    },
+    "dual_ppo_probe": {
+      "instances": 6,
+      "pct": -0.027707732180520122,
+      "ci95": [
+        -0.08764698180982745,
+        0.01894597654916105
+      ],
+      "wins": 2,
+      "ties": 1,
+      "losses": 3
+    },
+    "dual_descriptor_masked_probe": {
+      "instances": 6,
+      "pct": -0.027707732180520122,
+      "ci95": [
+        -0.08764698180982745,
+        0.01894597654916105
+      ],
+      "wins": 2,
+      "ties": 1,
+      "losses": 3
+    },
+    "chain_racing": {
+      "instances": 6,
+      "pct": -0.004639990768495916,
+      "ci95": [
+        -0.06382516396508904,
+        0.04586761227908296
+      ],
+      "wins": 2,
+      "ties": 2,
+      "losses": 2
+    },
+    "chain_bound_beam": {
+      "instances": 6,
+      "pct": 0.007448866454570671,
+      "ci95": [
+        -0.049830006259413945,
+        0.06461835171598442
+      ],
+      "wins": 3,
+      "ties": 0,
+      "losses": 3
+    }
+  }
+}

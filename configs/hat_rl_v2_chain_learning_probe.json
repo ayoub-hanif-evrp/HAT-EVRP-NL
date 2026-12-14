@@ -1,0 +1,10 @@
+{
+  "train_seed_start": 4010001,
+  "evaluation_seed_start": 4110001,
+  "training_episodes": 384,
+  "held_out_episodes": 48,
+  "per_update": 24,
+  "policy_seed": 219703,
+  "chain_budget_s": 0.45,
+  "scope": "A mechanism experiment on independently generated six-customer PWL fixtures with deliberately crossed initial routes. Compare the same legal chain menu, not the strongest complete routing solver. Never use these fixtures as native performance evidence."
+}

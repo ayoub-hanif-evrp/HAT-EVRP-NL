@@ -1,0 +1,14 @@
+{
+  "teacher_seed_start": 4010001,
+  "teacher_episodes": 384,
+  "ppo_seed_start": 4210001,
+  "ppo_episodes": 384,
+  "evaluation_seed_start": 4310001,
+  "held_out_episodes": 48,
+  "policy_seed": 219703,
+  "teacher_epochs": 12,
+  "supervised_batch": 32,
+  "ppo_rollout_episodes": 24,
+  "chain_budget_s": 0.45,
+  "scope": "Small PWL chain mechanism follow-up after scratch PPO learned relative to its initialization but lost to the matched greedy pointer. Compare warm-start only and actual on-policy PPO at identical held-out seeds in both stochastic and greedy decoding. This does not change the native counterfactual gate."
+}

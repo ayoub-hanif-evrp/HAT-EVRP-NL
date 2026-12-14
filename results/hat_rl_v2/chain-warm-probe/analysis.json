@@ -1,0 +1,339 @@
+{
+  "protocol_sha256": "e79a48c4405cb1949f8127ac668ed0432ec7fde9ea86d231618440c4fbab763f",
+  "teacher_episodes": 384,
+  "supervised_loss": [
+    4.444352626800537,
+    3.684388001759847,
+    2.5657319923241935,
+    1.3923679391543071,
+    0.6864446873466173,
+    0.6279104351997375,
+    0.6023029734690984,
+    0.6006958658496538,
+    0.6015276039640108,
+    0.5991386050979296,
+    0.600202331940333,
+    0.6014089981714884
+  ],
+  "ppo_episodes": 384,
+  "ppo_updates": [
+    {
+      "actor_loss": -0.0005067296960040343,
+      "value_error": 4092.5655110677085,
+      "entropy": 0.6162919600804647,
+      "gradient_norm": 524.2313435872396,
+      "approx_kl": 0.0005398808506368683,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 4.0531158447265625e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.53431685457387,
+      "advantage_sd": 0.5675389170646667
+    },
+    {
+      "actor_loss": 9.26338947995949e-05,
+      "value_error": 4038.750732421875,
+      "entropy": 0.6932952602704366,
+      "gradient_norm": 513.571055094401,
+      "approx_kl": 5.317541460196177e-05,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 4.5299530029296875e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.65340723964854,
+      "advantage_sd": 0.6020056009292603
+    },
+    {
+      "actor_loss": -0.0002342619878466697,
+      "value_error": 3983.7147623697915,
+      "entropy": 0.6769793033599854,
+      "gradient_norm": 503.5002034505208,
+      "approx_kl": 5.4257199129400156e-05,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 2.86102294921875e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.7285126395775,
+      "advantage_sd": 0.5302939414978027
+    },
+    {
+      "actor_loss": 5.869898329062077e-05,
+      "value_error": 3919.3570963541665,
+      "entropy": 0.6524840792020162,
+      "gradient_norm": 496.2783203125,
+      "approx_kl": 5.2630072231441005e-06,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 3.814697265625e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.68256767536944,
+      "advantage_sd": 0.6158382296562195
+    },
+    {
+      "actor_loss": -7.192293855003602e-06,
+      "value_error": 3879.6985677083335,
+      "entropy": 0.6846527457237244,
+      "gradient_norm": 493.3493245442708,
+      "approx_kl": 0.000110421535888842,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 4.291534423828125e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.78592990444002,
+      "advantage_sd": 0.5711963772773743
+    },
+    {
+      "actor_loss": -0.0006750325200452304,
+      "value_error": 3796.1895345052085,
+      "entropy": 0.7092589139938354,
+      "gradient_norm": 486.43116251627606,
+      "approx_kl": 3.6550478802688247e-05,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 5.7220458984375e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.48381593577554,
+      "advantage_sd": 0.6462373733520508
+    },
+    {
+      "actor_loss": -0.003811290410036842,
+      "value_error": 3785.0484212239585,
+      "entropy": 0.6924617687861124,
+      "gradient_norm": 481.51808675130206,
+      "approx_kl": 0.00012656301583365467,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 2.1457672119140625e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.71749938509915,
+      "advantage_sd": 0.5003587007522583
+    },
+    {
+      "actor_loss": -0.010688713855264117,
+      "value_error": 3711.5143229166665,
+      "entropy": 0.7767812410990397,
+      "gradient_norm": 472.18701171875,
+      "approx_kl": 0.00041343042943875474,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 3.814697265625e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.38820174454258,
+      "advantage_sd": 0.6803757548332214
+    },
+    {
+      "actor_loss": -0.0032889297126530437,
+      "value_error": 3724.5972493489585,
+      "entropy": 0.9089199503262838,
+      "gradient_norm": 470.36472574869794,
+      "approx_kl": 0.00112990289279787,
+      "clip_fraction": 0.013888889302810034,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 2.86102294921875e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.72413935349334,
+      "advantage_sd": 0.3982212245464325
+    },
+    {
+      "actor_loss": -0.004464709872612123,
+      "value_error": 3694.275146484375,
+      "entropy": 1.0424067378044128,
+      "gradient_norm": 469.03285725911456,
+      "approx_kl": 0.001233101305034327,
+      "clip_fraction": 0.013888889302810034,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 4.5299530029296875e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.65952299490826,
+      "advantage_sd": 0.4651968777179718
+    },
+    {
+      "actor_loss": 0.0024367231461231618,
+      "value_error": 3667.9285481770835,
+      "entropy": 1.1676373879114788,
+      "gradient_norm": 470.2303873697917,
+      "approx_kl": 0.000971399221776359,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 4.0531158447265625e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.59283731958645,
+      "advantage_sd": 0.5721243619918823
+    },
+    {
+      "actor_loss": 0.0014148586196824908,
+      "value_error": 3658.250732421875,
+      "entropy": 1.2436388731002808,
+      "gradient_norm": 473.1991475423177,
+      "approx_kl": 7.83060151861766e-05,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 6.67572021484375e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.63886751039067,
+      "advantage_sd": 0.587632417678833
+    },
+    {
+      "actor_loss": -0.0007567380735811943,
+      "value_error": 3626.6988118489585,
+      "entropy": 1.2707479397455852,
+      "gradient_norm": 474.4427998860677,
+      "approx_kl": 6.996177964750198e-05,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 3.337860107421875e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.48513313692924,
+      "advantage_sd": 0.6206700205802917
+    },
+    {
+      "actor_loss": -0.006631004313627879,
+      "value_error": 3632.1412760416665,
+      "entropy": 1.3270095984141033,
+      "gradient_norm": 477.4402160644531,
+      "approx_kl": 0.0005097687260583091,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 7.62939453125e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.62563608517975,
+      "advantage_sd": 0.6240492463111877
+    },
+    {
+      "actor_loss": -0.012444192543625832,
+      "value_error": 3471.1942545572915,
+      "entropy": 1.4176026980082195,
+      "gradient_norm": 464.42519124348956,
+      "approx_kl": 0.00020467738876406294,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 4.0531158447265625e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 62.82638938047494,
+      "advantage_sd": 7.9490742683410645
+    },
+    {
+      "actor_loss": -0.0010938689682310117,
+      "value_error": 3633.2747395833335,
+      "entropy": 1.3697245121002197,
+      "gradient_norm": 480.9428304036458,
+      "approx_kl": 8.398956884351587e-05,
+      "clip_fraction": 0.0,
+      "gradient_steps": 3,
+      "transitions": 24,
+      "path_decisions": 72,
+      "replay_max_logp_error": 5.245208740234375e-06,
+      "nonzero_reward_fraction": 1,
+      "mean_reward_pct": 64.80341951142928,
+      "advantage_sd": 0.5124070048332214
+    }
+  ],
+  "heldout_episodes": 48,
+  "heldout_differences": {
+    "greedy": {
+      "analytic": {
+        "instances": 48,
+        "pct": 0.004136172869706319,
+        "ci95": [
+          -0.014565201226160637,
+          0.02392610407234989
+        ],
+        "wins": 2,
+        "ties": 45,
+        "losses": 1
+      },
+      "scratch": {
+        "instances": 48,
+        "pct": -0.07797848690011848,
+        "ci95": [
+          -0.2160029031684967,
+          0.058100660299510234
+        ],
+        "wins": 21,
+        "ties": 0,
+        "losses": 27
+      },
+      "warm": {
+        "instances": 48,
+        "pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 48,
+        "losses": 0
+      }
+    },
+    "sampled": {
+      "analytic": {
+        "instances": 48,
+        "pct": 0.07654892082117042,
+        "ci95": [
+          0.02414616419991434,
+          0.1295195967258002
+        ],
+        "wins": 16,
+        "ties": 26,
+        "losses": 6
+      },
+      "scratch": {
+        "instances": 48,
+        "pct": 18.93612125541108,
+        "ci95": [
+          12.086795746091207,
+          26.281171318694486
+        ],
+        "wins": 26,
+        "ties": 11,
+        "losses": 11
+      },
+      "warm": {
+        "instances": 48,
+        "pct": 0.04767989729409298,
+        "ci95": [
+          0.010261380388745182,
+          0.08751553491025867
+        ],
+        "wins": 11,
+        "ties": 34,
+        "losses": 3
+      }
+    }
+  },
+  "warm_actor_sha256": "36e940f94cd18e5b6230d607f8ba86eacfa5e90bbc85b36fb091f6fdf9628dd9",
+  "ppo_actor_sha256": "364de5d7560252b542b7bfc87f5d73fb416add59f5e14db321796f738fc75dcd",
+  "warm_weights_sha256": "efb1807b46d94f04b2f95049ed383e0f854ee99b96b38832f7c23c86b3d448d7",
+  "ppo_checkpoint_sha256": "51d791a0d2fa150689b6dac2fdb934702bcdd8a2e87029c0c186bd13b2bcf240",
+  "worker_s": 9.103525999991689
+}
