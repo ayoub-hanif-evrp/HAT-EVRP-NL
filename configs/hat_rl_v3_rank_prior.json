@@ -1,0 +1,13 @@
+{
+  "registration": "After 156 analytical versus 9 learned immediate gains on the insertion development study, test a fixed analytical ranking prior plus learned corrections.",
+  "seeds": [1117,2293,3469],
+  "training_updates": 64,
+  "batch": 8,
+  "training": "Draw only from the original 42 training instances. Seek a bound-promising menu for at most eight draws. PPO receives verified total incumbent saving after continued search. Use a separate rollout for each selected action.",
+  "fresh_namespace": 8664000,
+  "fresh_instances": 18,
+  "source_seconds": 25,
+  "residual_seconds": 1.2,
+  "arms": ["continue","analytical","warm","ppo"],
+  "target": "At least 0.5% mean saving versus compatible continuation and positive lower paired interval, plus a positive lower interval against analytical ranking. Resample instances and average over fits within instance. Exploratory development."
+}

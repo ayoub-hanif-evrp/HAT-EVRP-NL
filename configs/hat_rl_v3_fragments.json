@@ -1,0 +1,21 @@
+{
+  "source_revision": "2fb3989",
+  "scope": "Generated training and development only; no locked confirmation.",
+  "namespace": 8274000,
+  "instances": 60,
+  "train_instances": 42,
+  "ages_s": [3, 7, 12, 20, 35],
+  "sizes": [80, 160, 320],
+  "interventions_per_state": 12,
+  "branch_s": 0.35,
+  "workers": 5,
+  "fit_seeds": [1117, 2293, 3469],
+  "updates_per_fit": 240,
+  "batch_episodes": 48,
+  "worker_budget_s": 14400,
+  "primary": "Instance-mean saving against matched continuation on the final 18 generated development cases; require 0.5 percent and positive lower paired interval plus positive advantage over the analytical control. Report 160 and 320 separately.",
+  "controls": ["uninterrupted-compatible", "shared-continue", "analytical", "supervised", "myopic", "bandit", "ppo"],
+  "native_diagnostic": ["tc1c160s16ct0", "tc1c320s24cf2"],
+  "native_source_s": 35,
+  "native_residual_s": 3
+}

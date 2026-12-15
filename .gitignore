@@ -6,6 +6,8 @@ tools/
 .pytest_cache/
 .stage1-scratch/
 .rf-nco-scratch/
+archive/hat_rl_v3_snapshots.zip
+archive/hat_rl_v3_snapshots.pending
 .venv/
 .uv-cache/
 *.egg-info/

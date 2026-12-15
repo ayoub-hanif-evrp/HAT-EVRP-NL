@@ -17,6 +17,8 @@ py -3.12 -m venv .venv
 
 ## Research evidence
 
+- [HAT-RL V3 fragment reconstruction, mature-state PPO training and physical development comparisons](docs/hat_rl_v3_fragments.md)
+- [HAT-RL V2 bridge, ejection chains and controlled fixture learning](docs/hat_rl_v2_report.md)
 - [Final five-seed campaign](docs/montoya_final_campaign.md), [benchmark tables and schedules](results/montoya_final/analysis), [experiment manifest](results/montoya_final/manifest.json) and [methods manuscript](paper/charging_access_optimization.md)
 - [Method, benchmark protocol and reproduction](docs/montoya_search.md)
 - [Frozen 120-instance registry and published references](results/montoya_search/registry.jsonl)

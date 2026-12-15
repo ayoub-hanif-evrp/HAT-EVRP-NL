@@ -78,7 +78,7 @@ def chain_menu(state):
                 tuple(m.targets[j] for j in k))
 
 
-def fixture_path(state, seed, actor=None, prescribed=None):
+def fixture_path(state, seed, actor=None, prescribed=None, *, deadline=None):
     start = perf_counter()
     macro = chain_menu(state)
     if not macro.targets:
@@ -104,7 +104,8 @@ def fixture_path(state, seed, actor=None, prescribed=None):
         path.append((menu, picked))
         return menu.targets[picked.action[1]]
 
-    result = segment_action(state, macro.targets[root], (2,3,4)[effort], start+.30, choose=choose)
+    end = min(start+.30,deadline) if deadline is not None else start+.30
+    result = segment_action(state, macro.targets[root], (2,3,4)[effort], end, choose=choose)
     reward = 100*(before-state.value)/before
     trace = (Transition(tuple(path), fsum(p.logp for _,p in path), choice.value, reward,
                         perf_counter()-start),)
@@ -137,7 +138,7 @@ def comparisons(test):
     return result
 
 
-def train(output):
+def train(output, *, fixture_only=False):
     torch.set_num_threads(1)
     spec = json.loads(CONFIG.read_text(encoding='utf-8'))
     parameters = json.loads(PPO_CONFIG.read_text(encoding='utf-8'))['registered']
@@ -204,6 +205,8 @@ def train(output):
     pre = {'counterfactual_pretraining':supervised, 'fixture_learning':fit,
            'fixture_holdout':comparisons(tests), 'worker_s':perf_counter()-start}
     (output/'fixture-analysis.json').write_text(json.dumps(pre,indent=2)+'\n',encoding='utf-8')
+    if fixture_only:
+        return actor
     print('Fixture learning complete; creating mature training snapshots',flush=True)
     # Keep the learned actor; reset the critic whose fixture returns were
     # much larger than mature-incumbent gains.

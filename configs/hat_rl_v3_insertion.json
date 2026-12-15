@@ -1,0 +1,10 @@
+{
+  "reason":"The first 12 final-age training states produced one direct improvement with gap insertion and zero with sampled pool anchors. Use train-only counterfactual comparisons for macro adaptation.",
+  "seeds":[1117,2293,3469],
+  "updates":48,
+  "states_per_update":4,
+  "physical_branches":["continue","analytical","random","on-policy"],
+  "branch_s":0.35,
+  "development":"All 18 previously registered generated development instances, five snapshots each. Compare uninterrupted continuation, analytical insertion and frozen PPO under equal wall budgets. Original gate retained.",
+  "native_diagnostic":"Include both insertion controls in the original two-case, three-seed native block. Also compare PPO and analytical selection with all distinct destinations enabled, using the same weights."
+}

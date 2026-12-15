@@ -142,6 +142,8 @@ The warm experiment loads the committed scratch fit to keep that comparator fixe
 
 ## Closure-aware hierarchical PPO development
 
+In this historical study, the control called “continued B0” restores the compatible snapshot, converts legacy cache entries to strict status and repeatedly selects continuation inside the shared policy environment. The V3 native comparison separately times the uninterrupted pinned executable, uninterrupted compatible snapshot continuation and shared-environment continuation. [V3 comparison and review](hat_rl_v3_fragments.md)
+
 The continuation registers a diagnostic budget of 1,800 worker-seconds. Its training data use generated seed namespaces disjoint from the native development support and transfer cases. The operational target stays at a mean saving of at least 0.5% with a positive lower paired 95% interval on the registered 160/320 development stratum. The 300-second locked confirmation and its frozen protocol remain separate. [Study registration](../configs/hat_rl_v2_closure_study.json)
 
 ### Search and training decisions

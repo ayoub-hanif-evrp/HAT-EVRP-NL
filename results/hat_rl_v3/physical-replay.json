@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "library": 3900,
+    "physical-dev-*": 1350,
+    "insertion-dev-*": 810,
+    "insertion-training": 2304,
+    "fresh": 216,
+    "native": 90,
+    "native-300": 10
+  },
+  "total": 8680
+}

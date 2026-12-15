@@ -1,0 +1,11 @@
+{
+  "fit_seeds": [1117, 2293, 3469],
+  "updates": 30,
+  "states_per_update": 4,
+  "physical_episodes_per_state": 3,
+  "treatment": "Additional PPO fine-tuning on fresh generated fragment menus and timed physical search from training-only saved states.",
+  "native_seeds": [8380001, 8380002, 8380003],
+  "arms": ["uninterrupted-compatible", "shared-continue", "analytical", "supervised", "bandit", "myopic", "ppo", "physical-ppo", "pool-ppo", "pool-analytical"],
+  "repair": "After 598 of the first 600 tail proposals failed the joint bound, register a matched pool-anchored reconstruction control and three physical PPO refits before evaluation.",
+  "primary": "Original development gate applies. Online native checks are exploratory and are compared with an independently run pinned 38-second B0 trajectory."
+}

@@ -1,0 +1,10 @@
+{"stage":"review-and-ci","decision":"Fix optional SciPy test discovery and align decision clocks for new fits while preserving legacy checkpoint semantics.","full_suite":56,"scipy_free_skips":4}
+{"stage":"v2-diagnosis","decision":"Refit and test multi-root analytical repair with the same wall allocation as policy restarts.","fresh_traps":48,"evidence":"fixture-diagnosis.json"}
+{"stage":"experience","instances":60,"training_instances":42,"development_instances":18,"snapshots":300,"branches":3900,"direct_structural_improvements":0,"status":"negative","decision":"Keep all outcomes; investigate support and continuation credit."}
+{"stage":"pretraining-and-ppo","fit_seeds":[1117,2293,3469],"hindsight_pairs":973,"greedy_continuations":267,"greedy_decisions":270,"status":"below_gate","evidence":"greedy-decision-audit.json"}
+{"stage":"physical-finetuning","on_policy_episodes":2160,"variants":["tail","pool-anchor"],"decision":"Test short-fragment insertion after boundary-tail and route-pool limitations."}
+{"stage":"insertion","on_policy_episodes":576,"counterfactual_controls":1728,"analytical_direct_development_gains":156,"ppo_direct_development_gains":9,"decision":"Train a policy correction around an analytical ranking prior."}
+{"stage":"native-regression","cases":2,"paired_seeds":3,"verified_returns":90,"controls":["uninterrupted pinned B0","compatible continuation","shared-environment continuation","analytical","supervised","bandit","myopic","PPO variants"]}
+{"stage":"ranking-prior","fresh_instances":18,"fit_seeds":[1117,2293,3469],"on_policy_episodes":1189,"empty_training_menus":347,"status":"below_gate","evidence":"analysis.json"}
+{"stage":"native-300","returned":10,"cases":2,"fit_seed":1117,"status":"complete","evidence":"native-300.csv"}
+{"stage":"development-gate","status":"failed","worker_seconds":13824.183239299804,"ceiling_seconds":14400,"confirmation_opened":false,"decision":"Preserve validated structure and all negative evidence; no candidate freeze."}

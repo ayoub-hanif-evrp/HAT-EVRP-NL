@@ -1,0 +1,12 @@
+{
+  "scope":"Public native development diagnostic; two instances and one prespecified fit seed. No inference about the whole benchmark.",
+  "cases":["tc0c160s16cf4","tc2c320s38ct4"],
+  "routing_seeds":[8831001,8831002],
+  "fit_seed":1117,
+  "total_seconds":300,
+  "source_seconds":25,
+  "arms":["pinned","compatible","analytical","warm","ppo"],
+  "workers":10,
+  "comparison":"Pinned executable runs for 300 seconds from cold start. Other arms fork the same 25-second compatibility trajectory and use the remaining solver clock for ordinary search or 1.2-second intervention/continuation cycles.",
+  "budget":"Within the 14,400 aggregate worker-second campaign ceiling."
+}
