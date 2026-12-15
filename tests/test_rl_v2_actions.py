@@ -85,6 +85,25 @@ class InterventionTests(TestCase):
                                  for j in child.changed)
                 self.assertAlmostEqual(offer.joint_h, reference)
 
+    def test_fragment_partition_conservation_and_exact_objective(self):
+        from random import Random
+        from rf_nco.rl_v2.fragments import partitions, intervene
+
+        state = self.setup_chain()
+        group, candidates = partitions(state, Random(7))
+        self.assertGreater(len(candidates), 1)
+        source = sorted(j for i in group for j in state.best[i].order)
+        snapshot = state.snapshot()
+        for p in candidates:
+            self.assertEqual(sorted(j for route in p['orders'] for j in route), source)
+            fork = SearchState.restore(snapshot)
+            status, residual = intervene(fork,group,p,fork.end)
+            self.assertTrue(all(v >= -1e-7 for v in residual))
+            self.assertLessEqual(fork.value,snapshot.value)
+            if status == 'incumbent':
+                self.assertLess(fork.value,snapshot.value)
+
+    @skipUnless(find_spec('scipy'), 'Install the optimization extra to run dual tests')
     def test_dual_generation_prices_an_earlier_completed_order(self):
         from rf_nco.rl_v2.dual import ColumnMove, sequential_columns
 

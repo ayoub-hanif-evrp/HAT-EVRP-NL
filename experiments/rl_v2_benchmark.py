@@ -28,7 +28,7 @@ ANALYTICAL = {'analytic': 'fixed', 'alns': 'alns', 'ucb': 'ucb', 'random': 'rand
 
 
 @lru_cache(maxsize=10)
-def policy(weights, checksum, arm, seed, retry_backoff):
+def policy(weights, checksum, arm, seed, retry_backoff, observation_clock):
     import torch
     from rf_nco.rl_v2.policy import EjectionActorCritic
 
@@ -47,6 +47,8 @@ def policy(weights, checksum, arm, seed, retry_backoff):
             raise ValueError('Learned control checkpoint was assigned to the wrong arm')
         if protocol.get('retry_backoff', LEGACY_RETRY_BACKOFF) != retry_backoff:
             raise ValueError('Checkpoint retry cadence differs from the frozen experiment')
+        if protocol.get('residual_observation_clock', False) != observation_clock:
+            raise ValueError('Checkpoint decision clock differs from the frozen experiment')
         model.load_state_dict(state['model'])
     model.eval()
     return model
@@ -66,7 +68,7 @@ def parse(case):
 
 
 def run(job):
-    case, seed, arm, cuts, path, weights, mode, retry_backoff = job
+    case, seed, arm, cuts, path, weights, mode, retry_backoff, observation_clock = job
     start = perf_counter()
     instance = parse(case)
     choice = None
@@ -74,7 +76,7 @@ def run(job):
         import torch
 
         file, digest = weights if weights else (None, None)
-        choice = learned_selector(policy(file, digest, arm, seed, retry_backoff),
+        choice = learned_selector(policy(file, digest, arm, seed, retry_backoff, observation_clock),
                                   torch.Generator().manual_seed(seed + 197567), greedy=True)
     detected = perf_counter()
     if arm == 'B0':
@@ -84,7 +86,8 @@ def run(job):
     else:
         if choice is None:
             choice = AnalyticalPolicy(ANALYTICAL[arm], seed + 197567)
-        solved = run_episode(instance, seed, cuts, choice, retry_backoff=retry_backoff)
+        solved = run_episode(instance, seed, cuts, choice, retry_backoff=retry_backoff,
+                             respect_residual_horizon=observation_clock, observation_clock_only=observation_clock)
         result = pack(solved.result) | {'operator_time': solved.telemetry, 'actions': solved.actions}
     ended = perf_counter()
     check_checkpoints(instance, result)
@@ -105,6 +108,7 @@ def run_campaign(args):
     choices = configuration[args.mode]
     frozen = json.loads(args.models.read_text(encoding='utf-8'))
     retry_backoff = frozen.get('retry_backoff', LEGACY_RETRY_BACKOFF)
+    observation_clock = frozen.get('residual_observation_clock', False)
     if retry_backoff not in (LEGACY_RETRY_BACKOFF, DEPLOYMENT_RETRY_BACKOFF):
         raise ValueError('Unexpected frozen retry cadence')
     if args.mode == 'confirmation' and frozen.get('development_gate_passed') is not True:
@@ -150,7 +154,7 @@ def run_campaign(args):
             if arm in LEARNED:
                 file, checksum = frozen['models'][arm][slot]
                 model = str(Path(file).resolve()), checksum
-            jobs.append((case, seed, arm, cuts, pin, model, args.mode, retry_backoff))
+            jobs.append((case, seed, arm, cuts, pin, model, args.mode, retry_backoff, observation_clock))
     args.output.mkdir(parents=True, exist_ok=False)
     manifest = {'mode': args.mode, 'workers': choices['workers'], 'n_jobs': len(jobs), 'baseline': rev,
                 'retry_backoff': retry_backoff,
@@ -161,7 +165,8 @@ def run_campaign(args):
                                               'size': case['descriptor']['customers'] if 'descriptor' in case else case['size']}
                           for case in (*cases, *fresh)},
                 'jobs': [(case['fingerprint'], seed, arm, cuts, model[1] if model else None)
-                         for case, seed, arm, cuts, _, model, _, _ in jobs]}
+                         for case, seed, arm, cuts, _, model, _, _, _ in jobs],
+                'residual_observation_clock': observation_clock}
     (args.output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     with (args.output / 'trials.jsonl').open('x', encoding='utf-8', newline='\n') as stream:
         with ProcessPoolExecutor(choices['workers']) as executor:

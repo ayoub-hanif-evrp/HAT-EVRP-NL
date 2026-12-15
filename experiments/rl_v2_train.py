@@ -159,7 +159,7 @@ def train(args):
     if not cases:
         raise ValueError('No registered training population')
     protocol = {'settings': settings, 'mode': args.mode, 'arm': args.arm, 'seed': args.seed,
-                'gamma': gamma, 'retry_backoff': args.retry_backoff,
+                'gamma': gamma, 'retry_backoff': args.retry_backoff, 'residual_observation_clock': True,
                 'config_sha256': sha256(CONFIG.read_bytes()).hexdigest(),
                 'registry_sha256': sha256(args.registry.read_bytes()).hexdigest(),
                 'warm_start_sha256': sha256(args.warm_start.read_bytes()).hexdigest() if args.warm_start else None}
@@ -169,6 +169,8 @@ def train(args):
         existing = torch.load(args.output / 'resume.pt', weights_only=True)
         metadata = existing['metadata']
         prior = {'retry_backoff': LEGACY_RETRY_BACKOFF} | metadata['protocol']
+        if 'residual_observation_clock' not in prior:
+            protocol.pop('residual_observation_clock')
         if prior != protocol:
             raise ValueError('Resume treatment or research protocol differs')
         model.load_state_dict(existing['model'])
@@ -198,7 +200,9 @@ def train(args):
             cuts, snapshot, remaining, preparation = curriculum(settings, iteration, source, instance,
                                                                  route_seed, spec, args.retry_backoff)
             result = run_episode(instance, route_seed, cuts, learned_selector(model, generator), collect=True,
-                                 snapshot=snapshot, remaining_limit=remaining, retry_backoff=args.retry_backoff)
+                                 snapshot=snapshot, remaining_limit=remaining, retry_backoff=args.retry_backoff,
+                                 respect_residual_horizon=protocol.get('residual_observation_clock', False),
+                                 observation_clock_only=protocol.get('residual_observation_clock', False))
             elapsed = perf_counter() - begin
             evidence = pack(result.result)
             if snapshot is None:

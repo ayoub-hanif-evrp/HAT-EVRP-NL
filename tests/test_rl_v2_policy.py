@@ -42,6 +42,7 @@ class PolicyTests(TestCase):
         with self.assertRaises(ValueError):
             model(batch, actions=invalid)
 
+    @skipUnless(find_spec('scipy'), 'Install the optimization extra for the native RL environment')
     def test_native_environment_reward_and_real_ppo_update(self):
         from math import fsum
         from pathlib import Path

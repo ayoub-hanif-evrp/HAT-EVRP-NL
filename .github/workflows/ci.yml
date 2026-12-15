@@ -41,6 +41,7 @@ jobs:
           python -m pip install --no-build-isolation '.[optimization]'
           python -m pip check
           python -m unittest discover -s tests -p 'test_montoya_search.py' -q
+          python -m unittest discover -s tests -p 'test_rl_v2_actions.py' -q
           rf-nco solve-montoya dataset/montoya-et-al-2017/tc0c10s3cf1.xml --seconds 1
   reinforcement-learning:
     runs-on: ubuntu-24.04

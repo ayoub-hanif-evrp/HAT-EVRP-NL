@@ -48,7 +48,8 @@ def main():
                          retry_backoff=protocol.get('retry_backoff', LEGACY_RETRY_BACKOFF),
                          closure_search=closure_search, screened_closure=args.screened_closure,
                          chain_decoder='neural-beam' if args.decoder == 'beam' else 'sequence',
-                         respect_residual_horizon=args.screened_closure)
+                         respect_residual_horizon=protocol.get('residual_observation_clock', args.screened_closure),
+                         observation_clock_only=protocol.get('residual_observation_clock', False))
     r = record.result
     print(json.dumps({'instance': instance.name, 'instance_fingerprint': instance.fingerprint(),
                       'weights_hash': digest, 'arm': arm, 'decoder': args.decoder,
